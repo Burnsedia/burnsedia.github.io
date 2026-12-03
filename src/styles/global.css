@@ -50,7 +50,7 @@
 /* ── Blog Markdown styles that perfectly match your Legal page ── */
 @layer components {
   .blog-content {
-    @apply max-w-3xl mx-auto space-y-6 text-base-content/80;
+    @apply w-full space-y-6 text-base sm:text-lg text-base-content/85 leading-relaxed;
   }
 
   .blog-content h1,
@@ -93,5 +93,71 @@
 
   .blog-content a {
     @apply link;
+  }
+
+  .synthwave-grid {
+    background-image:
+      linear-gradient(to right, oklch(71% 0.202 349.761 / 0.09) 1px, transparent 1px),
+      linear-gradient(to bottom, oklch(82% 0.111 230.318 / 0.07) 1px, transparent 1px),
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 3px,
+        oklch(100% 0 0 / 0.018) 3px,
+        oklch(100% 0 0 / 0.018) 4px
+      );
+    background-size: 48px 48px, 48px 48px, 100% 4px;
+  }
+
+  .hex-aura {
+    filter:
+      drop-shadow(0 0 18px oklch(71% 0.202 349.761 / 0.45))
+      drop-shadow(0 0 36px oklch(82% 0.111 230.318 / 0.28));
+    transition: filter 300ms ease;
+  }
+
+  .hex-aura:hover {
+    filter:
+      drop-shadow(0 0 24px oklch(71% 0.202 349.761 / 0.65))
+      drop-shadow(0 0 48px oklch(82% 0.111 230.318 / 0.42));
+  }
+
+  .hex-aura-sm {
+    filter:
+      drop-shadow(0 0 6px oklch(71% 0.202 349.761 / 0.55))
+      drop-shadow(0 0 12px oklch(82% 0.111 230.318 / 0.35));
+    transition: filter 250ms ease;
+  }
+
+  .hex-aura-sm:hover {
+    filter:
+      drop-shadow(0 0 10px oklch(71% 0.202 349.761 / 0.75))
+      drop-shadow(0 0 18px oklch(82% 0.111 230.318 / 0.5));
+  }
+
+  .terminal-cursor {
+    display: inline-block;
+    width: 0.55em;
+    height: 0.92em;
+    background-color: var(--color-primary);
+    vertical-align: -0.1em;
+    margin-left: 0.18em;
+    animation: terminal-blink 0.85s steps(1, end) infinite;
+  }
+
+  .terminal-cursor-secondary {
+    background-color: var(--color-secondary);
+  }
+}
+
+@keyframes terminal-blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .terminal-cursor {
+    animation: none;
+    opacity: 0.5;
   }
 }
