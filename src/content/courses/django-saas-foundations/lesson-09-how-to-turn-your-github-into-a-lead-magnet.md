@@ -1,9 +1,16 @@
 ---
 title: "How to Turn Your GitHub Into a Lead Magnet"
 description: "Your GitHub is more than a code dump — it’s a living portfolio that can attract clients, collaborators, and SEO traffic if you use it strategically."
+seoTitle: "Turn Your GitHub Profile Into a Client Lead Magnet"
+seoDescription: "Structure your GitHub profile README, pinned repositories, and live demos so inbound clients can verify your engineering quality in seconds."
 pubDate: "Dec 13 2025"
 heroImage: "/CyberPunkLogo2.jpg"
 tags: ["GitHub", "open source", "marketing", "freelance", "developer brand", "SEO"]
+faq:
+  - question: "Can freelance developers actually get clients from GitHub?"
+    answer: "Yes—when your profile README, pinned repos, and live demos clearly show real production engineering and link directly to how clients can hire you."
+  - question: "What should a freelance developer pin on their GitHub profile?"
+    answer: "Pin 4–6 clean, active repositories with crisp READMEs, screenshots or live demo links, and clear problem-solution framing instead of unfinished experiments."
 ---
 
 # How to Turn Your GitHub Into a Lead Magnet

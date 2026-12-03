@@ -1,6 +1,8 @@
 ---
 title: "Neovim Made Me Twice as Fast - My Developer Workflow"
 description: "Why I switched from VS Code to Neovim, how I customized my setup, and why modal editing has made me twice as productive as a developer."
+seoTitle: "Why Neovim Made Me Twice as Fast (VS Code Switch)"
+seoDescription: "Why I left VS Code for Neovim, how modal editing eliminated editor lag and context switching, and the lean plugin workflow I run on every machine."
 pubDate: "Oct 23 2025"
 heroImage: "/CyberPunkLogo2.jpg"
 tags:
