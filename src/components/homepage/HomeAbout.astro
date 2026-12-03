@@ -1,18 +1,63 @@
 ---
+import { Image } from 'astro:assets';
+import BAILEY_PORTRAIT from '../../assets/bailey-portrait.jpg';
 ---
 <section class="w-full py-16 md:py-20">
   <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mb-4">
-      About Bailey
-    </h2>
-    <p class="text-lg text-base-content/80 mb-6 max-w-3xl">
-      I started coding at 9 years old. I learned C/C++, made Command and Conquer mods in Lua,
-      built Civ 5 mods, then started building my own games after Harvard CS50.
-      After high school, I started freelancing and shipping software for real clients.
-    </p>
-    <p class="text-base-content/70 mb-8 max-w-3xl">
-      I am an autistic hacker nerd and former artist who builds practical software for founders and small businesses. On one migration, I moved a client's cloud setup from <span class="font-mono text-primary font-semibold">$1,220/mo</span> down to <span class="font-mono text-success font-semibold">$6.99/mo</span>.
-    </p>
-    <a href="/services/" class="btn btn-primary">Work With Me</a>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div class="lg:col-span-7">
+        <p class="font-mono text-xs uppercase tracking-wider text-primary mb-2">
+          Founder &amp; Engineer • Atlanta, GA
+        </p>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mb-5">
+          About Bailey
+        </h2>
+        <p class="text-lg text-base-content/80 mb-5 leading-relaxed">
+          I started coding at 9 years old. I learned C/C++, made Command and Conquer mods in Lua,
+          built Civ 5 mods, then started building my own games after Harvard CS50.
+          After high school, I started freelancing and shipping software for real clients.
+        </p>
+        <p class="text-base text-base-content/70 mb-8 leading-relaxed">
+          I am an autistic hacker nerd and former artist who builds practical software for founders and small businesses. On one migration, I moved a client's cloud setup from <span class="font-mono text-primary font-semibold">$1,220/mo</span> down to <span class="font-mono text-success font-semibold">$6.99/mo</span>.
+        </p>
+        <div class="flex flex-wrap items-center gap-4">
+          <div class="inline-block cta-bump">
+            <div class="aura aura-dual aura-md text-secondary bg-base-300 duration-3000 rounded-field">
+              <a href="/services/" class="btn btn-primary">Work With Me</a>
+            </div>
+          </div>
+          <a href="/about/" class="btn btn-outline btn-secondary">Read Full Story →</a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 flex justify-center lg:justify-end">
+        <div class="hover-3d w-full max-w-sm">
+          <figure class="w-full overflow-hidden rounded-box border border-primary/35 bg-base-200 shadow-2xl">
+            <Image
+              src={BAILEY_PORTRAIT}
+              alt="Bailey Burnsed, founder of Burnsedia, in his developer studio"
+              width={720}
+              height={960}
+              quality={85}
+              loading="lazy"
+              decoding="async"
+              class="w-full h-auto object-cover"
+            />
+            <figcaption class="flex items-center justify-between gap-2 px-4 py-3 bg-base-100/95 border-t border-primary/20 font-mono text-xs">
+              <span class="text-base-content font-semibold">Bailey Burnsed</span>
+              <span class="text-secondary">PyATL Co-Organizer</span>
+            </figcaption>
+          </figure>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
