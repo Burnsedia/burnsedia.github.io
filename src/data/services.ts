@@ -29,6 +29,7 @@ export interface Service {
   ctaType: 'stripe' | 'intro';
   showAgentLogos?: boolean;
   pricingTiers?: ServicePricingTier[];
+  enterpriseTier?: ServicePricingTier;
   workflowExamples?: { title: string; detail: string }[];
   processSteps?: { step: string; title: string; detail: string }[];
   featuresHeading: string;
@@ -273,22 +274,25 @@ export const services: Service[] = [
         ],
         ctaLabel: 'Add Upkeep ($750/mo)',
       },
-      {
-        name: 'Managed Enterprise',
-        price: '$5,000',
-        cadence: 'per month • 2-3 client cap',
-        badge: 'Enterprise',
-        badgeTone: 'secondary',
-        summary: 'Hands-off 24/7 Hermes and OpenClaw agent fleet built and expanded continuously async.',
-        includes: [
-          'Unlimited agent requests in Trello (1 active build or workflow at a time)',
-          'Dedicated 24/7 Hermes and OpenClaw VPS fleet on infrastructure you own',
-          'Custom MCP servers, Composio app integrations, and multi-agent pipelines',
-          'Async 48-hour SLA, Loom updates, and client-owned API keys with hard spend caps',
-        ],
-        ctaLabel: 'Apply Enterprise ($5K/mo)',
-      },
     ],
+    enterpriseTier: {
+      name: 'Managed Enterprise Fleet',
+      price: '$5,000',
+      cadence: 'per month • 2-3 client cap',
+      badge: 'Enterprise',
+      badgeTone: 'secondary',
+      summary:
+        'Hands-off 24/7 Hermes and OpenClaw agent operations for teams that want a dedicated fleet built, maintained, and expanded continuously async.',
+      includes: [
+        'Unlimited agent requests in a shared Trello backlog (1 active build or workflow at a time)',
+        'Dedicated 24/7 Hermes and OpenClaw VPS fleet on private infrastructure you own',
+        'Custom MCP servers, Composio app integrations, and multi-agent workflow pipelines',
+        'Async-only fulfillment with a 48-hour business-day SLA and Loom walkthroughs',
+        'Client-owned LLM and API accounts with hard spend caps set before launch',
+        'Priority runtime updates, automated backups, uptime alerts, and pause/cancel anytime',
+      ],
+      ctaLabel: 'Apply for Managed Enterprise ($5,000/mo)',
+    },
     workflowExamples: [
       {
         title: 'Morning Inbox & Slack Triage',
