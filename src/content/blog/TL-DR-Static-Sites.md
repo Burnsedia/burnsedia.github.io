@@ -17,29 +17,29 @@ faq:
     answer: "A tool that builds static HTML, CSS, and JS from content like Markdown, ready to host on a CDN."
 ---
 
-A static site generator is a tool that takes content, usually written in a markup language like Markdown, and generates static HTML, CSS, and JavaScript files, hosted on a web server or CDN.
+A static site generator takes source files like Markdown and compiles them into plain HTML, CSS, and JavaScript at build time. Instead of running a backend server and database for every visitor, you deploy static files straight to a CDN.
 
-The advantages of using a static site generator include the following:
+For most client marketing sites, portfolios, and documentation hubs, static sites beat dynamic stacks in four practical ways:
 
-1. Speed: Because the website is pre-built static files, there is no need for dynamic content generation on each request, which can result in faster load times and better performance.
-2. Security: Static sites are less vulnerable to security breaches, as they don't require server-side code execution and are less prone to attacks such as SQL injection or cross-site scripting.
-3. Scalability: As static sites don't require server-side processing, they can handle large amounts of traffic without expensive infrastructure or complex caching mechanisms.
-4. Simplicity: With a static site generator, developers can focus on creating content and designing the site without worrying about complex server code or database management.
+1. Speed: Pages are already built before anyone requests them, and a CDN serves them from an edge node close to the visitor.
+2. Security: With no PHP runtime, WordPress admin login, or SQL database exposed on every page load, most common web exploits disappear.
+3. Scalability: Traffic spikes hit CDN caches instead of crashing a small VPS or racking up serverless database bills.
+4. Low maintenance: No security plugin updates every Tuesday, no broken database migrations, and almost zero hosting cost.
 
-## Why Static Sites Are Faster Than Dynamic Sites
+## Why static sites load faster
 
-Static sites are faster than dynamic sites because they don't require server processing or database queries to generate the content. Instead, the content is pre-built as static HTML, CSS, and JavaScript files that can be served directly to the user's browser without additional processing; this means the site loads faster. Additionally, static sites can use caching mechanisms such as CDNs, which further improve their speed by storing the content closer to the user and reducing the amount of data transmitted over the network.
+A dynamic site has to execute server code, query a database, and stitch HTML together on every single request. A static site skips all of that work at request time. The browser downloads pre-built HTML and assets directly from a CDN edge server, which keeps Time to First Byte low without complicated caching layers.
 
-## How Static Sites Improve Security
+## Smaller security surface
 
-A static website is more secure because it doesn't have a server application that hackers can target. When you visit a website, your web browser sends a request to the website's server, which responds by sending back the website's content. With a dynamic website, the server application generates the website's content on the fly. Hackers can exploit vulnerabilities in server-side applications to gain access to sensitive information or inject malicious code into the website. However, with a static website, there are no server-related vulnerabilities for hackers to exploit.
+Every dynamic web app exposes server code, auth endpoints, and database connections to bots scanning the internet around the clock. Static sites serve read-only files. You still need to handle forms or checkout through dedicated services (like Netlify Forms or Stripe), which keeps the risky parts isolated from the site itself.
 
-## Why Static Sites Scale Better
+## Easier scaling under traffic spikes
 
-Static sites are more scalable than dynamic sites because they don't require server-side processing or database queries to generate the content. Additionally, dynamic sites often require more complex server architecture, such as load balancing or database sharding, to handle high traffic volumes, which can be expensive and time-consuming to set up. On the other hand, scaling is as simple with static sites as using a CDN to distribute the content globally. This makes static sites more scalable and cost-effective than dynamic sites, especially for sites that experience large traffic spikes.
+If a client post goes viral on Hacker News or local news, a traditional dynamic server needs load balancers, read replicas, or bigger instances to stay online. A static site behind a CDN absorbs the spike automatically at essentially the same flat cost.
 
-## Why Static Sites Are Simpler to Maintain
+## Less maintenance for small teams
 
-Static sites are simpler than dynamic sites because their content is pre-built as static HTML, CSS, and JavaScript files that can be hosted on a CDN. This makes the development process faster and less complex, as developers can focus on creating content and designing the site without worrying about servers or database management. This makes static sites an ideal choice for simple websites or projects with a small development team or budget. Overall, the simplicity of static sites makes them a faster, easier, and more cost-effective choice than dynamic sites for many web projects.
+When you hand off a static site to a small business, it stays fast and online for years with almost no babysitting. Updates live in Git, previews build automatically on pull requests, and rolling back a bad edit takes one click.
 
-If you like my content, please consider joining my Patreon. Members get early access and get a vote on what I make next. Members also get access to my Private Projects, Beta builds of my apps and games, One-on-one consulting and support on my open-source projects, plus Members-only Content Like Badges, Discord Roles, and Skins in my games.
+If you want to support my work or get early access to private projects and beta builds, check out my [Patreon](https://www.patreon.com/burnsedia) or join the [Agents in Production newsletter](/newsletter).
