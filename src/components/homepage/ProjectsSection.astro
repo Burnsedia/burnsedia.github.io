@@ -1,47 +1,231 @@
 ---
-const projects = [
+import { getGitHubStats } from '../../utils/githubStats';
+import { getProductByRepoName } from '../../data/products';
+
+const gh = await getGitHubStats();
+const excluded = new Set(['burnsedia.github.io']);
+const pool = (gh.recentRepos?.length ? gh.recentRepos : gh.topRepos).filter(
+  (r) => !excluded.has(r.name)
+);
+const initialRepos = pool.slice(0, 5);
+
+const privateBuilds = [
   {
-    name: 'Unlimited Dev Service',
-    description: 'Ongoing development for teams that need shipping, not theater.',
-    status: 'Active client delivery',
-    detail: 'Built for maintainability, ownership, and clear scope.',
-    cta: 'See Service',
-    href: '/service',
+    name: 'BulkPost',
+    stack: 'Astro · AI Agents',
+    summary: 'Self-hostable agentic AI social posting platform',
+    href: '/products/bulkpost/',
   },
   {
-    name: 'boomerbill',
-    description: 'Billing and labor tracking for nerds tired of unpaid tech support.',
-    status: 'Live hosted user',
-    detail: 'Local-first mindset with practical workflows and no lock-in traps.',
-    cta: 'View Build',
-    href: 'https://github.com/Burnsedia/boomerbill',
+    name: 'DevLeads',
+    stack: 'Python',
+    summary: 'Lead generator for indie developers & webmasters',
+    href: '/products/devleads/',
   },
   {
-    name: '32bit-Spacer',
-    description: 'Retro-futurist space game built in public.',
-    status: 'Playable systems in active development',
-    detail: 'Lean architecture and iterative releases.',
-    cta: 'View Build',
-    href: 'https://github.com/Burnsedia/32bit-Spacer',
+    name: 'Virtue Tracker',
+    stack: 'Vue · PWA',
+    summary: 'Productivity tool for autistic & ADHD programmers',
+    href: '/products/virtue-tracker/',
   },
 ];
+
+function formatRelativeDate(iso: string): string {
+  if (!iso) return 'active';
+  const diffMs = Date.now() - new Date(iso).getTime();
+  const days = Math.max(0, Math.floor(diffMs / 86_400_000));
+  if (days === 0) return 'pushed today';
+  if (days === 1) return 'pushed 1d ago';
+  if (days < 30) return `pushed ${days}d ago`;
+  const months = Math.floor(days / 30);
+  return months === 1 ? 'pushed 1mo ago' : `pushed ${months}mo ago`;
+}
 ---
 
 <section class="w-full py-16 md:py-20">
-  <div class="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8">
-    <h2 class="text-3xl sm:text-4xl font-bold mb-4">What I am building right now</h2>
-    <p class="text-lg text-base-content/70 mb-12 max-w-2xl">
-      Three active lanes. Real status, no theater.
-    </p>
-    <div class="grid gap-6 md:grid-cols-3 mb-12">
-      {projects.map((project) => (
-        <article class="p-5 border border-base-content/10 bg-base-200 hover:bg-base-300 hover:border-primary transition flex flex-col gap-3">
-          <h3 class="text-lg font-bold">{project.name}</h3>
-          <p class="text-base-content/80">{project.description}</p>
-          <p class="text-sm text-primary">Status: {project.status}</p>
-          <p class="text-sm text-base-content/60">{project.detail}</p>
-        </article>
-      ))}
+  <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+      <div>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mb-2">
+          What I am building right now
+        </h2>
+        <p class="text-base sm:text-lg text-base-content/70 max-w-2xl">
+          My 5 most recently pushed public repos on <a href={gh.profileUrl} target="_blank" rel="noopener noreferrer" class="link link-primary font-mono">@{gh.username}</a>, pulled live from the GitHub API.
+        </p>
+      </div>
+      <span id="live-repos-status" class="font-mono text-xs text-base-content/55 shrink-0">
+        Snapshot {gh.fetchedAt.slice(0, 10)}
+      </span>
+    </div>
+
+    <!-- 5-Card Live Asymmetric Bento Grid -->
+    <div
+      id="live-github-bento"
+      data-username={gh.username}
+      class="grid gap-5 md:grid-cols-6 mb-6"
+    >
+      {initialRepos.map((repo, idx) => {
+        const isFeatured = idx === 0;
+        const spanClass = isFeatured ? 'md:col-span-4' : 'md:col-span-2';
+        const internalProduct = getProductByRepoName(repo.name);
+        const cardHref = internalProduct ? `/products/${internalProduct.slug}/` : repo.htmlUrl;
+        const isExternal = !internalProduct;
+        return (
+          <a
+            href={cardHref}
+            target={isExternal ? '_blank' : undefined}
+            rel={isExternal ? 'noopener noreferrer nofollow' : undefined}
+            class={`card bg-base-200 hover:bg-base-300 border border-base-content/10 hover:border-primary transition group ${spanClass}`}
+          >
+            <div class="card-body p-6 justify-between gap-4">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2 font-mono text-xs text-base-content/55">
+                  <span>{repo.language || 'Code'}</span>
+                  {repo.stars > 0 && <span class="text-base-content/75">★ {repo.stars}</span>}
+                </div>
+                <h3 class={`card-title leading-snug group-hover:text-primary transition-colors ${isFeatured ? 'text-2xl' : 'text-lg'}`}>
+                  {repo.name}
+                </h3>
+                <p class={`text-base-content/75 leading-relaxed ${isFeatured ? 'text-base' : 'text-sm line-clamp-2'}`}>
+                  {repo.description || 'Active open-source repo on GitHub.'}
+                </p>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-3 border-t border-base-content/10 font-mono text-xs text-base-content/55">
+                <span>{formatRelativeDate(repo.pushedAt)}</span>
+                <span class="group-hover:text-primary transition-colors" aria-hidden="true">{isExternal ? '↗' : '→'}</span>
+              </div>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+
+    <!-- Private Beta Strip -->
+    <div class="flex flex-wrap items-center gap-x-4 gap-y-2 py-4 px-5 rounded-box bg-base-200 border border-base-content/10 mb-8 text-sm">
+      <span class="text-xs font-medium uppercase tracking-wider text-base-content/55 shrink-0">
+        Also building in private:
+      </span>
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-1.5">
+        {privateBuilds.map((item) =>
+          item.href ? (
+            <a
+              href={item.href}
+              class="link link-hover text-base-content/90 hover:text-primary font-medium"
+              title={item.summary}
+            >
+              {item.name} <span class="text-xs font-mono text-base-content/55">({item.stack})</span>
+            </a>
+          ) : (
+            <span class="text-base-content/80 font-medium" title={item.summary}>
+              {item.name} <span class="text-xs font-mono text-base-content/55">({item.stack})</span>
+            </span>
+          )
+        )}
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center gap-3">
+        <a href="/products/" class="btn btn-outline btn-primary btn-sm">
+          Explore All Products →
+        </a>
+        <a href="/stack/" class="btn btn-outline btn-secondary btn-sm">
+          Stack &amp; Agent Skills
+        </a>
+      </div>
+      <a href="/services/" class="btn btn-primary btn-sm">
+        Work With Me →
+      </a>
     </div>
   </div>
 </section>
+
+<script is:inline>
+  (() => {
+    const container = document.getElementById('live-github-bento');
+    const statusEl = document.getElementById('live-repos-status');
+    if (!container) return;
+
+    const username = container.dataset.username || 'Burnsedia';
+    const excluded = new Set(['burnsedia.github.io']);
+    const internalProductMap = {
+      boomerbill: '/products/boomerbill/',
+      nerdtime: '/products/nerdtime/',
+      'django-agent': '/products/django-agent/',
+      'sherlock-mcp': '/products/sherlock-mcp/',
+    };
+
+    const formatRel = (iso) => {
+      if (!iso) return 'active';
+      const days = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 86400000));
+      if (days === 0) return 'pushed today';
+      if (days === 1) return 'pushed 1d ago';
+      if (days < 30) return `pushed ${days}d ago`;
+      const months = Math.floor(days / 30);
+      return months === 1 ? 'pushed 1mo ago' : `pushed ${months}mo ago`;
+    };
+
+    const escapeHtml = (str) =>
+      String(str ?? '')
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;');
+
+    fetch(`https://api.github.com/users/${encodeURIComponent(username)}/repos?type=owner&sort=pushed&per_page=15`, {
+      headers: { Accept: 'application/vnd.github+json' },
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((repos) => {
+        if (!Array.isArray(repos)) return;
+        const active = repos
+          .filter((r) => !r.fork && !r.archived && !excluded.has(r.name))
+          .slice(0, 5);
+        if (!active.length) return;
+
+        container.innerHTML = active
+          .map((repo, idx) => {
+            const isFeatured = idx === 0;
+            const spanClass = isFeatured ? 'md:col-span-4' : 'md:col-span-2';
+            const titleClass = isFeatured ? 'text-2xl' : 'text-lg';
+            const descClass = isFeatured ? 'text-base' : 'text-sm line-clamp-2';
+            const name = escapeHtml(repo.name);
+            const desc = escapeHtml(repo.description || 'Active open-source repo on GitHub.');
+            const lang = escapeHtml(repo.language || 'Code');
+            const internalPath = internalProductMap[String(repo.name || '').toLowerCase()];
+            const url = escapeHtml(internalPath || repo.html_url);
+            const targetAttr = internalPath ? '' : 'target="_blank" rel="noopener noreferrer nofollow"';
+            const arrow = internalPath ? '→' : '↗';
+            const stars =
+              repo.stargazers_count > 0
+                ? `<span class="text-base-content/75">★ ${repo.stargazers_count}</span>`
+                : '';
+
+            return `<a href="${url}" ${targetAttr} class="card bg-base-200 hover:bg-base-300 border border-base-content/10 hover:border-primary transition group ${spanClass}">
+              <div class="card-body p-6 justify-between gap-4">
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between gap-2 font-mono text-xs text-base-content/55">
+                    <span>${lang}</span>
+                    ${stars}
+                  </div>
+                  <h3 class="card-title leading-snug group-hover:text-primary transition-colors ${titleClass}">${name}</h3>
+                  <p class="text-base-content/75 leading-relaxed ${descClass}">${desc}</p>
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-3 border-t border-base-content/10 font-mono text-xs text-base-content/55">
+                  <span>${formatRel(repo.pushed_at)}</span>
+                  <span class="group-hover:text-primary transition-colors" aria-hidden="true">${arrow}</span>
+                </div>
+              </div>
+            </a>`;
+          })
+          .join('');
+
+        if (statusEl) {
+          statusEl.textContent = `Live from GitHub API`;
+        }
+      })
+      .catch(() => {
+        // Fail safely to build-time snapshot already rendered
+      });
+  })();
+</script>
