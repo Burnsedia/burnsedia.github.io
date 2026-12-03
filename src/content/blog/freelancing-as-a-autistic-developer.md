@@ -1,6 +1,8 @@
 ---
-title: "Freelancing as a Autitic Developer"
-description: "My experiance as a developer freelancing"
+title: "Freelancing as an Autistic Developer"
+description: "My experience freelancing as an autistic software developer—and why productized services beat hourly billing."
+seoTitle: "Freelancing as an Autistic Developer: Why Productized Wins"
+seoDescription: "Honest lessons from freelancing as an autistic developer: escaping $32/hr hourly underpricing, setting async boundaries, and moving to productized services."
 pubDate: "2026-03-11"
 heroImage: "/CyberPunkLogo2.jpg"
 tags: ["freelancing", "productized services", "ai automation", "small business", "autistic entrepreneurs"]

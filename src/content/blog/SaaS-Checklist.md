@@ -1,6 +1,8 @@
 ---
 title: "SaaS Checklist for Non-Technical Entrepreneurs"
 description: "A complete checklist for building SaaS as a non-technical founder, including MVP planning and scaling"
+seoTitle: "SaaS Launch Checklist for Non-Technical Founders"
+seoDescription: "A step-by-step SaaS checklist for non-technical founders covering problem validation, lean MVP scope, tech stack tradeoffs, hiring, and launch."
 pubDate: "Jan. 02, 2025"
 heroImage: "/CyberPunkLogo2.jpg"
 tags: ["saas", "checklist", "business", "entrepreneurs", "guide"]

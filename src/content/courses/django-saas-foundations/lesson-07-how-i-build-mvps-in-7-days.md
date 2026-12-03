@@ -1,9 +1,16 @@
 ---
 title: "How I Built an MVP in 7 Days — My Rapid-Dev Process"
 description: "How I helped a startup go from idea to working prototype in just a week using Django, Vue, and Fly.io. A step-by-step breakdown of my rapid MVP workflow."
+seoTitle: "How to Build a SaaS MVP in 7 Days (Django + Vue)"
+seoDescription: "Exact 7-day rapid MVP process using Django, Vue.js, and Fly.io: cut scope ruthlessly, reuse battle-tested foundations, and deploy for $5/month."
 pubDate: "Oct 23 2025"
 heroImage: "/CyberPunkLogo2.jpg"
 tags: ["MVP development", "Django", "Fly.io", "Vue.js", "rapid prototyping", "startup advice"]
+faq:
+  - question: "How is it possible to build a working SaaS MVP in 7 days?"
+    answer: "By cutting scope to one core user workflow, starting from a reusable Django + Vue starter template, and deploying immediately on Fly.io instead of over-engineering infra."
+  - question: "What tech stack works best for a 7-day MVP?"
+    answer: "A batteries-included backend like Django paired with Vue or Astro and Docker deploys on Fly.io eliminates weeks of auth, ORM, and hosting boilerplate."
 ---
 
 # How I Built an MVP in 7 Days — My Rapid-Dev Process

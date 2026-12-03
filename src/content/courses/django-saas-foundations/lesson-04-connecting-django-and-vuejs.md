@@ -1,10 +1,19 @@
 ---
 title: "Lesson 4: Connecting Django and Vue.js"
 description: "End-to-end guide to wiring a Vue 3 SPA to a Django REST API with Djoser + SimpleJWT, CORS, Axios, and secure auth flows."
+seoTitle: "Connect Vue 3 to Django REST API with JWT & CORS"
+seoDescription: "Wire a Vue 3 Vite frontend to a Django REST Framework backend using Djoser, SimpleJWT, Axios interceptors, and production-safe CORS settings."
 pubDate: "2025-10-24"
 tags: ["Django", "DRF", "Vue 3", "Vite", "Djoser", "JWT", "CORS", "Axios"]
 lesson: 4
 heroImage: "/CyberPunkLogo2.jpg"
+faq:
+  - question: "How do I fix CORS errors between Vue 3 and Django?"
+    answer: "Install django-cors-headers, place CorsMiddleware above CommonMiddleware, and explicitly whitelist your Vue dev and production origins in CORS_ALLOWED_ORIGINS."
+  - question: "How does JWT authentication work between Vue and Django REST Framework?"
+    answer: "Vue posts credentials to a Djoser/SimpleJWT token endpoint, attaches the access token via an Axios Authorization header, and refreshes it before expiry."
+  - question: "Should Vue and Django be deployed on the same domain or separately?"
+    answer: "You can host Vue statically on Netlify or a CDN and Django on Fly.io—just configure explicit CORS origins and HTTPS on both."
 ---
 
 # Connecting Django and Vue.js

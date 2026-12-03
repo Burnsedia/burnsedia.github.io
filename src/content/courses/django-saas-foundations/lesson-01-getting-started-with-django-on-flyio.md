@@ -1,10 +1,19 @@
 ---
 title: "Lesson 1: Getting Started with Django on Fly.io"
 description: "A step-by-step guide to deploying your Django app with Docker on Fly.io — the indie developer’s cloud platform."
+seoTitle: "Deploy Django on Fly.io with Docker (Step-by-Step)"
+seoDescription: "Deploy a production-ready Django app with Docker and PostgreSQL on Fly.io in minutes without AWS complexity or managed-hosting bloat."
 pubDate: "2025-10-24"
 lesson: 1
 tags: ["Django", "Fly.io", "deployment", "Docker"]
 heroImage: "/CyberPunkLogo2.jpg"
+faq:
+  - question: "How much does it cost to host Django on Fly.io?"
+    answer: "Small production Django apps typically run for $5–$10/month on Fly.io using lightweight shared VMs and managed or attached PostgreSQL."
+  - question: "Do I need Docker to deploy Django to Fly.io?"
+    answer: "Yes, Fly.io runs container images, and flyctl launch can generate a clean Dockerfile and fly.toml for your Django project automatically."
+  - question: "Why choose Fly.io over AWS or Heroku for Django?"
+    answer: "Fly.io gives you fast Docker deploys, global edge regions, and predictable indie pricing without the IAM and VPC boilerplate of AWS."
 ---
 
 # Getting Started with Django on Fly.io
