@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import FAQSchema from '../../components/shared/FAQSchema.astro';
-import { services, getService } from '../../data/services';
+import { services } from '../../data/services';
 import { SITE_TITLE } from '../../consts';
 
 export function getStaticPaths() {
@@ -53,8 +53,8 @@ const serviceSchema = {
   description={service.description}
   canonical={`/services/${service.id}/`}
 >
-  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
-  <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
   <FAQSchema items={service.faq} />
 
   <section class="w-full py-16 md:py-20">

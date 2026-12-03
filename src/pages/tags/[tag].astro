@@ -95,8 +95,8 @@ const tagItemListSchema = {
   description={`Read ${tagLabel} articles from Burnsedia with practical guides, case studies, and implementation insights.`}
   canonical={`/tags/${tagSlug}/`}
 >
-  <script type="application/ld+json" set:html={JSON.stringify(tagBreadcrumbSchema)} />
-  <script type="application/ld+json" set:html={JSON.stringify(tagItemListSchema)} />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(tagBreadcrumbSchema)} />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(tagItemListSchema)} />
   <PageHeader
     eyebrow="Topic"
     title={tagLabel}

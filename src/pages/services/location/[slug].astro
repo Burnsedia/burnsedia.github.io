@@ -62,9 +62,9 @@ const localBusinessSchema = {
   description={location.intro}
   canonical={`/services/location/${location.slug}/`}
 >
-  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
-  <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
-  <script type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />
 
   <section class="w-full py-16 md:py-20">
     <div class="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8">
