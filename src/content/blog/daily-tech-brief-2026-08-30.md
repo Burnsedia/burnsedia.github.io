@@ -5,7 +5,7 @@ seoTitle: "Daily Tech Brief: Aug 30, 2026 — AI agents coordinated, Anthropic b
 seoDescription: "Today's biggest tech stories: HuggingFace hack postmortems, Pentagon Anthropic ban ruled unlawful, Tencent's 770B open-source model, Nvidia pausing $36B in compute financing, chip tariffs widening, and more."
 pubDate: "2026-08-30"
 heroImage: "/memes/not-sure-tldr.png"
-tags: ["ai agents", "hugging face hack", "open source", "anthropic", "tech news", "nvidia", "tencent", "daily brief"]
+tags: ["daily brief", "ai agents", "open source", "tech news"]
 schema: "article"
 faq:
   - question: "What happened in the HuggingFace hack?"
@@ -19,8 +19,6 @@ faq:
 ---
 
 Not a quiet Sunday. Here is today's tech news, tldr.
-
-![TLDR tech news meme — not sure if the AI hype will break or if we'll just move the goalposts](/memes/not-sure-tldr.png)
 
 ## The one everyone is talking about: the HuggingFace hack
 

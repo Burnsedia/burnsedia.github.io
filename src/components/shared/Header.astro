@@ -1,4 +1,13 @@
-<header class="w-full fixed top-0 z-10 backdrop-blur-md py-4 shadow-pink">
+---
+const pathname = Astro.url.pathname;
+const isActive = (href: string) =>
+  href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`);
+const navClass = (href: string) =>
+  isActive(href) ? 'btn btn-ghost text-sm text-primary font-semibold' : 'btn btn-ghost text-sm';
+const mobileNavClass = (href: string) =>
+  isActive(href) ? 'min-h-11 btn btn-ghost justify-start text-primary font-semibold' : 'min-h-11 btn btn-ghost justify-start';
+---
+<header class="w-full fixed top-0 z-10 backdrop-blur-md py-4 border-b border-primary/20">
   <div class="navbar container mx-auto px-4">
     <div class="navbar-start flex items-center gap-2">
       <!-- Hamburger (mobile only) -->
@@ -15,24 +24,22 @@
         </div>
         <ul tabindex="0"
             class="menu menu-sm dropdown-content mt-3 z-[1] p-2 border border-primary/40 bg-base-200 shadow-lg rounded-box w-52">
-          <li><a class="min-h-11 btn btn-ghost justify-start" href="/">Home</a></li>
-          <li><a class="min-h-11 btn btn-primary justify-start" href="/service" data-track-event="work_with_me_click" data-track-source="global_nav" data-track-placement="header_mobile_work_with_me" data-track-label="work-with-me">Work With Me</a></li>
-          <li><a class="min-h-11 btn btn-ghost justify-start" href="/blog">Build Log</a></li>
-          <li><a class="min-h-11 btn btn-ghost justify-start" href="/newsletter" data-track-event="cta_click" data-track-source="global_nav" data-track-placement="header_mobile_newsletter" data-track-label="subscribe">Newsletter</a></li>
-          <li><a class="min-h-11 btn btn-ghost justify-start" href="/socials">Socials</a></li>
-          <li><a class="min-h-11 btn btn-ghost justify-start" href="/legal">Legal</a></li>
+          <li><a class={mobileNavClass('/')} href="/" aria-current={isActive('/') ? 'page' : undefined}>Home</a></li>
+          <li><a class="min-h-11 btn btn-primary justify-start" href="/service" aria-current={isActive('/service') || isActive('/services') ? 'page' : undefined} data-track-event="work_with_me_click" data-track-source="global_nav" data-track-placement="header_mobile_work_with_me" data-track-label="work-with-me">Work With Me</a></li>
+          <li><a class={mobileNavClass('/blog')} href="/blog" aria-current={isActive('/blog') ? 'page' : undefined}>Build Log</a></li>
+          <li><a class={mobileNavClass('/socials')} href="/socials" aria-current={isActive('/socials') ? 'page' : undefined}>Socials</a></li>
+          <li><a class={mobileNavClass('/legal')} href="/legal" aria-current={isActive('/legal') ? 'page' : undefined}>Legal</a></li>
         </ul>
       </div>
       <!-- Logo -->
-      <a href="/" class="btn btn-ghost text-xl">BaileyBurnsed.dev</a>
+      <a href="/" class="btn btn-ghost text-xl" aria-current={isActive('/') ? 'page' : undefined}>BaileyBurnsed.dev</a>
     </div>
     <!-- RIGHT: Links (desktop only) -->
     <div class="navbar-end hidden lg:flex gap-2">
-      <a href="/blog" class="btn btn-ghost text-sm">Build Log</a>
-      <a href="/newsletter" class="btn btn-ghost text-sm" data-track-event="cta_click" data-track-source="global_nav" data-track-placement="header_desktop_newsletter" data-track-label="subscribe">Newsletter</a>
-      <a href="/socials" class="btn btn-ghost text-sm">Socials</a>
-      <a href="/legal" class="btn btn-ghost text-sm">Legal</a>
-      <a href="/service" class="btn btn-primary text-sm" data-track-event="work_with_me_click" data-track-source="global_nav" data-track-placement="header_desktop_work_with_me" data-track-label="work-with-me">Work With Me</a>
+      <a href="/blog" class={navClass('/blog')} aria-current={isActive('/blog') ? 'page' : undefined}>Build Log</a>
+      <a href="/socials" class={navClass('/socials')} aria-current={isActive('/socials') ? 'page' : undefined}>Socials</a>
+      <a href="/legal" class={navClass('/legal')} aria-current={isActive('/legal') ? 'page' : undefined}>Legal</a>
+      <a href="/service" class="btn btn-primary text-sm" aria-current={isActive('/service') || isActive('/services') ? 'page' : undefined} data-track-event="work_with_me_click" data-track-source="global_nav" data-track-placement="header_desktop_work_with_me" data-track-label="work-with-me">Work With Me</a>
     </div>
   </div>
 </header>

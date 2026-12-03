@@ -51,8 +51,8 @@ const coursesItemListSchema = {
   description="Browse practical software courses with structured lesson paths and production-focused implementation guides."
   canonical="/courses/"
 >
-  <script type="application/ld+json" set:html={JSON.stringify(coursesBreadcrumbSchema)} />
-  <script type="application/ld+json" set:html={JSON.stringify(coursesItemListSchema)} />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(coursesBreadcrumbSchema)} />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(coursesItemListSchema)} />
   <PageHeader
     eyebrow="Course Directory"
     title="Structured paths, practical outcomes"
@@ -63,7 +63,7 @@ const coursesItemListSchema = {
     <div class="mt-6 flex flex-wrap gap-3">
       {courses[0] && <a class="btn btn-primary" href={`/courses/${courses[0].slug}/`}>Start course</a>}
       <a class="btn btn-outline" href="/blog">Read build log</a>
-      <a class="btn btn-ghost" href="/projects">Browse projects</a>
+      <a class="btn btn-ghost" href="/services/">View services</a>
     </div>
   </PageHeader>
 
