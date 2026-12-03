@@ -7,6 +7,12 @@ import react from '@astrojs/react';
 
 export default defineConfig({
   site: 'https://baileyburnsed.dev',
+  markdown: {
+    shikiConfig: {
+      theme: 'synthwave-84',
+      wrap: true,
+    },
+  },
   // Super important: eliminates render-blocking CSS and improves LCP/FCP
   compressHTML: true,
   inlineStylesheets: 'auto',   // or "always" for maximum score

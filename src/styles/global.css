@@ -11,7 +11,8 @@
 @tailwind utilities;
 
 @plugin "daisyui" {
-  themes: ["light", "dark"];
+  /* Dark-only brand theme */
+  themes: ["darksynthwave"];
 }
 
 @plugin "daisyui/theme" {
@@ -66,11 +67,23 @@
   }
 
   .blog-content h2 {
-    @apply text-2xl; /* exact match to Legal page h2 */
+    @apply text-2xl pt-6 border-t border-primary/20;
   }
 
   .blog-content p {
-    @apply text-base-content/80;
+    @apply text-base-content/80 leading-relaxed;
+  }
+
+  .blog-content img {
+    @apply max-w-xl w-full mx-auto rounded-xl border border-primary/30 shadow-lg my-6;
+  }
+
+  .blog-content :not(pre) > code {
+    @apply rounded px-1.5 py-0.5 text-sm font-mono bg-base-200 text-secondary border border-primary/20;
+  }
+
+  .blog-content pre {
+    @apply rounded-xl border border-primary/30 p-4 overflow-x-auto text-sm my-6;
   }
 
   .blog-content ul,
