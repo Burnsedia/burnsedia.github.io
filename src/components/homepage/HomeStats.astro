@@ -6,6 +6,38 @@ const syncedDate = gh.fetchedAt ? gh.fetchedAt.slice(0, 10) : '';
 const totalContributions = gh.contributions?.totalContributions ?? 0;
 const days = gh.contributions?.days ?? [];
 
+// Compute full 52-53 week grid aligned to Sunday -> Saturday with month labels
+const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+type HeatmapCell = { date: string; level: number; count: number; empty?: boolean };
+const paddedDays: HeatmapCell[] = [];
+if (days.length > 0) {
+  const firstDow = new Date(`${days[0].date}T00:00:00Z`).getUTCDay();
+  for (let i = 0; i < firstDow; i++) {
+    paddedDays.push({ date: '', level: 0, count: 0, empty: true });
+  }
+  for (const d of days) {
+    paddedDays.push(d);
+  }
+}
+const weekCount = Math.ceil(paddedDays.length / 7);
+const weekMonthLabels: string[] = [];
+let lastMonth = -1;
+for (let w = 0; w < weekCount; w++) {
+  const weekSlice = paddedDays.slice(w * 7, w * 7 + 7);
+  const firstReal = weekSlice.find((c) => !c.empty);
+  if (firstReal) {
+    const m = new Date(`${firstReal.date}T00:00:00Z`).getUTCMonth();
+    if (m !== lastMonth) {
+      weekMonthLabels.push(monthNames[m]);
+      lastMonth = m;
+    } else {
+      weekMonthLabels.push('');
+    }
+  } else {
+    weekMonthLabels.push('');
+  }
+}
+
 const clientProofStats = [
   {
     value: '99.4%',
@@ -50,7 +82,7 @@ const levelClasses: Record<number, string> = {
       {clientProofStats.map((stat) => (
         <article class="card bg-base-200 border border-base-content/10">
           <div class="card-body p-6 gap-2">
-            <p class={`font-mono text-3xl sm:text-4xl font-bold tabular-nums ${stat.accent}`}>
+            <p class={`font-mono text-3xl sm:text-4xl font-bold tabular-nums ${stat.accent}`} data-gh-stat={stat.label === 'GitHub Contributions (12 mo)' ? 'total-card' : undefined}>
               {stat.value}
             </p>
             <h3 class="font-bold text-base text-base-content">{stat.label}</h3>
@@ -66,7 +98,7 @@ const levelClasses: Record<number, string> = {
         <div class="card-body p-5 sm:p-6 gap-4">
           <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
             <span class="text-base-content/90">
-              <strong class="text-primary">{totalContributions.toLocaleString()}</strong> contributions in the last year on{' '}
+              <strong class="text-primary" data-gh-stat="total-heading">{totalContributions.toLocaleString()}</strong> contributions in the last year on{' '}
               <a href={gh.profileUrl} target="_blank" rel="noopener noreferrer" class="link link-secondary">
                 @{gh.username}
               </a>
@@ -80,18 +112,34 @@ const levelClasses: Record<number, string> = {
             </div>
           </div>
 
-          <div class="overflow-x-auto pb-2">
-            <div
-              class="inline-grid grid-flow-col grid-rows-7 gap-1 min-w-max"
-              role="img"
-              aria-label={`${totalContributions} GitHub contributions over the last year for ${gh.username}`}
-            >
-              {days.map((day) => (
-                <span
-                  class={`w-3 h-3 rounded-[2px] transition-transform hover:scale-125 ${levelClasses[day.level] ?? levelClasses[0]}`}
-                  title={`${day.count} contribution${day.count === 1 ? '' : 's'} on ${day.date}`}
-                />
-              ))}
+          <div class="overflow-x-auto pb-2" id="github-heatmap-scroll">
+            <div class="min-w-[680px] w-full">
+              <div
+                class="grid gap-[3px] mb-1.5 font-mono text-[10px] text-base-content/55"
+                style={`grid-template-columns: repeat(${weekCount}, minmax(0, 1fr));`}
+                aria-hidden="true"
+              >
+                {weekMonthLabels.map((label) => (
+                  <span class="truncate">{label}</span>
+                ))}
+              </div>
+              <div
+                class="grid grid-flow-col grid-rows-7 gap-[3px] w-full"
+                style={`grid-template-columns: repeat(${weekCount}, minmax(0, 1fr));`}
+                role="img"
+                aria-label={`${totalContributions} GitHub contributions over the last year for ${gh.username}`}
+              >
+                {paddedDays.map((day) => (
+                  day.empty ? (
+                    <span class="w-full aspect-square rounded-[2px] opacity-0" aria-hidden="true" />
+                  ) : (
+                    <span
+                      class={`w-full aspect-square rounded-[2px] transition-transform hover:scale-125 ${levelClasses[day.level] ?? levelClasses[0]}`}
+                      title={`${day.count} contribution${day.count === 1 ? '' : 's'} on ${day.date}`}
+                    />
+                  )
+                ))}
+              </div>
             </div>
           </div>
 
@@ -99,11 +147,108 @@ const levelClasses: Record<number, string> = {
             <span>
               {gh.publicRepos} public repos ({gh.originalRepos} original) • {gh.totalStars} stars • {gh.followers} followers
             </span>
-            {syncedDate && <span>Synced {syncedDate}</span>}
+            {syncedDate && <span data-gh-stat="synced">Synced {syncedDate}</span>}
           </div>
         </div>
       </div>
     )}
+
+    <script is:inline define:vars={{ ghUsername: gh.username }}>
+      (() => {
+        const hydrateHeatmap = async () => {
+          try {
+            const res = await fetch(
+              `https://github-contributions-api.jogruber.de/v4/${encodeURIComponent(ghUsername)}?y=last`,
+              { headers: { Accept: 'application/json' } }
+            );
+            if (!res.ok) return;
+            const data = await res.json();
+            const days = data?.contributions;
+            const total = data?.total?.lastYear;
+            if (!Array.isArray(days) || days.length === 0) return;
+
+            const levelClasses = {
+              0: 'bg-base-300/70',
+              1: 'bg-primary/25',
+              2: 'bg-primary/50',
+              3: 'bg-primary/75',
+              4: 'bg-primary shadow-[0_0_8px] shadow-primary/60',
+            };
+
+            const computedTotal =
+              typeof total === 'number' && total > 0
+                ? total
+                : days.reduce((sum, d) => sum + (d.count || 0), 0);
+
+            const totalCard = document.querySelector('[data-gh-stat="total-card"]');
+            const totalHeading = document.querySelector('[data-gh-stat="total-heading"]');
+            const syncedEl = document.querySelector('[data-gh-stat="synced"]');
+            if (computedTotal > 0) {
+              if (totalCard) totalCard.textContent = computedTotal.toLocaleString();
+              if (totalHeading) totalHeading.textContent = computedTotal.toLocaleString();
+            }
+            if (syncedEl) {
+              syncedEl.textContent = 'Live from GitHub API';
+            }
+
+            const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            const padded = [];
+            const firstDow = new Date(`${days[0].date}T00:00:00Z`).getUTCDay();
+            for (let i = 0; i < firstDow; i++) padded.push({ empty: true });
+            for (const d of days) padded.push(d);
+            const weekCount = Math.ceil(padded.length / 7);
+
+            const scrollBox = document.getElementById('github-heatmap-scroll');
+            if (!scrollBox) return;
+            const [monthRow, grid] = scrollBox.querySelectorAll('.grid');
+            if (!monthRow || !grid) return;
+
+            monthRow.style.gridTemplateColumns = `repeat(${weekCount}, minmax(0, 1fr))`;
+            grid.style.gridTemplateColumns = `repeat(${weekCount}, minmax(0, 1fr))`;
+            grid.setAttribute('aria-label', `${computedTotal} GitHub contributions over the last year for ${ghUsername}`);
+
+            const monthFrag = document.createDocumentFragment();
+            let lastMonth = -1;
+            for (let w = 0; w < weekCount; w++) {
+              const span = document.createElement('span');
+              span.className = 'truncate';
+              const firstReal = padded.slice(w * 7, w * 7 + 7).find((c) => !c.empty);
+              if (firstReal) {
+                const m = new Date(`${firstReal.date}T00:00:00Z`).getUTCMonth();
+                if (m !== lastMonth) {
+                  span.textContent = monthNames[m];
+                  lastMonth = m;
+                }
+              }
+              monthFrag.appendChild(span);
+            }
+            monthRow.replaceChildren(monthFrag);
+
+            const cellFrag = document.createDocumentFragment();
+            for (const day of padded) {
+              const span = document.createElement('span');
+              if (day.empty) {
+                span.className = 'w-full aspect-square rounded-[2px] opacity-0';
+                span.setAttribute('aria-hidden', 'true');
+              } else {
+                span.className = `w-full aspect-square rounded-[2px] transition-transform hover:scale-125 ${levelClasses[day.level] ?? levelClasses[0]}`;
+                span.title = `${day.count} contribution${day.count === 1 ? '' : 's'} on ${day.date}`;
+              }
+              cellFrag.appendChild(span);
+            }
+            grid.replaceChildren(cellFrag);
+          } catch {
+            // Keep static snapshot rendered when offline or rate-limited
+          }
+        };
+
+        if ('requestIdleCallback' in window) {
+          window.requestIdleCallback(hydrateHeatmap, { timeout: 2500 });
+        } else {
+          window.addEventListener('load', hydrateHeatmap, { once: true });
+        }
+      })();
+    </script>
 
     {gh.topLanguages.length > 0 && (
       <div class="flex flex-wrap items-center gap-2 mb-8">
