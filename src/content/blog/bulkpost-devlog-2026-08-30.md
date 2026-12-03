@@ -12,17 +12,17 @@ BulkPost is headed somewhere specific: an agentic AI that plans, writes, posts, 
 
 The structure tells you where the product is headed:
 
-- `backend/` — Django API (models, admin, pyproject/uv). This is the agent core's host.
-- `frontend/` — Astro app (the future dashboard/queue).
-- `waitinglist/` — a standalone Astro + Netlify waitlist (the thing capturing demand before there's a product), Docker-ready.
-- `specs/` — the real planning artifacts: mvp.md, crm-cms-mvp.md, autopilot.md.
+- `backend/`: Django API (models, admin, pyproject/uv). This is the agent core's host.
+- `frontend/`: Astro app (the future dashboard/queue).
+- `waitinglist/`: a standalone Astro + Netlify waitlist capturing demand before the full app ships, Docker-ready.
+- `specs/`: the real planning artifacts (`mvp.md`, `crm-cms-mvp.md`, `autopilot.md`).
 
 So the repo is ahead of the code in one important sense: the positioning (spec + waitlist) shipped before the engine did. That is the right order for a building-in-public SaaS proto. Get the demand and the plan locked before over-building.
 
 ## Spec work (the meaningful commits this cycle)
 
-- `docs(Spec): I am creating a spec` — carving out the agent architecture doc.
-- `docs(README): removing AI tash` — cleaning the README of the AI-generated noise. Worth calling out because it's the recurring theme: the tool writes, but a human has to keep the repo honest.
+- `docs(Spec): I am creating a spec`: carving out the agent architecture doc.
+- `docs(README): removing AI tash`: cleaning the README of AI-generated noise. Worth calling out because it's the recurring theme: the tool writes, but a human has to keep the repo honest.
 
 ## Backend (the tail end of the model sprint)
 
