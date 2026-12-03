@@ -25,7 +25,13 @@ const mobileNavClass = (href: string) =>
         <ul tabindex="0"
             class="menu menu-sm dropdown-content mt-3 z-[1] p-2 border border-primary/40 bg-base-200 shadow-lg rounded-box w-52">
           <li><a class={mobileNavClass('/')} href="/" aria-current={isActive('/') ? 'page' : undefined}>Home</a></li>
-          <li><a class="min-h-11 btn btn-primary justify-start" href="/services/" aria-current={isActive('/service') || isActive('/services') ? 'page' : undefined} data-track-event="work_with_me_click" data-track-source="global_nav" data-track-placement="header_mobile_work_with_me" data-track-label="work-with-me">Work With Me</a></li>
+          <li class="my-1">
+            <div class="w-full cta-bump p-0 hover:bg-transparent">
+              <div class="aura aura-dual aura-sm text-secondary bg-base-300 duration-3000 rounded-field w-full">
+                <a class="min-h-11 btn btn-primary justify-start w-full" href="/services/" aria-current={isActive('/service') || isActive('/services') ? 'page' : undefined} data-track-event="work_with_me_click" data-track-source="global_nav" data-track-placement="header_mobile_work_with_me" data-track-label="work-with-me">Work With Me</a>
+              </div>
+            </div>
+          </li>
           <li><a class={mobileNavClass('/blog')} href="/blog" aria-current={isActive('/blog') ? 'page' : undefined}>Build Log</a></li>
           <li><a class={mobileNavClass('/products')} href="/products/" aria-current={isActive('/products') ? 'page' : undefined}>Products</a></li>
           <li><a class={mobileNavClass('/stack')} href="/stack/" aria-current={isActive('/stack') ? 'page' : undefined}>Stack &amp; Skills</a></li>
@@ -43,7 +49,11 @@ const mobileNavClass = (href: string) =>
       <a href="/stack/" class={navClass('/stack')} aria-current={isActive('/stack') ? 'page' : undefined}>Stack &amp; Skills</a>
       <a href="/socials" class={navClass('/socials')} aria-current={isActive('/socials') ? 'page' : undefined}>Socials</a>
       <a href="/legal" class={navClass('/legal')} aria-current={isActive('/legal') ? 'page' : undefined}>Legal</a>
-      <a href="/services/" class="btn btn-primary text-sm" aria-current={isActive('/service') || isActive('/services') ? 'page' : undefined} data-track-event="work_with_me_click" data-track-source="global_nav" data-track-placement="header_desktop_work_with_me" data-track-label="work-with-me">Work With Me</a>
+      <div class="inline-block cta-bump">
+        <div class="aura aura-dual aura-md text-secondary bg-base-300 duration-3000 rounded-field">
+          <a href="/services/" class="btn btn-primary text-sm" aria-current={isActive('/service') || isActive('/services') ? 'page' : undefined} data-track-event="work_with_me_click" data-track-source="global_nav" data-track-placement="header_desktop_work_with_me" data-track-label="work-with-me">Work With Me</a>
+        </div>
+      </div>
     </div>
   </div>
 </header>
