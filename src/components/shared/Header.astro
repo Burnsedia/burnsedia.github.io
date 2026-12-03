@@ -7,8 +7,8 @@ const navClass = (href: string) =>
 const mobileNavClass = (href: string) =>
   isActive(href) ? 'min-h-11 btn btn-ghost justify-start text-primary font-semibold' : 'min-h-11 btn btn-ghost justify-start';
 ---
-<header class="w-full fixed top-0 z-10 backdrop-blur-md py-4 border-b border-primary/20">
-  <div class="navbar container mx-auto px-4">
+<header class="w-full fixed top-0 z-40 bg-base-100/80 backdrop-blur-md py-4 border-b border-primary/20">
+  <div class="navbar max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="navbar-start flex items-center gap-2">
       <!-- Hamburger (mobile only) -->
       <div class="dropdown lg:hidden">
@@ -25,8 +25,10 @@ const mobileNavClass = (href: string) =>
         <ul tabindex="0"
             class="menu menu-sm dropdown-content mt-3 z-[1] p-2 border border-primary/40 bg-base-200 shadow-lg rounded-box w-52">
           <li><a class={mobileNavClass('/')} href="/" aria-current={isActive('/') ? 'page' : undefined}>Home</a></li>
-          <li><a class="min-h-11 btn btn-primary justify-start" href="/service" aria-current={isActive('/service') || isActive('/services') ? 'page' : undefined} data-track-event="work_with_me_click" data-track-source="global_nav" data-track-placement="header_mobile_work_with_me" data-track-label="work-with-me">Work With Me</a></li>
+          <li><a class="min-h-11 btn btn-primary justify-start" href="/services/" aria-current={isActive('/service') || isActive('/services') ? 'page' : undefined} data-track-event="work_with_me_click" data-track-source="global_nav" data-track-placement="header_mobile_work_with_me" data-track-label="work-with-me">Work With Me</a></li>
           <li><a class={mobileNavClass('/blog')} href="/blog" aria-current={isActive('/blog') ? 'page' : undefined}>Build Log</a></li>
+          <li><a class={mobileNavClass('/products')} href="/products/" aria-current={isActive('/products') ? 'page' : undefined}>Products</a></li>
+          <li><a class={mobileNavClass('/stack')} href="/stack/" aria-current={isActive('/stack') ? 'page' : undefined}>Stack &amp; Skills</a></li>
           <li><a class={mobileNavClass('/socials')} href="/socials" aria-current={isActive('/socials') ? 'page' : undefined}>Socials</a></li>
           <li><a class={mobileNavClass('/legal')} href="/legal" aria-current={isActive('/legal') ? 'page' : undefined}>Legal</a></li>
         </ul>
@@ -37,9 +39,11 @@ const mobileNavClass = (href: string) =>
     <!-- RIGHT: Links (desktop only) -->
     <div class="navbar-end hidden lg:flex gap-2">
       <a href="/blog" class={navClass('/blog')} aria-current={isActive('/blog') ? 'page' : undefined}>Build Log</a>
+      <a href="/products/" class={navClass('/products')} aria-current={isActive('/products') ? 'page' : undefined}>Products</a>
+      <a href="/stack/" class={navClass('/stack')} aria-current={isActive('/stack') ? 'page' : undefined}>Stack &amp; Skills</a>
       <a href="/socials" class={navClass('/socials')} aria-current={isActive('/socials') ? 'page' : undefined}>Socials</a>
       <a href="/legal" class={navClass('/legal')} aria-current={isActive('/legal') ? 'page' : undefined}>Legal</a>
-      <a href="/service" class="btn btn-primary text-sm" aria-current={isActive('/service') || isActive('/services') ? 'page' : undefined} data-track-event="work_with_me_click" data-track-source="global_nav" data-track-placement="header_desktop_work_with_me" data-track-label="work-with-me">Work With Me</a>
+      <a href="/services/" class="btn btn-primary text-sm" aria-current={isActive('/service') || isActive('/services') ? 'page' : undefined} data-track-event="work_with_me_click" data-track-source="global_nav" data-track-placement="header_desktop_work_with_me" data-track-label="work-with-me">Work With Me</a>
     </div>
   </div>
 </header>
