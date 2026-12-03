@@ -138,13 +138,13 @@
 
   .page-spotlight {
     background: radial-gradient(
-      560px circle at var(--page-x, 50vw) var(--page-y, 30vh),
-      oklch(71% 0.202 349.761 / 0.17),
-      oklch(82% 0.111 230.318 / 0.09) 42%,
-      transparent 72%
+      220px circle at var(--page-x, 50vw) var(--page-y, 30vh),
+      oklch(71% 0.202 349.761 / 0.22),
+      oklch(82% 0.111 230.318 / 0.09) 38%,
+      transparent 68%
     );
     opacity: 0;
-    transition: opacity 250ms ease;
+    transition: opacity 220ms ease;
   }
 
   .page-spotlight[data-active="true"] {
@@ -209,10 +209,10 @@
     opacity: 0;
     transition: opacity 200ms ease;
     background: radial-gradient(
-      var(--spot-size, 400px) circle at var(--spot-x, 50%) var(--spot-y, 50%),
-      oklch(71% 0.202 349.761 / 0.26),
-      oklch(82% 0.111 230.318 / 0.12) 45%,
-      transparent 72%
+      var(--spot-size, 200px) circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      oklch(71% 0.202 349.761 / 0.28),
+      oklch(82% 0.111 230.318 / 0.12) 40%,
+      transparent 70%
     );
   }
 
@@ -240,14 +240,39 @@
   }
 }
 
+@property --aura-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
 @keyframes terminal-blink {
   0%, 50% { opacity: 1; }
   51%, 100% { opacity: 0; }
+}
+
+@keyframes cta-bump {
+  0%, 78%, 100% { transform: translateY(0) scale(1); }
+  84% { transform: translateY(-4px) scale(1.03); }
+  90% { transform: translateY(0) scale(1); }
+  94% { transform: translateY(-2px) scale(1.015); }
+}
+
+.cta-bump {
+  animation: cta-bump 4.5s ease-in-out infinite;
+}
+
+.cta-bump:hover {
+  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .terminal-cursor {
     animation: none;
     opacity: 0.5;
+  }
+
+  .cta-bump {
+    animation: none;
   }
 }
