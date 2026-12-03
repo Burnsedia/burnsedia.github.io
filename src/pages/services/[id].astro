@@ -141,6 +141,39 @@ const primaryHref = service.ctaType === 'stripe' ? STRIPE_RETAINER_URL : INTRO_C
           </div>
         )}
 
+        {service.workflowExamples && service.workflowExamples.length > 0 && (
+          <div class="space-y-4">
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Example starter workflows</h2>
+            <div class="grid gap-5 md:grid-cols-3">
+              {service.workflowExamples.map((wf) => (
+                <article class="card bg-base-200 border border-base-content/10 hover:border-primary transition">
+                  <div class="card-body p-6 gap-2">
+                    <h3 class="font-bold text-lg">{wf.title}</h3>
+                    <p class="text-sm text-base-content/75 leading-relaxed">{wf.detail}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {service.processSteps && service.processSteps.length > 0 && (
+          <div class="space-y-4">
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">How delivery works</h2>
+            <div class="grid gap-5 md:grid-cols-3">
+              {service.processSteps.map((ps) => (
+                <article class="card bg-base-200 border border-base-content/10">
+                  <div class="card-body p-6 gap-2">
+                    <span class="font-mono text-xs text-primary">{ps.step}</span>
+                    <h3 class="font-bold text-lg">{ps.title}</h3>
+                    <p class="text-sm text-base-content/75 leading-relaxed">{ps.detail}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        )}
+
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <article class="lg:col-span-7 card bg-base-200 border border-base-content/10">
             <div class="card-body space-y-4">
