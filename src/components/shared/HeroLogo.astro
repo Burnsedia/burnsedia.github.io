@@ -26,9 +26,9 @@ const auraClass = size === 'sm' ? 'hex-aura-sm' : 'hex-aura';
         <Image
           src={LOGO}
           alt="Burnsedia logo"
-          width={900}
-          height={900}
-          quality={70}
+          widths={[256, 480, 720]}
+          sizes="(max-width: 640px) 256px, 480px"
+          quality={72}
           loading="eager"
           fetchpriority="high"
           decoding="async"
@@ -49,9 +49,9 @@ const auraClass = size === 'sm' ? 'hex-aura-sm' : 'hex-aura';
   <Image
     src={LOGO}
     alt="Burnsedia logo"
-    width={900}
-    height={900}
-    quality={70}
+    widths={[128, 256, 480]}
+    sizes="(max-width: 640px) 128px, 256px"
+    quality={72}
     loading="eager"
     fetchpriority="high"
     decoding="async"
