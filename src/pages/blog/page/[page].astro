@@ -1,0 +1,75 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
+import PostsList from '../../../components/legacy/PostsList.astro';
+import PageHeader from '../../../components/shared/PageHeader.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { BLOG_DESCRIPTION, SITE_TITLE } from '../../../consts';
+import { BLOG_PAGE_SIZE, splitFeaturedAndArchive } from '../../../utils/blogPagination';
+
+export async function getStaticPaths() {
+  const allPosts = await getCollection('blog');
+  const { archivePosts, totalPages } = splitFeaturedAndArchive(allPosts);
+
+  const paths = [];
+  for (let pageNum = 2; pageNum <= totalPages; pageNum += 1) {
+    const start = (pageNum - 1) * BLOG_PAGE_SIZE;
+    paths.push({
+      params: { page: String(pageNum) },
+      props: {
+        currentPage: pageNum,
+        totalPages,
+        pagePosts: archivePosts.slice(start, start + BLOG_PAGE_SIZE),
+        totalArchiveCount: archivePosts.length,
+      },
+    });
+  }
+  return paths;
+}
+
+interface Props {
+  currentPage: number;
+  totalPages: number;
+  pagePosts: CollectionEntry<'blog'>[];
+  totalArchiveCount: number;
+}
+
+const { currentPage, totalPages, pagePosts, totalArchiveCount } = Astro.props as Props;
+const baseUrl = Astro.site?.toString() ?? 'https://baileyburnsed.dev';
+const toAbsoluteUrl = (path: string) => new URL(path, baseUrl).toString();
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: toAbsoluteUrl('/') },
+    { '@type': 'ListItem', position: 2, name: 'Blog', item: toAbsoluteUrl('/blog/') },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: `Page ${currentPage}`,
+      item: toAbsoluteUrl(`/blog/page/${currentPage}/`),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={`Blog — Page ${currentPage} | ${SITE_TITLE}`}
+  description={BLOG_DESCRIPTION}
+  canonical={`/blog/page/${currentPage}/`}
+>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  <PageHeader
+    eyebrow={`Build Log • Page ${currentPage}`}
+    title={`Build Log — Page ${currentPage}`}
+    description="Archived engineering guides, devlogs, and daily tech briefs."
+  />
+  <PostsList
+    currentPage={currentPage}
+    totalPages={totalPages}
+    pagePosts={pagePosts}
+    featuredPost={null}
+    totalArchiveCount={totalArchiveCount}
+  />
+</BaseLayout>
