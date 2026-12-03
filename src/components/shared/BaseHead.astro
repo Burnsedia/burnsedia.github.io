@@ -40,6 +40,21 @@ const gaId = import.meta.env.PUBLIC_GA_ID || 'G-LRMSZ4V1XG';
 const enableAnalytics = isProd && Boolean(gaId);
 ---
 
+<!-- Global Metadata (charset & viewport first for Lighthouse Best Practices 100) -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="apple-touch-icon" href="/CyberPunkLogo2.jpg" />
+<link rel="manifest" href="/manifest.json" />
+<meta name="theme-color" content="#000000" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Burnsedia" />
+<meta name="generator" content={Astro.generator} />
+<meta name="language" content="en" />
+<meta name="robots" content={robots} />
+<meta name="author" content={author} />
+
 <!-- ====================================================================== -->
 <!-- 🔥 Performance Fixes for Lighthouse 100                                 -->
 <!-- ====================================================================== -->
@@ -68,19 +83,6 @@ const enableAnalytics = isProd && Boolean(gaId);
     />
   </>
 )}
-
-<!-- ====================================================================== -->
-<!-- 🔥 Your Original Metadata (untouched, only cleaned & kept as-is)       -->
-<!-- ====================================================================== -->
-
-<!-- Global Metadata -->
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<meta name="generator" content={Astro.generator} />
-<meta name="language" content="en" />
-<meta name="robots" content={robots} />
-<meta name="author" content={author} />
 
 <!-- Geo tags for local SEO -->
 <meta name="geo.region" content="US-GA" />

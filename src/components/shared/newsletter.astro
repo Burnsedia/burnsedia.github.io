@@ -20,10 +20,10 @@ import { NEWSLETTER_CTA_LABEL, NEWSLETTER_DESCRIPTION, NEWSLETTER_NAME } from '.
         phrases={['One real agent deployment story', 'Hermes & OpenClaw VPS configs', 'Hard spend caps & cost breakdowns', 'What broke and how I fixed it']}
         loop={true}
       />
-      <form name="newsletter" method="POST" data-netlify="true" action="/thank-you" class="join pt-2" data-track-source="newsletter_page" data-track-placement="newsletter_hero_form">
+      <form name="newsletter" method="POST" data-netlify="true" action="/thank-you" class="join join-vertical sm:join-horizontal w-full sm:w-auto pt-2" data-track-source="newsletter_page" data-track-placement="newsletter_hero_form">
   <input type="hidden" name="form-name" value="newsletter" />
-  <div>
-    <label class="input validator join-item">
+  <div class="w-full sm:w-auto">
+    <label class="input validator join-item w-full sm:w-72">
       <svg
         class="h-[1em] opacity-50"
         xmlns="http://www.w3.org/2000/svg"

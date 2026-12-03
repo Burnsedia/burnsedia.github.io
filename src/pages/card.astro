@@ -1,0 +1,305 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import QRCode from 'qrcode';
+import LOGO from '../assets/CyberPunkLogo2.jpg';
+import { INTRO_CALL_URL, SITE_TITLE } from '../consts';
+
+const baseUrl = Astro.site?.toString() ?? 'https://baileyburnsed.dev';
+const cardUrl = new URL('/card/', baseUrl).toString();
+
+const vcardPayload = [
+  'BEGIN:VCARD',
+  'VERSION:3.0',
+  'N:Burnsed;Bailey;;;',
+  'FN:Bailey Burnsed',
+  'ORG:Burnsedia',
+  'TITLE:Software & AI Systems Engineer',
+  'EMAIL;TYPE=INTERNET,WORK:mail@baileyburnsed.dev',
+  'URL:https://baileyburnsed.dev',
+  'URL;TYPE=WORK:https://baileyburnsed.dev/services/',
+  'ADR;TYPE=WORK:;;Atlanta;GA;;USA',
+  'END:VCARD',
+].join('\r\n');
+
+const vcardQrSvg = await QRCode.toString(vcardPayload, {
+  type: 'svg',
+  errorCorrectionLevel: 'M',
+  margin: 2,
+  color: {
+    dark: '#09090b',
+    light: '#ffffff',
+  },
+});
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Bailey Burnsed',
+  jobTitle: 'Independent Software & AI Systems Engineer',
+  url: baseUrl,
+  email: 'mailto:mail@baileyburnsed.dev',
+  worksFor: { '@type': 'Organization', name: 'Burnsedia', url: baseUrl },
+  address: { '@type': 'PostalAddress', addressLocality: 'Atlanta', addressRegion: 'GA', addressCountry: 'US' },
+  sameAs: [
+    'https://github.com/Burnsedia',
+    'https://www.linkedin.com/in/bailey-burnsed-50051115a/',
+    'https://x.com/baileyburnsed',
+  ],
+};
+---
+
+<BaseLayout
+  title={`Business Card | ${SITE_TITLE}`}
+  description="Tap-to-flip 3D digital business card for Bailey Burnsed (Burnsedia) with a scannable vCard QR code on the back."
+  canonical="/card/"
+>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+
+  <section class="w-full py-12 md:py-20">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center">
+      <p class="font-mono text-xs uppercase tracking-wider text-primary mb-2">
+        Interactive 3D Business Card • Tap to Flip &amp; Scan
+      </p>
+      <h1 class="text-3xl sm:text-5xl font-bold tracking-tight mb-3">
+        Bailey Burnsed
+      </h1>
+      <p class="text-base sm:text-lg text-base-content/75 max-w-xl mb-10">
+        Tap the card to flip it over and scan the QR code straight into your phone contacts.
+      </p>
+
+      <!-- Tap-to-Flip 3D Business Card (DaisyUI hover-3d tilt + 180deg flip) -->
+      <div
+        id="flip-card-trigger"
+        role="button"
+        tabindex="0"
+        aria-pressed="false"
+        aria-label="Flip Bailey Burnsed business card to reveal scannable QR contact code"
+        class="hover-3d card-flip-host w-full max-w-[480px] mb-10 text-left cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-box"
+      >
+        <div class="card-flip-scene w-full aspect-[1.62/1]">
+          <div id="flip-card-inner" class="card-flip-inner relative w-full h-full">
+            <!-- FRONT FACE -->
+            <div
+              class="card-flip-face absolute inset-0 rounded-box border border-primary/50 bg-base-200 p-6 sm:p-7 flex flex-col justify-between overflow-hidden shadow-2xl"
+              style="background-image: radial-gradient(circle at 88% 18%, oklch(71% 0.202 349.761 / 0.28), transparent 48%), radial-gradient(circle at 12% 90%, oklch(82% 0.111 230.318 / 0.22), transparent 52%), linear-gradient(135deg, oklch(12% 0.008 300), oklch(6% 0.004 260));"
+            >
+              <!-- Top Row: Brand Identity + Hex Emblem -->
+              <div class="flex items-start justify-between gap-4">
+                <div class="space-y-1">
+                  <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-secondary">
+                    BURNSEDIΛ • ATLANTA, GA
+                  </p>
+                  <h2 class="font-mono text-xl sm:text-2xl font-bold tracking-tight text-base-content">
+                    Bailey Burnsed
+                  </h2>
+                  <p class="text-xs sm:text-sm text-base-content/75">
+                    Software &amp; AI Systems Engineer
+                  </p>
+                </div>
+                <div class="w-14 h-14 sm:w-16 sm:h-16 shrink-0 hex-aura-sm">
+                  <div class="p-0.5 bg-info mask mask-hexagon w-full h-full">
+                    <Image
+                      src={LOGO}
+                      alt="Burnsedia logo"
+                      width={128}
+                      height={128}
+                      quality={85}
+                      loading="eager"
+                      class="w-full h-full object-cover mask mask-hexagon"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Middle Row: Core Capabilities -->
+              <div class="flex flex-wrap gap-1.5 my-1">
+                <span class="badge badge-primary badge-xs font-mono">Full-Stack MVPs</span>
+                <span class="badge badge-secondary badge-xs font-mono">Hermes &amp; OpenClaw</span>
+                <span class="badge badge-outline badge-xs font-mono text-base-content/80">Security Audits</span>
+              </div>
+
+              <!-- Bottom Row: Contact Info + Flip Cue -->
+              <div class="flex items-end justify-between gap-3 pt-3 border-t border-base-content/15 font-mono text-[11px] sm:text-xs">
+                <div class="space-y-0.5">
+                  <p class="text-primary font-semibold">baileyburnsed.dev</p>
+                  <p class="text-base-content/70">mail@baileyburnsed.dev</p>
+                </div>
+                <div class="text-right space-y-0.5">
+                  <p class="text-secondary font-semibold">Tap for QR ↻</p>
+                  <p class="text-base-content/55">Flat-Rate • Async</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- BACK FACE (Scannable vCard QR Code) -->
+            <div
+              class="card-flip-face card-flip-back absolute inset-0 rounded-box border border-secondary/60 bg-base-200 p-5 sm:p-6 flex items-center justify-between gap-5 overflow-hidden shadow-2xl"
+              style="background-image: radial-gradient(circle at 18% 20%, oklch(82% 0.111 230.318 / 0.24), transparent 50%), radial-gradient(circle at 86% 85%, oklch(71% 0.202 349.761 / 0.22), transparent 52%), linear-gradient(135deg, oklch(11% 0.008 260), oklch(6% 0.004 300));"
+            >
+              <div class="shrink-0 rounded-box bg-white p-2 border-2 border-secondary/50 shadow-lg w-36 h-36 sm:w-44 sm:h-44 flex items-center justify-center [&>svg]:w-full [&>svg]:h-full" aria-label="Scannable vCard QR code to add Bailey Burnsed to contacts" set:html={vcardQrSvg} />
+
+              <div class="flex-1 h-full flex flex-col justify-between py-1 text-left">
+                <div class="space-y-1.5">
+                  <span class="badge badge-secondary badge-xs font-mono uppercase">Scan to Save</span>
+                  <h2 class="font-mono text-lg sm:text-xl font-bold text-base-content leading-tight">
+                    Add Contact
+                  </h2>
+                  <p class="text-xs text-base-content/75 leading-relaxed">
+                    Point any iPhone or Android camera here to save Bailey Burnsed, Burnsedia, and baileyburnsed.dev.
+                  </p>
+                </div>
+                <div class="pt-2 border-t border-base-content/15 font-mono text-[11px] flex items-center justify-between gap-2">
+                  <span class="text-primary">vCard 3.0</span>
+                  <span class="text-secondary">Tap to flip ↻</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+
+      <!-- Primary Actions -->
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-8">
+        <button id="flip-card-btn" type="button" class="btn btn-secondary">
+          Flip to Scan QR ↻
+        </button>
+        <a
+          href="/bailey-burnsed.vcf"
+          download="bailey-burnsed.vcf"
+          class="btn btn-outline btn-secondary"
+        >
+          Download Contact (.vcf)
+        </a>
+        <div class="inline-block cta-bump">
+          <div class="aura aura-dual aura-md text-secondary bg-base-300 duration-3000 rounded-field">
+            <a href="/services/" class="btn btn-primary">Work With Me</a>
+          </div>
+        </div>
+        <a
+          href={INTRO_CALL_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-outline"
+        >
+          Book 15-Min Call
+        </a>
+        <button id="copy-card-url-btn" type="button" class="btn btn-ghost font-mono text-xs" data-url={cardUrl}>
+          Copy Card Link
+        </button>
+      </div>
+
+      <!-- Quick Links Strip -->
+      <div class="flex flex-wrap items-center justify-center gap-2 text-xs font-mono">
+        <a href="https://github.com/Burnsedia" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-xs">
+          GitHub ↗
+        </a>
+        <a href="https://www.linkedin.com/in/bailey-burnsed-50051115a/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-xs">
+          LinkedIn ↗
+        </a>
+        <a href="https://x.com/baileyburnsed" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-xs">
+          X / Twitter ↗
+        </a>
+        <a href="/products/" class="btn btn-ghost btn-xs">Products</a>
+        <a href="/blog/" class="btn btn-ghost btn-xs">Build Log</a>
+        <a href="/newsletter/" class="btn btn-ghost btn-xs">Newsletter</a>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    /* Keep hover-3d first child from flattening 3D backface flip */
+    .card-flip-host > :first-child {
+      overflow: visible !important;
+      transform-style: preserve-3d;
+    }
+
+    .card-flip-host > :first-child::before {
+      border-radius: var(--radius-box);
+    }
+
+    .card-flip-scene {
+      perspective: 1200px;
+    }
+
+    .card-flip-inner {
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card-flip-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-flip-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .card-flip-back {
+      transform: rotateY(180deg);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card-flip-inner {
+        transition: transform 0.01ms linear;
+      }
+    }
+  </style>
+
+  <script is:inline>
+    (() => {
+      const trigger = document.getElementById('flip-card-trigger');
+      const inner = document.getElementById('flip-card-inner');
+      const flipBtn = document.getElementById('flip-card-btn');
+
+      const toggleFlip = () => {
+        if (!inner || !trigger) return;
+        const flipped = inner.classList.toggle('is-flipped');
+        trigger.setAttribute('aria-pressed', String(flipped));
+        if (flipBtn) {
+          flipBtn.textContent = flipped ? 'Flip to Front ↻' : 'Flip to Scan QR ↻';
+        }
+      };
+
+      if (trigger) {
+        trigger.addEventListener('click', toggleFlip);
+        trigger.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleFlip();
+          }
+        });
+      }
+
+      if (flipBtn) {
+        flipBtn.addEventListener('click', toggleFlip);
+      }
+
+      const copyBtn = document.getElementById('copy-card-url-btn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+          const url = copyBtn.getAttribute('data-url') || window.location.href;
+          try {
+            await navigator.clipboard.writeText(url);
+            const prev = copyBtn.textContent;
+            copyBtn.textContent = 'Copied!';
+            setTimeout(() => {
+              copyBtn.textContent = prev || 'Copy Card Link';
+            }, 1800);
+          } catch {
+            // Clipboard fallback ignored
+          }
+        });
+      }
+    })();
+  </script>
+</BaseLayout>

@@ -3,7 +3,7 @@ const pathname = Astro.url.pathname;
 const isActive = (href: string) =>
   href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`);
 const navClass = (href: string) =>
-  isActive(href) ? 'btn btn-ghost text-sm text-primary font-semibold' : 'btn btn-ghost text-sm';
+  isActive(href) ? 'btn btn-ghost text-sm whitespace-nowrap text-primary font-semibold' : 'btn btn-ghost text-sm whitespace-nowrap';
 const mobileNavClass = (href: string) =>
   isActive(href) ? 'min-h-11 btn btn-ghost justify-start text-primary font-semibold' : 'min-h-11 btn btn-ghost justify-start';
 ---
@@ -25,10 +25,17 @@ const mobileNavClass = (href: string) =>
         <ul tabindex="0"
             class="menu menu-sm dropdown-content mt-3 z-[1] p-2 border border-primary/40 bg-base-200 shadow-lg rounded-box w-52">
           <li><a class={mobileNavClass('/')} href="/" aria-current={isActive('/') ? 'page' : undefined}>Home</a></li>
-          <li><a class="min-h-11 btn btn-primary justify-start" href="/services/" aria-current={isActive('/service') || isActive('/services') ? 'page' : undefined} data-track-event="work_with_me_click" data-track-source="global_nav" data-track-placement="header_mobile_work_with_me" data-track-label="work-with-me">Work With Me</a></li>
+          <li class="my-1">
+            <div class="w-full cta-bump p-0 hover:bg-transparent">
+              <div class="aura aura-dual aura-sm text-secondary bg-base-300 duration-3000 rounded-field w-full">
+                <a class="min-h-11 btn btn-primary justify-start w-full" href="/services/" aria-current={isActive('/service') || isActive('/services') ? 'page' : undefined} data-track-event="work_with_me_click" data-track-source="global_nav" data-track-placement="header_mobile_work_with_me" data-track-label="work-with-me">Work With Me</a>
+              </div>
+            </div>
+          </li>
           <li><a class={mobileNavClass('/blog')} href="/blog" aria-current={isActive('/blog') ? 'page' : undefined}>Build Log</a></li>
           <li><a class={mobileNavClass('/products')} href="/products/" aria-current={isActive('/products') ? 'page' : undefined}>Products</a></li>
           <li><a class={mobileNavClass('/stack')} href="/stack/" aria-current={isActive('/stack') ? 'page' : undefined}>Stack &amp; Skills</a></li>
+          <li><a class={mobileNavClass('/card')} href="/card/" aria-current={isActive('/card') ? 'page' : undefined}>Card</a></li>
           <li><a class={mobileNavClass('/socials')} href="/socials" aria-current={isActive('/socials') ? 'page' : undefined}>Socials</a></li>
           <li><a class={mobileNavClass('/legal')} href="/legal" aria-current={isActive('/legal') ? 'page' : undefined}>Legal</a></li>
         </ul>
@@ -41,9 +48,13 @@ const mobileNavClass = (href: string) =>
       <a href="/blog" class={navClass('/blog')} aria-current={isActive('/blog') ? 'page' : undefined}>Build Log</a>
       <a href="/products/" class={navClass('/products')} aria-current={isActive('/products') ? 'page' : undefined}>Products</a>
       <a href="/stack/" class={navClass('/stack')} aria-current={isActive('/stack') ? 'page' : undefined}>Stack &amp; Skills</a>
+      <a href="/card/" class={navClass('/card')} aria-current={isActive('/card') ? 'page' : undefined}>Card</a>
       <a href="/socials" class={navClass('/socials')} aria-current={isActive('/socials') ? 'page' : undefined}>Socials</a>
-      <a href="/legal" class={navClass('/legal')} aria-current={isActive('/legal') ? 'page' : undefined}>Legal</a>
-      <a href="/services/" class="btn btn-primary text-sm" aria-current={isActive('/service') || isActive('/services') ? 'page' : undefined} data-track-event="work_with_me_click" data-track-source="global_nav" data-track-placement="header_desktop_work_with_me" data-track-label="work-with-me">Work With Me</a>
+      <div class="inline-block shrink-0 cta-bump">
+        <div class="aura aura-dual aura-md text-secondary bg-base-300 duration-3000 rounded-field">
+          <a href="/services/" class="btn btn-primary text-sm whitespace-nowrap" aria-current={isActive('/service') || isActive('/services') ? 'page' : undefined} data-track-event="work_with_me_click" data-track-source="global_nav" data-track-placement="header_desktop_work_with_me" data-track-label="work-with-me">Work With Me</a>
+        </div>
+      </div>
     </div>
   </div>
 </header>

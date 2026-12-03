@@ -21,27 +21,37 @@ const auraClass = size === 'sm' ? 'hex-aura-sm' : 'hex-aura';
 
 {framed ? (
   <div class={`${auraClass} w-full`}>
-    <div class={`${borderClass} bg-info mask mask-hexagon`}>
-      <Image
-        src={LOGO}
-        alt="Burnsedia logo"
-        width={900}
-        height={900}
-        quality={70}
-        loading="eager"
-        fetchpriority="high"
-        decoding="async"
-        class={`w-full h-full object-cover mask mask-hexagon ${className}`}
-      />
+    <div class="hover-3d w-full">
+      <div class={`${borderClass} bg-info mask mask-hexagon w-full`}>
+        <Image
+          src={LOGO}
+          alt="Burnsedia logo"
+          widths={[256, 480, 720]}
+          sizes="(max-width: 640px) 256px, 480px"
+          quality={72}
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+          class={`w-full h-full object-cover mask mask-hexagon ${className}`}
+        />
+      </div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
     </div>
   </div>
 ) : (
   <Image
     src={LOGO}
     alt="Burnsedia logo"
-    width={900}
-    height={900}
-    quality={70}
+    widths={[128, 256, 480]}
+    sizes="(max-width: 640px) 128px, 256px"
+    quality={72}
     loading="eager"
     fetchpriority="high"
     decoding="async"

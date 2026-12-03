@@ -1,0 +1,12 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Burnsed;Bailey;;;
+FN:Bailey Burnsed
+ORG:Burnsedia
+TITLE:Independent Software & AI Systems Engineer
+EMAIL;TYPE=INTERNET,WORK:mail@baileyburnsed.dev
+URL:https://baileyburnsed.dev
+URL;TYPE=WORK:https://baileyburnsed.dev/services/
+ADR;TYPE=WORK:;;Atlanta;GA;;USA
+NOTE:Flat-rate async full-stack dev, IronSource code audits, and self-hosted Hermes & OpenClaw AI agent setups. GitHub: https://github.com/Burnsedia
+END:VCARD

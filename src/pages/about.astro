@@ -2,11 +2,12 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroTyping from '../components/shared/HeroTyping.astro';
 import HeroLogo from '../components/shared/HeroLogo.astro';
+import FounderPortraitCard from '../components/shared/FounderPortraitCard.astro';
 import { SITE_TITLE } from '../consts';
 ---
 <BaseLayout
   title={`About | ${SITE_TITLE}`}
-  description="I started coding at 9 and now help founders and small businesses ship practical software with clear ownership and no lock-in."
+  description="Bailey Burnsed is an Atlanta-based independent software and AI systems engineer with 15+ years of self-directed coding experience, PyATL leadership, and a design-first engineering approach."
   canonical="/about/"
 >
   <section class="hero py-12">
@@ -15,57 +16,214 @@ import { SITE_TITLE } from '../consts';
         <HeroLogo />
       </div>
       <div class="w-full">
+        <p class="font-mono text-xs uppercase tracking-wider text-primary mb-2">
+          Independent Software &amp; AI Systems Engineer • Atlanta, GA
+        </p>
         <h1 class="text-4xl sm:text-6xl font-bold mb-4">I build shit that works.</h1>
         <p class="text-lg sm:text-xl text-base-content/80 max-w-3xl mb-8">
-          No hype. No lock-in. No vaporware. I help founders and small businesses ship practical systems that are maintainable and actually useful.
+          I help founders and small businesses ship maintainable web apps, mobile products, and self-hosted AI systems with clear ownership and zero agency bloat.
         </p>
         <HeroTyping
           class="text-base sm:text-xl text-base-content/80 mb-6"
           prefix="I focus on"
-          phrases={['Product velocity', 'Systems ownership', 'Clear delivery', 'Sustainable growth']}
+          phrases={['Product velocity', 'Systems ownership', 'Clean UI craft', 'Private-cloud AI']}
         />
-        <a href="/services/" class="btn btn-primary">Work With Me</a>
+        <div class="flex flex-wrap items-center gap-4">
+          <div class="inline-block cta-bump">
+            <div class="aura aura-dual aura-lg text-secondary bg-base-300 duration-3000 rounded-field">
+              <a href="/services/" class="btn btn-primary">Work With Me</a>
+            </div>
+          </div>
+          <a href="/card/" class="btn btn-outline btn-accent">3D Business Card</a>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="w-full py-16 md:py-20">
     <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-      <h2 class="text-3xl sm:text-4xl font-bold mb-4">How I got here</h2>
-      <div class="max-w-3xl text-base-content/80 space-y-4">
-        <p>I started coding at 9 years old.</p>
-        <p>I learned C/C++, made Command and Conquer mods in Lua, then built Civilization V mods.</p>
-        <p>After high school, I took Harvard CS50, started building my own games, and moved into freelancing.</p>
-        <p>I am an autistic hacker nerd and former artist. That mix shapes how I build: practical systems, clear tradeoffs, and strong execution.</p>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-7">
+          <h2 class="text-3xl sm:text-4xl font-bold mb-4">How I got here</h2>
+          <div class="max-w-3xl text-base-content/80 space-y-4 leading-relaxed">
+            <p>
+              I started writing code at 9 years old, teaching myself C/C++ and Lua before moving into production client engineering. Over the last 8+ years, I have built and operated cloud backends, real-time APIs, and full-stack SaaS platforms across Node.js, TypeScript, Python/Django, Rust, AWS, and Docker.
+            </p>
+            <p>
+              Being self-taught is the edge clients actually hire me for. Every framework, deployment pipeline, and AI runtime I use was learned under real production deadlines, so I can drop into an unfamiliar codebase, find the root cause, and ship working fixes fast without waiting for a playbook.
+            </p>
+            <p>
+              I also come from a visual art background, so I care about interface craft as much as server reliability. Today I hold a Google Project Management Professional Certificate, co-organize PyATL in Atlanta, build open-source developer tools in public, and run Burnsedia as a flat-rate async engineering partner.
+            </p>
+          </div>
+        </div>
+        <div class="lg:col-span-5 flex justify-center lg:justify-end">
+          <FounderPortraitCard class="max-w-xs sm:max-w-sm" />
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="w-full py-16 md:py-20">
+  <section class="w-full py-12 md:py-16">
     <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-      <h2 class="text-3xl sm:text-4xl font-bold mb-4">How I build</h2>
-      <ul class="space-y-3 text-base-content/80 max-w-3xl">
-        <li><strong>Local-first by default:</strong> Keep ownership close and use cloud only when needed.</li>
-        <li><strong>Practical over overengineered:</strong> Solve today&apos;s problem cleanly and leave room to scale.</li>
-        <li><strong>No lock-in:</strong> Use portable stacks and reversible technical decisions.</li>
-        <li><strong>No vaporware:</strong> Working increments beat slide decks and promises.</li>
-        <li><strong>Direct and respectful:</strong> Blunt about systems, collaborative with people.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="w-full py-16 md:py-20">
-    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-      <h2 class="text-3xl sm:text-4xl font-bold mb-4">Off the clock</h2>
-      <p class="text-lg text-base-content/70 mb-6 max-w-3xl">
-        I still keep a builder mindset outside client work.
+      <h2 class="text-3xl sm:text-4xl font-bold mb-3">Experience &amp; open source</h2>
+      <p class="text-base text-base-content/70 mb-8 max-w-2xl">
+        Production engineering roles, founder builds, and open-source tools shipped in public.
       </p>
-      <ul class="list-disc pl-6 space-y-2 text-base-content/80 max-w-3xl">
-        <li>Digital art in Blender</li>
-        <li>Building games in Godot</li>
-        <li>CTF challenges and security puzzles</li>
-        <li>Rust experiments and tools</li>
-      </ul>
+      <div class="grid gap-5 md:grid-cols-2 mb-8">
+        <article class="card bg-base-200 border border-base-content/10 hover:border-primary transition">
+          <div class="card-body p-6 gap-2">
+            <p class="font-mono text-xs text-primary">2023 to 2025 • Senior Consultant</p>
+            <h3 class="card-title text-lg">Senior Backend &amp; PM • DeepRootsCoop</h3>
+            <p class="text-sm text-base-content/75 leading-relaxed">
+              Led backend architecture, Node.js/TypeScript REST APIs, auth/authorization, AWS infrastructure (EC2, S3, IAM, CloudWatch), and CI/CD delivery for a production SaaS platform.
+            </p>
+          </div>
+        </article>
+        <article class="card bg-base-200 border border-base-content/10 hover:border-primary transition">
+          <div class="card-body p-6 gap-2">
+            <p class="font-mono text-xs text-primary">2023 to 2025 • Senior Consultant</p>
+            <h3 class="card-title text-lg">Senior Backend Engineer • TheHub.systems</h3>
+            <p class="text-sm text-base-content/75 leading-relaxed">
+              Built real-time Node.js, TypeScript, and WebSockets backend services containerized with Docker, GitHub Actions CI/CD, and AWS logging and monitoring.
+            </p>
+          </div>
+        </article>
+        <article class="card bg-base-200 border border-base-content/10 hover:border-primary transition">
+          <div class="card-body p-6 gap-2">
+            <p class="font-mono text-xs text-primary">2022 to 2023 • Founder</p>
+            <h3 class="card-title text-lg">Founder &amp; Full-Stack Engineer • initPro.dev</h3>
+            <p class="text-sm text-base-content/75 leading-relaxed">
+              Founded and built an educational developer startup from scratch, owning product architecture, Node.js and Python/Django APIs, frontend delivery, and operations.
+            </p>
+          </div>
+        </article>
+        <article class="card bg-base-200 border border-base-content/10 hover:border-primary transition">
+          <div class="card-body p-6 gap-2">
+            <p class="font-mono text-xs text-primary">2021 to 2022 • Open Source &amp; Security</p>
+            <h3 class="card-title text-lg">Full-Stack Engineer • DataTorch &amp; <a href="https://rietta.com" target="_blank" rel="noopener noreferrer" class="link link-hover hover:text-primary">Rietta Security</a></h3>
+            <p class="text-sm text-base-content/75 leading-relaxed">
+              Built GraphQL microservices, Nuxt.js frontends, and open-source Go CLI contributions at DataTorch, plus Django REST APIs and Pytest/Selenium security test suites at Rietta.
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <div class="card bg-base-200 border border-base-content/10">
+        <div class="card-body p-6 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="space-y-2">
+            <p class="font-mono text-xs uppercase tracking-wider text-secondary">Open Source &amp; Community</p>
+            <h3 class="text-xl font-bold">Building and sharing in public</h3>
+            <p class="text-sm text-base-content/75 leading-relaxed">
+              I publish working tools under open licenses (<a href="/products/sherlock-mcp/" class="link link-primary">sherlock-mcp</a>, <a href="/products/django-agent/" class="link link-primary">Django-Agent</a>, <a href="/products/boomerbill/" class="link link-primary">boomerbill</a>, <a href="/products/nerdtime/" class="link link-primary">NerdTime</a>), contributed to open-source tools including DataTorch's Go CLI and LunarVim, and co-organize PyATL in Atlanta.
+            </p>
+          </div>
+          <div class="space-y-2">
+            <p class="font-mono text-xs uppercase tracking-wider text-primary">Credentials</p>
+            <h3 class="text-xl font-bold">Production &amp; delivery standards</h3>
+            <ul class="space-y-1.5 text-sm text-base-content/80 list-disc pl-5">
+              <li>8+ years building cloud and backend systems (AWS, Docker, Linux, CI/CD)</li>
+              <li>Enterprise contract delivery (AT&amp;T) alongside multi-year SaaS consulting</li>
+              <li>Google Project Management Professional Certificate (Coursera)</li>
+              <li>3,000+ GitHub contributions in the last 12 months</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="w-full py-12 md:py-16">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl sm:text-4xl font-bold mb-3">How I build</h2>
+      <p class="text-base text-base-content/70 mb-8 max-w-2xl">
+        The operating principles behind every client build, audit, and self-hosted AI setup.
+      </p>
+      <div class="grid gap-5 md:grid-cols-2">
+        <article class="card bg-base-200 border border-base-content/10 hover:border-primary transition">
+          <div class="card-body p-6 gap-2">
+            <span class="font-mono text-xs text-primary">01 • Ownership</span>
+            <h3 class="card-title text-lg">Infrastructure you own</h3>
+            <p class="text-sm text-base-content/75 leading-relaxed">
+              Every app and AI runtime ships containerized on your own VPS or cloud account, so you keep full IP and never get trapped by rising platform fees.
+            </p>
+          </div>
+        </article>
+        <article class="card bg-base-200 border border-base-content/10 hover:border-primary transition">
+          <div class="card-body p-6 gap-2">
+            <span class="font-mono text-xs text-primary">02 • Execution</span>
+            <h3 class="card-title text-lg">Working builds over slide decks</h3>
+            <p class="text-sm text-base-content/75 leading-relaxed">
+              Tasks move async on a shared Trello board and land as tested pull requests with plain-English notes or a short Loom walkthrough instead of meeting bloat.
+            </p>
+          </div>
+        </article>
+        <article class="card bg-base-200 border border-base-content/10 hover:border-primary transition">
+          <div class="card-body p-6 gap-2">
+            <span class="font-mono text-xs text-primary">03 • Architecture</span>
+            <h3 class="card-title text-lg">Practical before complex</h3>
+            <p class="text-sm text-base-content/75 leading-relaxed">
+              I pick proven stacks (Python/Django, Node/TypeScript, Vue/Astro, Flutter) that solve today's bottleneck cleanly and leave room to scale when real traffic arrives.
+            </p>
+          </div>
+        </article>
+        <article class="card bg-base-200 border border-base-content/10 hover:border-primary transition">
+          <div class="card-body p-6 gap-2">
+            <span class="font-mono text-xs text-primary">04 • Clarity</span>
+            <h3 class="card-title text-lg">Direct, honest tradeoffs</h3>
+            <p class="text-sm text-base-content/75 leading-relaxed">
+              You talk straight to the engineer writing the code. I set hard API spend caps early and tell you plainly what is worth building and what should be cut.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="w-full py-12 md:py-16">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl sm:text-4xl font-bold mb-3">Off the clock</h2>
+      <p class="text-base text-base-content/70 mb-8 max-w-2xl">
+        Side crafts that keep my design eye, systems instincts, and security habits sharp.
+      </p>
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <article class="card bg-base-200 border border-base-content/10 hover:border-secondary transition">
+          <div class="card-body p-5 gap-2">
+            <span class="font-mono text-xs text-secondary">Visual Craft</span>
+            <h3 class="card-title text-base">3D Art in Blender</h3>
+            <p class="text-sm text-base-content/75 leading-relaxed">
+              Lighting, composition, and 3D modeling keep my visual instincts sharp for interface polish.
+            </p>
+          </div>
+        </article>
+        <article class="card bg-base-200 border border-base-content/10 hover:border-secondary transition">
+          <div class="card-body p-5 gap-2">
+            <span class="font-mono text-xs text-secondary">Interactive Systems</span>
+            <h3 class="card-title text-base">Game Dev in Godot</h3>
+            <p class="text-sm text-base-content/75 leading-relaxed">
+              Building games sharpens state management, responsiveness, and UX feel under tight budgets.
+            </p>
+          </div>
+        </article>
+        <article class="card bg-base-200 border border-base-content/10 hover:border-secondary transition">
+          <div class="card-body p-5 gap-2">
+            <span class="font-mono text-xs text-secondary">Security</span>
+            <h3 class="card-title text-base">CTFs &amp; Puzzles</h3>
+            <p class="text-sm text-base-content/75 leading-relaxed">
+              Capture The Flag challenges keep my attacker mindset fresh for IronSource code and auth audits.
+            </p>
+          </div>
+        </article>
+        <article class="card bg-base-200 border border-base-content/10 hover:border-secondary transition">
+          <div class="card-body p-5 gap-2">
+            <span class="font-mono text-xs text-secondary">Tooling</span>
+            <h3 class="card-title text-base">Rust &amp; Linux</h3>
+            <p class="text-sm text-base-content/75 leading-relaxed">
+              Writing fast terminal tools like NerdTime and living in Neovim/tmux keeps my workflow fast.
+            </p>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 

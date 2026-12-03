@@ -1,0 +1,43 @@
+---
+import { Image } from 'astro:assets';
+import BAILEY_PORTRAIT from '../../assets/bailey-portrait.jpg';
+
+interface Props {
+  name?: string;
+  role?: string;
+  class?: string;
+}
+
+const {
+  name = 'Bailey Burnsed',
+  role = 'PyATL Co-Organizer',
+  class: className = 'max-w-sm',
+} = Astro.props as Props;
+---
+
+<div class={`hover-3d w-full ${className}`}>
+  <figure class="w-full overflow-hidden rounded-box border border-primary/35 bg-base-200 shadow-2xl">
+    <Image
+      src={BAILEY_PORTRAIT}
+      alt={`${name}, founder of Burnsedia`}
+      widths={[320, 480, 720]}
+      sizes="(max-width: 1024px) 320px, 384px"
+      quality={80}
+      loading="lazy"
+      decoding="async"
+      class="w-full h-auto object-cover"
+    />
+    <figcaption class="flex items-center justify-between gap-2 px-4 py-3 bg-base-100/95 border-t border-primary/20 font-mono text-xs">
+      <span class="text-base-content font-semibold">{name}</span>
+      <span class="text-secondary">{role}</span>
+    </figcaption>
+  </figure>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+  <div></div>
+</div>
