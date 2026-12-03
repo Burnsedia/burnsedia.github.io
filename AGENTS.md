@@ -2,153 +2,44 @@
 Guidance for coding agents working in this repository.
 
 ## Project Snapshot
-- Framework: Astro 5 with static output and TypeScript strict mode.
-- UI stack: Tailwind CSS v4 + DaisyUI.
-- Component mix: `.astro` primary, with React and Vue integrations available.
-- Content system: Astro content collections (`blog`, `courses`, `projects`).
-- Deployment target: Netlify (`netlify.toml` publishes `dist/`).
-- Node version: `24.2.0` (`.nvmrc`, Netlify env).
+- **Framework:** Astro 6 (static output) with TypeScript strict mode (`tsconfig.json`).
+- **UI Stack:** Tailwind CSS v4 + DaisyUI (`darksynthwave` theme).
+- **Content Collections:** `blog` and `courses` defined via glob loaders in `src/content.config.ts`. There is **no `projects` collection** — do not invent one.
+- **Deployment Target:** Netlify (`netlify.toml` publishes `dist/` with 301 redirects and CSP headers).
+- **Node Version:** `24.2.0` (`.nvmrc`).
+
+## Non-Negotiable Brand & Product Guardrails
+Read `docs/PLAN.md` as the **single source of truth** before making product, copy, or design changes.
+1. **Ignore `_archive/`:** Everything in `_archive/` is historical clutter from older pivots. Do not read it as active instructions or revive old plans from it.
+2. **Keep the Vaporwave / Dark Synthwave Aesthetic:** Do NOT flatten the site into a generic corporate gray template. Preserve the dark synthwave theme, neon pink/cyan accents, and hexagon brand identity while keeping typography and layout clean.
+3. **Keep the Consulting Storefront:** `baileyburnsed.dev` is both Bailey's engineering hub and active consulting storefront (IronSource Audits, Production AI Agent Setup for Hermes/OpenClaw, Async Unlimited Dev Partner). Never remove services or rewrite the site into a "portfolio-only / no storefront" site.
+4. **Enforce Async-Only Positioning:** Never add copy inviting recurring Zoom calls or synchronous meetings; emphasize async-first communication.
+5. **Preserve Valid Syntax:** Never put `//` comments in `.css` files and always run `npm run astro -- check` and `npm run build` before finishing.
 
 ## Repository Layout
-- `src/pages/`: route files (`index.astro`, `[...slug].astro`, etc.).
-- `src/layouts/`: page shell/layout components.
-- `src/components/`: reusable UI blocks.
-- `src/content/`: markdown content + collection schemas.
+- `docs/PLAN.md`: Single source of truth for business & content strategy.
+- `scripts/github-stats.mjs`: Live GitHub API stats fetcher (`npm run stats`).
+- `src/data/github-stats.json`: Committed source-of-truth GitHub stats snapshot.
+- `src/utils/githubStats.ts`: Typed loader used by Astro components (`HomeStats.astro`).
+- `src/pages/`: Route files (`index.astro`, `services/`, `blog/`, `courses/`, `legal.astro`, etc.).
+- `src/layouts/`: Page shell/layout components.
+- `src/components/`: Reusable UI blocks (`homepage/`, `shared/`, `marketing/`).
+- `src/content/`: Markdown content (`blog/`, `courses/`) + `src/content.config.ts`.
 - `src/styles/global.css`: Tailwind + DaisyUI setup and theme tokens.
-- `astro.config.mjs`: Astro and integrations configuration.
-- `tsconfig.json`: extends `astro/tsconfigs/strict`.
+- `_archive/`: Archived legacy specs, plans, sketches, and backup drafts (do not edit or treat as active).
 
-## Install And Local Dev
+## Commands
 ```bash
 npm install
-npm run dev
-```
-- `npm run start` is an alias for `npm run dev`.
-
-## Build, Lint, And Test Commands
-This repo has no dedicated npm scripts for lint/test; use Astro CLI directly.
-
-### Build
-```bash
-npm run build
-```
-- Produces static output in `dist/`.
-- Same command used by Netlify deploy build.
-
-### Preview Production Build
-```bash
-npm run preview
+npm run dev          # Local dev server
+npm run stats        # Refresh live GitHub stats snapshot via GitHub API
+npm run check        # Astro + TypeScript diagnostics gate
+npm run build        # Production static build (dist/)
+npm run preview      # Preview production build
 ```
 
-### Lint / Typecheck (Primary Gate)
-```bash
-npm run astro -- check
-```
-- Treat this as the main lint + type validation command.
-
-### Optional Utility Commands
-```bash
-npm run astro -- sync
-npm run astro -- check --minimumFailingSeverity warning
-```
-- `sync` regenerates content collection types.
-- Severity flag can make checks fail on warnings.
-
-## Single-Test / Targeted Validation
-There is currently **no automated test framework configured** (`vitest`, `jest`, `playwright`, etc.).
-No `*.test.*` or `*.spec.*` files are present.
-
-When asked to run a single test:
-- Explicitly state single-test execution is not available yet.
-- Use narrowest substitutes:
-  - `npm run astro -- check` for diagnostics/type issues.
-  - `npm run build` for route/content/build integrity.
-- If a test runner is later added, prefer:
-  - single file: `npx vitest run path/to/file.test.ts`
-  - single case: `npx vitest run -t "test name"`
-
-## Current Baseline Status
-- `npm run build` succeeds (with warnings/hints).
-- `npm run astro -- check` currently fails on pre-existing repo errors.
-- Do not assume a clean diagnostic baseline before edits.
-- Focus on avoiding new diagnostics in touched files.
-
-## Code Style Guidelines
-
-### General
-- Keep edits minimal, scoped, and aligned with nearby patterns.
-- Favor readability and straightforward logic over abstraction.
-- Remove dead code and unused imports when touched.
-
-### Imports
-- Keep imports at the top of frontmatter/script blocks.
-- Order imports: framework/runtime, local components, local utils/styles.
-- Use type-only imports where required by TS settings.
-  - Example: `import { getCollection, type CollectionEntry } from 'astro:content';`
-- Prefer consistent relative import style inside a file.
-
-### Formatting
-- Use semicolons in TS/JS contexts.
-- Prefer single quotes in TS/JS unless file context strongly differs.
-- Keep line length readable; wrap long attributes/objects.
-- Keep indentation style consistent within each edited file.
-- Preserve frontmatter and markdown formatting in content files.
-
-### Types And Type Safety
-- Assume strict TypeScript at all times.
-- Avoid implicit `any`; annotate props and function params.
-- Type `.astro` props explicitly where practical.
-- Guard nullable DOM lookups (`getElementById`, `querySelector`) before use.
-- Prefer narrow, explicit types for collection and route data.
-
-### Astro Conventions
-- Use `.astro` for static/server-rendered UI.
-- Use `client:*` hydration only on framework components (React/Vue), not Astro components.
-- Keep page data loading in route files or layout frontmatter.
-- Prefer `getCollection` patterns aligned with `src/content/config.ts` schemas.
-
-### Naming
-- Components/layouts: PascalCase filenames (`ProjectCard.astro`).
-- Variables/functions: camelCase.
-- Constants: UPPER_SNAKE_CASE (`SITE_TITLE`).
-- Routes: Astro conventions (`index.astro`, `[...slug].astro`).
-- Avoid filenames that differ only by casing.
-
-### Styling
-- Prefer Tailwind utility classes and DaisyUI components.
-- Reuse theme variables and patterns from `src/styles/global.css`.
-- Avoid inline styles unless truly local and one-off.
-- Keep class lists readable; extract repeated UI into components.
-
-### Content And Collections
-- Keep frontmatter aligned with schemas in `src/content/config.ts`.
-- Required fields generally include `title`, `description`, `pubDate`.
-- Use date values parseable by schema transforms.
-- Preserve existing slugs/filenames unless migration is intentional.
-
-### Error Handling And Reliability
-- Prefer guards/early returns for invalid state.
-- Handle nullable values safely; avoid unsafe non-null assertions.
-- Keep browser-only APIs out of server execution paths.
-- External scripts/analytics should fail safely without breaking pages.
-
-### Accessibility And SEO
-- Preserve semantic heading order and landmarks.
-- Ensure meaningful `alt` text on content-bearing images.
-- Preserve metadata flow through `BaseHead` and layouts.
-- Do not remove sitemap/rss behavior without explicit requirement.
-
-## Agent Workflow Expectations
-- Read related files before major edits; match local conventions.
-- After behavior changes, run `npm run build` at minimum.
-- For type-sensitive edits, run `npm run astro -- check` and report deltas.
-- If checks fail due to baseline issues, note whether new failures were introduced.
-- Avoid broad refactors unless explicitly requested.
-
-## Cursor / Copilot Rules Audit
-Checked repository instruction locations:
-- `.cursorrules`: not found.
-- `.cursor/rules/`: not found.
-- `.github/copilot-instructions.md`: not found.
-
-If these files are added later, treat them as higher-priority project guidance and update this file.
+## Operational Notes
+- **Netlify CSP (`netlify.toml`):** `script-src`, `img-src`, `connect-src`, `font-src`, and `style-src` are locked down. Prefer build-time data fetching (like `githubStats.ts`) over client-side API calls; any new external client resource must be added to CSP.
+- **Conventional Commits:** Use atomic commits (`feat:`, `fix:`, `chore:`, `docs:`).
+- **Strict TypeScript:** Avoid implicit `any`, guard nullable DOM lookups, and add `is:inline` on JSON-LD `<script>` tags.
+- **No Unapproved Destructive Actions:** Never bulk-close GitHub issues or overwrite `docs/PLAN.md` without explicit user approval.
