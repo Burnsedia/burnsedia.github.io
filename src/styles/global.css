@@ -136,6 +136,21 @@
     background-size: 48px 48px, 48px 48px, 100% 4px;
   }
 
+  .page-spotlight {
+    background: radial-gradient(
+      560px circle at var(--page-x, 50vw) var(--page-y, 30vh),
+      oklch(71% 0.202 349.761 / 0.17),
+      oklch(82% 0.111 230.318 / 0.09) 42%,
+      transparent 72%
+    );
+    opacity: 0;
+    transition: opacity 250ms ease;
+  }
+
+  .page-spotlight[data-active="true"] {
+    opacity: 1;
+  }
+
   .hex-aura {
     filter:
       drop-shadow(0 0 18px oklch(71% 0.202 349.761 / 0.45))
@@ -174,6 +189,54 @@
 
   .terminal-cursor-secondary {
     background-color: var(--color-secondary);
+  }
+
+  .spotlight,
+  .card,
+  .btn {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .spotlight::after,
+  .card::after,
+  .btn::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 200ms ease;
+    background: radial-gradient(
+      var(--spot-size, 400px) circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      oklch(71% 0.202 349.761 / 0.26),
+      oklch(82% 0.111 230.318 / 0.12) 45%,
+      transparent 72%
+    );
+  }
+
+  .btn::after {
+    --spot-size: 160px;
+    background: radial-gradient(
+      var(--spot-size) circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      oklch(100% 0 0 / 0.22),
+      transparent 70%
+    );
+  }
+
+  .spotlight[data-spot-active="true"]::after,
+  .card[data-spot-active="true"]::after,
+  .btn[data-spot-active="true"]::after {
+    opacity: 1;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .spotlight:hover::after,
+    .card:hover::after,
+    .btn:hover::after {
+      opacity: 1;
+    }
   }
 }
 
