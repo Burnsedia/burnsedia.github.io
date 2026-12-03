@@ -1,28 +1,60 @@
 ---
+import { Image } from 'astro:assets';
+import CYBER_LOGO_1 from '../../assets/CyberPunkLogo1.jpg';
 ---
 <section class="w-full py-16 md:py-20">
   <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-    <p class="font-mono text-xs uppercase tracking-wider text-primary mb-2">
-      Founder &amp; Engineer • Atlanta, GA
-    </p>
-    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mb-4">
-      About Bailey
-    </h2>
-    <p class="text-lg text-base-content/80 mb-5 max-w-3xl leading-relaxed">
-      I started coding at 9 years old. I learned C/C++, made Command and Conquer mods in Lua,
-      built Civ 5 mods, then started building my own games after Harvard CS50.
-      After high school, I started freelancing and shipping software for real clients.
-    </p>
-    <p class="text-base text-base-content/70 mb-8 max-w-3xl leading-relaxed">
-      I am an autistic hacker nerd and former artist who builds practical software for founders and small businesses. On one migration, I moved a client's cloud setup from <span class="font-mono text-primary font-semibold">$1,220/mo</span> down to <span class="font-mono text-success font-semibold">$6.99/mo</span>.
-    </p>
-    <div class="flex flex-wrap items-center gap-4">
-      <div class="inline-block cta-bump">
-        <div class="aura aura-dual aura-md text-secondary bg-base-300 duration-3000 rounded-field">
-          <a href="/services/" class="btn btn-primary">Work With Me</a>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <div class="lg:col-span-8">
+        <p class="font-mono text-xs uppercase tracking-wider text-primary mb-2">
+          Senior Backend, Full-Stack &amp; AI Systems Engineer • Atlanta, GA
+        </p>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mb-4">
+          About Bailey
+        </h2>
+        <p class="text-lg text-base-content/85 mb-5 max-w-3xl leading-relaxed">
+          I have 8+ years of experience building and operating production backend, cloud, and full-stack software across Node.js, TypeScript, Python/Django, Rust, AWS, and Docker. Coding since age 9 taught me to drop into unfamiliar repos, isolate bottlenecks, and ship reliable systems without hand-holding.
+        </p>
+        <p class="text-base text-base-content/75 mb-8 max-w-3xl leading-relaxed">
+          I pair a visual arts background with production infrastructure ownership, from leading SaaS cloud architecture to cutting a client's hosting bill from <span class="font-mono text-primary font-semibold">$1,220/mo</span> down to <span class="font-mono text-success font-semibold">$6.99/mo</span>. I also co-organize PyATL in Atlanta and ship open-source developer tools in public.
+        </p>
+        <div class="flex flex-wrap items-center gap-4">
+          <div class="inline-block cta-bump">
+            <div class="aura aura-dual aura-md text-secondary bg-base-300 duration-3000 rounded-field">
+              <a href="/services/" class="btn btn-primary">Work With Me</a>
+            </div>
+          </div>
+          <a href="/about/" class="btn btn-outline btn-secondary">Read Full Story →</a>
+          <a href="/card/" class="btn btn-outline btn-accent">3D Business Card</a>
         </div>
       </div>
-      <a href="/about/" class="btn btn-outline btn-secondary">Read Full Story →</a>
+
+      <div class="lg:col-span-4 flex justify-center lg:justify-end">
+        <div class="hex-aura w-full max-w-xs">
+          <div class="hover-3d w-full">
+            <div class="p-1.5 bg-info mask mask-hexagon w-full">
+              <Image
+                src={CYBER_LOGO_1}
+                alt="Burnsedia neon cyberpunk thinker emblem"
+                widths={[260, 420]}
+                sizes="(max-width: 1024px) 260px, 320px"
+                quality={78}
+                loading="lazy"
+                decoding="async"
+                class="w-full aspect-square object-cover mask mask-hexagon"
+              />
+            </div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
