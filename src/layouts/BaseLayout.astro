@@ -48,6 +48,7 @@ const {
   </head>
   <body class="min-h-screen flex flex-col font-sans relative">
     <div class="pointer-events-none fixed inset-0 z-0 synthwave-grid" aria-hidden="true"></div>
+    <div id="page-spotlight" class="pointer-events-none fixed inset-0 z-0 page-spotlight" aria-hidden="true"></div>
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 btn btn-sm btn-primary"
@@ -62,5 +63,45 @@ const {
     <div class="relative z-10">
       <Footer />
     </div>
+    <script is:inline>
+      (() => {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const selector = '.spotlight, .card, .btn';
+        const pageSpot = document.getElementById('page-spotlight');
+        let activeEl = null;
+
+        const updateSpot = (event, activate) => {
+          if (pageSpot instanceof HTMLElement) {
+            pageSpot.style.setProperty('--page-x', `${event.clientX}px`);
+            pageSpot.style.setProperty('--page-y', `${event.clientY}px`);
+            pageSpot.setAttribute('data-active', 'true');
+          }
+          const target = event.target;
+          if (!(target instanceof Element)) return;
+          const el = target.closest(selector);
+          if (!(el instanceof HTMLElement)) return;
+          const rect = el.getBoundingClientRect();
+          el.style.setProperty('--spot-x', `${event.clientX - rect.left}px`);
+          el.style.setProperty('--spot-y', `${event.clientY - rect.top}px`);
+          if (activate) {
+            if (activeEl && activeEl !== el) activeEl.removeAttribute('data-spot-active');
+            el.setAttribute('data-spot-active', 'true');
+            activeEl = el;
+          }
+        };
+
+        const clearActive = () => {
+          if (activeEl) {
+            activeEl.removeAttribute('data-spot-active');
+            activeEl = null;
+          }
+        };
+
+        document.addEventListener('pointermove', (e) => updateSpot(e, e.pointerType === 'touch'), { passive: true });
+        document.addEventListener('pointerdown', (e) => updateSpot(e, true), { passive: true });
+        document.addEventListener('pointerup', clearActive, { passive: true });
+        document.addEventListener('pointercancel', clearActive, { passive: true });
+      })();
+    </script>
   </body>
 </html>
