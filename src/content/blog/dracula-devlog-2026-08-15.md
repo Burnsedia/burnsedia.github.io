@@ -6,7 +6,7 @@ heroImage: "/opensourcesoftware-preview.png"
 tags: ["dracula", "devlog", "flutter", "privacy", "open source", "building in public"]
 ---
 
-Today's standup for Dracula — the blood-sugar logbook that never leaves your phone. All on-device, no accounts, no telemetry.
+Today's standup for Dracula, the blood-sugar logbook that never leaves your phone. All on-device, no accounts, no telemetry.
 
 ## What I worked on
 
@@ -14,7 +14,7 @@ A polish-and-ship sprint: security hardening, trends correctness, and logging er
 
 ## What got done
 
-**Security — app lock shipped (#75)**
+**Security: app lock shipped (#75)**
 - Hashed PIN storage, plus a PIN setup and change UI
 - PIN fallback when biometrics aren't available
 - Track `last_active` on pause
@@ -51,15 +51,13 @@ A polish-and-ship sprint: security hardening, trends correctness, and logging er
 
 ## In progress
 
-- **Log filters** (date-range + category) — branch is open with tests written, not merged yet.
+- Log filters (date-range + category): branch is open with tests written, not merged yet.
 
 ## What's next
 
 - Merge the log-filters branch
 - App Store and Google Play submission
 - CGM import (longer term)
-- Keep the countdown moving toward the $500/mo sponsorware goal — hit it and the source opens
+- Keep the countdown moving toward the $500/mo sponsorware goal (hit it and the source opens)
 
----
-
-*Not medical advice. Dracula is a logbook and a calculator — insulin decisions are yours and your care team's.*
+*Not medical advice. Dracula is a logbook and a calculator; insulin decisions are yours and your care team's.*
