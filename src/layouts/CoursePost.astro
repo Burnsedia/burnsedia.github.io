@@ -27,8 +27,14 @@ const {
 } = Astro.props as Props;
 
 const { Content } = await render(post);
-const { title, description, pubDate, updatedDate, heroImage, tags } = post.data;
+const { title, description, seoTitle, seoDescription, pubDate, updatedDate, heroImage, tags, faq = [] } = post.data;
+const pageTitle = seoTitle || title;
+const pageDescription = seoDescription || description;
 const slug = getEntrySlug(post.id);
+const ogImage =
+  !heroImage || heroImage === '/CyberPunkLogo2.jpg'
+    ? `/og/courses/${slug}.png`
+    : heroImage;
 const lessonSlug = slug.split('/').pop() || slug;
 const canonicalPath = courseSlug
   ? `/courses/${courseSlug}/${lessonSlug}/`
@@ -76,9 +82,9 @@ const breadcrumbSchema = {
 };
 ---
 <BaseLayout
-  title={`${title} | ${SITE_TITLE}`}
-  description={description}
-  image={heroImage}
+  title={`${pageTitle} | ${SITE_TITLE}`}
+  description={pageDescription}
+  image={ogImage}
   type="article"
   canonical={canonicalPath}
   publishedTime={pubDate.toISOString()}
@@ -86,6 +92,17 @@ const breadcrumbSchema = {
   tags={tags}
 >
   <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  {faq.length > 0 && (
+    <script is:inline type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faq.map((f) => ({
+        '@type': 'Question',
+        name: f.question,
+        acceptedAnswer: { '@type': 'Answer', text: f.answer },
+      })),
+    })} />
+  )}
   <article class="w-full max-w-4xl px-4 sm:px-8 md:px-12 lg:px-16">
     <div class="mb-4 flex flex-wrap items-center gap-2 text-sm">
       <a class="btn btn-ghost btn-sm" href="/courses/">All courses</a>
