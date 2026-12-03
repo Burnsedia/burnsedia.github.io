@@ -104,66 +104,80 @@ const breadcrumbSchema = {
     <HowToSchema name={pageTitle} description={pageDescription} steps={steps} />
   )}
   <article class="w-full">
-  <!-- Exact same padded container as your Legal page -->
-  <div class="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8 py-12 md:py-16">
-    {heroImage && (
-      <img
-        class="w-full max-w-2xl mx-auto rounded-xl border border-primary/30 shadow-lg mt-4 mb-6 object-contain"
-        src={heroImage}
-        alt={title}
-      />
-    )}
-    <h1 class="title py-4 text-3xl md:text-4xl lg:text-5xl text-center">{title}</h1>
-    <div class="text-center">
-      <FormattedDate date={pubDate} />
-      {updatedDate && <div class="last-updated-on">Last updated on <FormattedDate date={updatedDate} /></div>}
-    </div>
-    {normalizedTags.length > 0 && (
-      <div class="mt-4 mb-2 flex flex-wrap justify-center gap-2">
-        {normalizedTags.map((tag) => (
-          <a class="badge badge-outline badge-sm hover:badge-primary" href={`/tags/${tag}/`}>
-            {getTagLabel(tag)}
-          </a>
-        ))}
+  <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Primary Reading Column -->
+      <div class="lg:col-span-8 rounded-box border border-base-content/10 bg-base-200/95 p-6 sm:p-10">
+        {heroImage && (
+          <img
+            class="w-full rounded-box border border-base-content/10 mb-8 object-contain"
+            src={heroImage}
+            alt={title}
+          />
+        )}
+        <header class="pb-6 mb-8 border-b border-base-content/10 space-y-4">
+          <div class="text-sm font-mono text-base-content/60 flex flex-wrap items-center gap-x-3 gap-y-1">
+            <FormattedDate date={pubDate} />
+            {updatedDate && <span class="last-updated-on">• Updated <FormattedDate date={updatedDate} /></span>}
+          </div>
+          <h1 class="title text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight">{title}</h1>
+          {normalizedTags.length > 0 && (
+            <div class="flex flex-wrap gap-2 pt-1">
+              {normalizedTags.map((tag) => (
+                <a class="badge badge-outline badge-sm hover:badge-primary font-mono" href={`/tags/${tag}/`}>
+                  {getTagLabel(tag)}
+                </a>
+              ))}
+            </div>
+          )}
+        </header>
+        <div class="blog-content">
+          <slot />
+        </div>
       </div>
-    )}
-    <!-- Markdown content now matches Legal page spacing perfectly -->
-    <div class="blog-content">
-      <slot />
+
+      <!-- Sticky Desktop Sidebar -->
+      <aside class="lg:col-span-4 lg:sticky lg:top-24 space-y-6">
+        <section class="rounded-box border border-base-content/10 bg-base-200 p-6 space-y-3">
+          <p class="text-xs font-medium uppercase tracking-wider text-primary">Work With Me</p>
+          <h2 class="text-xl font-bold leading-snug">Need help shipping this faster?</h2>
+          <p class="text-sm text-base-content/75 leading-relaxed">
+            Flat-rate, async onshore engineering for web apps, cloud migrations, and self-hosted AI.
+          </p>
+          <a
+            class="btn btn-primary btn-sm w-full"
+            href="/services/"
+            data-track-event="work_with_me_click"
+            data-track-source="blog_post"
+            data-track-placement="blog_post_end_work_with_me"
+            data-track-label="work-with-me"
+          >
+            See Services →
+          </a>
+        </section>
+
+        <section>
+          <NewsletterCtaCard placement="blog_post_end_newsletter" source="blog_post" />
+        </section>
+
+        {relatedPosts.length > 0 && (
+          <section class="rounded-box border border-base-content/10 bg-base-200 p-6 space-y-4">
+            <h2 class="text-sm font-semibold uppercase tracking-wider text-base-content/60">Related reads</h2>
+            <div class="space-y-3">
+              {relatedPosts.map((relatedPost) => (
+                <a
+                  class="block p-3.5 rounded-field bg-base-300/60 hover:bg-base-300 border border-base-content/10 hover:border-primary transition"
+                  href={`/blog/${getEntrySlug(relatedPost.id)}/`}
+                >
+                  <h3 class="font-semibold text-sm leading-snug">{relatedPost.data.title}</h3>
+                  <p class="mt-1 text-xs text-base-content/65 line-clamp-2">{relatedPost.data.description}</p>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+      </aside>
     </div>
-    <!-- All your existing sections (newsletter, work-with-me, related posts) stay inside the padded container -->
-    <section class="mt-8">
-      <NewsletterCtaCard placement="blog_post_end_newsletter" source="blog_post" />
-    </section>
-    <section class="mt-6 rounded-2xl border border-base-content/10 bg-base-200 p-6">
-      <h2 class="text-2xl font-bold">Need help shipping this faster?</h2>
-      <p class="mt-2 text-base-content/80">I work with founders and teams to ship practical systems with clear tradeoffs and clean ownership.</p>
-      <a
-        class="btn btn-outline btn-primary mt-4"
-        href="/service"
-        data-track-event="work_with_me_click"
-        data-track-source="blog_post"
-        data-track-placement="blog_post_end_work_with_me"
-        data-track-label="work-with-me"
-      >
-        Work With Me
-      </a>
-    </section>
-    {relatedPosts.length > 0 && (
-      <section class="mt-10 border-t border-base-300 pt-6">
-        <h2 class="text-2xl font-bold mb-4">Related reads</h2>
-        <ul class="space-y-3">
-          {relatedPosts.map((relatedPost) => (
-            <li>
-              <a class="link link-hover font-semibold" href={`/blog/${getEntrySlug(relatedPost.id)}/`}>
-                {relatedPost.data.title}
-              </a>
-              <p class="text-sm text-base-content/80">{relatedPost.data.description}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-    )}
   </div>
 </article>
 
