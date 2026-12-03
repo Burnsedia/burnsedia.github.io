@@ -1,80 +1,75 @@
 ---
+import TerminalType from '../shared/TerminalType.astro';
+
 const modules = [
   {
-    category: "ENGINEERING",
+    category: 'ENGINEERING',
     items: [
-      { name: "TypeScript", desc: "Robust, type-safe systems" },
-      { name: "Python", desc: "AI & Automation workflows" },
-      { name: "Rust", desc: "High-performance tooling" },
-      { name: "Astro", desc: "Ultra-fast content engines" },
+      { name: 'Python / Django', desc: 'Production APIs, SaaS backends & automation' },
+      { name: 'TypeScript / Vue / Astro', desc: 'Fast web apps and SEO content engines' },
+      { name: 'Rust', desc: 'High-performance CLI/TUI developer tooling' },
+      { name: 'Flutter', desc: 'Cross-platform offline-first mobile apps' },
     ],
   },
   {
-    category: "INTELLIGENCE",
+    category: 'INTELLIGENCE',
     items: [
-      { name: "AI Agents", desc: "Autonomous task orchestration" },
-      { name: "RAG Systems", desc: "Context-aware knowledge retrieval" },
-      { name: "LLM Ops", desc: "Fine-tuning & deployment" },
-      { name: "Agentic Workflows", desc: "Multi-agent coordination" },
+      { name: 'AI Agents', desc: 'Hardened Hermes & OpenClaw production runtimes' },
+      { name: 'MCP & Tooling', desc: 'Deterministic tool bridges and spend guardrails' },
+      { name: 'RAG & Pipelines', desc: 'Context-aware retrieval and extraction workflows' },
+      { name: 'Code & Security Audits', desc: 'IronSource teardowns for vibe-coded MVPs' },
     ],
   },
   {
-    category: "INFRASTRUCTURE",
+    category: 'INFRASTRUCTURE',
     items: [
-      { name: "Linux", desc: "Hardened system administration" },
-      { name: "Docker", desc: "Containerized deployment" },
-      { name: "CI/CD", desc: "Automated delivery pipelines" },
-      { name: "Cloud Native", desc: "Scale-ready architectures" },
+      { name: 'Linux & Private VPS', desc: 'Hardened self-hosted deployments with zero bloat' },
+      { name: 'Docker & CI/CD', desc: 'Reproducible builds and automated deploy pipelines' },
+      { name: 'Cloud Cost Rescue', desc: 'Slashing runaway cloud bills up to 99%' },
+      { name: 'Zero Lock-In', desc: 'Client-owned repos, domains, and billing accounts' },
     ],
   },
 ];
 ---
 
-<section class="py-24 relative overflow-hidden">
-  {/* Background Grid/Texture */}
-  <div class="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"></div>
-
-  <div class="relative z-10 max-w-6xl mx-auto px-4">
-    <div class="flex flex-col mb-16">
-      <h2 class="text-sm font-mono text-primary tracking-widest uppercase mb-2">
-        &gt; system_capabilities
+<section class="w-full py-16 md:py-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col mb-12">
+      <p class="text-xs font-mono text-primary tracking-widest uppercase mb-2">
+        <TerminalType text="> system_capabilities" />
+      </p>
+      <h2 class="text-3xl sm:text-4xl font-bold text-base-content min-h-[1.25em]">
+        <TerminalType text="Core Modules" />
       </h2>
-      <h3 class="text-4xl sm:text-5xl font-bold text-base-content">
-        Core Modules
-      </h3>
-      <div class="h-1 w-20 bg-primary mt-6"></div>
+      <div class="h-1 w-20 bg-primary mt-5"></div>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
       {modules.map((module) => (
-        <div class="group relative p-8 rounded-xl border border-neutral-800 bg-neutral-900/50 hover:bg-neutral-900 hover:border-primary/50 transition-all duration-300">
-          {/* Hover Glow Effect */}
-          <div class="absolute inset-0 rounded-xl bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-          
-          <div class="relative z-10">
-            <h4 class="text-xs font-mono text-neutral-500 mb-6 tracking-tighter uppercase">
+        <article class="group relative card bg-base-200 hover:bg-base-300 border border-base-content/10 hover:border-primary/50 transition-all duration-300">
+          <div class="card-body p-6">
+            <h3 class="text-xs font-mono text-secondary mb-4 tracking-wider uppercase">
               {module.category}
-            </h4>
-            
-            <ul class="space-y-6">
+            </h3>
+
+            <ul class="space-y-4">
               {module.items.map((item) => (
                 <li class="flex flex-col">
-                  <span class="text-lg font-bold text-base-content group-hover:text-primary transition-colors duration-300">
+                  <span class="text-base font-bold text-base-content group-hover:text-primary transition-colors duration-300">
                     {item.name}
                   </span>
-                  <span class="text-sm text-base-content/60">
+                  <span class="text-sm text-base-content/65">
                     {item.desc}
                   </span>
                 </li>
               ))}
             </ul>
-          </div>
 
-          {/* Small corner accent */}
-          <div class="absolute bottom-4 right-4 opacity-20 group-hover:opacity-100 transition-opacity text-[10px] font-mono text-primary">
-            [ACTIVE]
+            <div class="mt-4 pt-2 flex justify-end opacity-40 group-hover:opacity-100 transition-opacity text-[10px] font-mono text-primary">
+              [ACTIVE]
+            </div>
           </div>
-        </div>
+        </article>
       ))}
     </div>
   </div>
