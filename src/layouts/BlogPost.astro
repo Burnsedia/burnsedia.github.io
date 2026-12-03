@@ -44,6 +44,10 @@ const {
 
 const pageTitle = seoTitle || title;
 const pageDescription = seoDescription || description;
+const ogImage =
+  !heroImage || heroImage === '/CyberPunkLogo2.jpg'
+    ? `/og/blog/${slug}.png`
+    : heroImage;
 
 const normalizedTags = getNormalizedTags(tags);
 const baseUrl = Astro.site?.toString() ?? 'https://baileyburnsed.dev';
@@ -77,7 +81,7 @@ const breadcrumbSchema = {
 <BaseLayout
   title={`${pageTitle} | ${SITE_TITLE}`}
   description={pageDescription}
-  image={heroImage}
+  image={ogImage}
   type="article"
   canonical={`/blog/${slug}/`}
   publishedTime={pubDate.toISOString()}
