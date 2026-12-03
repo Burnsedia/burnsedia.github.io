@@ -1,0 +1,197 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import LOGO from '../assets/CyberPunkLogo2.jpg';
+import { INTRO_CALL_URL, SITE_TITLE } from '../consts';
+
+const baseUrl = Astro.site?.toString() ?? 'https://baileyburnsed.dev';
+const cardUrl = new URL('/card/', baseUrl).toString();
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Bailey Burnsed',
+  jobTitle: 'Independent Software & AI Systems Engineer',
+  url: baseUrl,
+  worksFor: { '@type': 'Organization', name: 'Burnsedia', url: baseUrl },
+  address: { '@type': 'PostalAddress', addressLocality: 'Atlanta', addressRegion: 'GA', addressCountry: 'US' },
+  sameAs: [
+    'https://github.com/Burnsedia',
+    'https://www.linkedin.com/in/bailey-burnsed-50051115a/',
+    'https://x.com/baileyburnsed',
+  ],
+};
+---
+
+<BaseLayout
+  title={`Business Card | ${SITE_TITLE}`}
+  description="Interactive 3D digital business card for Bailey Burnsed (Burnsedia) — Independent Software & AI Systems Engineer in Atlanta, GA."
+  canonical="/card/"
+>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+
+  <section class="w-full py-12 md:py-20">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center">
+      <p class="font-mono text-xs uppercase tracking-wider text-primary mb-2">
+        Interactive Digital Card • Hover or Tilt
+      </p>
+      <h1 class="text-3xl sm:text-5xl font-bold tracking-tight mb-3">
+        Bailey Burnsed
+      </h1>
+      <p class="text-base sm:text-lg text-base-content/75 max-w-xl mb-10">
+        Save my contact info, explore my work, or kick off a flat-rate async build.
+      </p>
+
+      <!-- DaisyUI 5 Native 3D Business Card -->
+      <div class="hover-3d w-full max-w-[460px] mb-10 text-left">
+        <div
+          class="relative w-full aspect-[1.68/1] rounded-box border border-primary/50 bg-base-200 p-6 sm:p-7 flex flex-col justify-between overflow-hidden shadow-2xl"
+          style="background-image: radial-gradient(circle at 88% 18%, oklch(71% 0.202 349.761 / 0.26), transparent 48%), radial-gradient(circle at 12% 90%, oklch(82% 0.111 230.318 / 0.22), transparent 52%), linear-gradient(135deg, oklch(12% 0.008 300), oklch(6% 0.004 260));"
+        >
+          <!-- Top Row: Brand Identity + Hex Emblem -->
+          <div class="flex items-start justify-between gap-4">
+            <div class="space-y-1">
+              <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-secondary">
+                BURNSEDIΛ • ATLANTA, GA
+              </p>
+              <h2 class="font-mono text-xl sm:text-2xl font-bold tracking-tight text-base-content">
+                Bailey Burnsed
+              </h2>
+              <p class="text-xs sm:text-sm text-base-content/75">
+                Software &amp; AI Systems Engineer
+              </p>
+            </div>
+            <div class="w-14 h-14 sm:w-16 sm:h-16 shrink-0 hex-aura-sm">
+              <div class="p-0.5 bg-info mask mask-hexagon w-full h-full">
+                <Image
+                  src={LOGO}
+                  alt="Burnsedia logo"
+                  width={128}
+                  height={128}
+                  quality={85}
+                  loading="eager"
+                  class="w-full h-full object-cover mask mask-hexagon"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Middle Row: Core Capabilities -->
+          <div class="flex flex-wrap gap-1.5 my-2">
+            <span class="badge badge-primary badge-xs font-mono">Full-Stack MVPs</span>
+            <span class="badge badge-secondary badge-xs font-mono">Hermes &amp; OpenClaw</span>
+            <span class="badge badge-outline badge-xs font-mono text-base-content/80">Security Audits</span>
+          </div>
+
+          <!-- Bottom Row: Domain + Proof -->
+          <div class="flex items-end justify-between gap-3 pt-3 border-t border-base-content/15 font-mono text-[11px] sm:text-xs">
+            <div class="space-y-0.5">
+              <p class="text-primary font-semibold">baileyburnsed.dev</p>
+              <p class="text-base-content/60">github.com/Burnsedia • PyATL</p>
+            </div>
+            <div class="text-right space-y-0.5">
+              <p class="text-success font-semibold">99.4% Cloud Cut</p>
+              <p class="text-base-content/60">Flat-Rate • Async</p>
+            </div>
+          </div>
+        </div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+
+      <!-- Primary Actions -->
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-8">
+        <div class="inline-block cta-bump">
+          <div class="aura aura-dual aura-md text-secondary bg-base-300 duration-3000 rounded-field">
+            <a href="/services/" class="btn btn-primary">Work With Me</a>
+          </div>
+        </div>
+        <a
+          href={INTRO_CALL_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-outline btn-secondary"
+        >
+          Book 15-Min Call
+        </a>
+        <button id="download-vcard-btn" type="button" class="btn btn-outline">
+          Save Contact (.vcf)
+        </button>
+        <button id="copy-card-url-btn" type="button" class="btn btn-ghost font-mono text-xs" data-url={cardUrl}>
+          Copy Card Link
+        </button>
+      </div>
+
+      <!-- Quick Links Strip -->
+      <div class="flex flex-wrap items-center justify-center gap-2 text-xs font-mono">
+        <a href="https://github.com/Burnsedia" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-xs">
+          GitHub ↗
+        </a>
+        <a href="https://www.linkedin.com/in/bailey-burnsed-50051115a/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-xs">
+          LinkedIn ↗
+        </a>
+        <a href="https://x.com/baileyburnsed" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-xs">
+          X / Twitter ↗
+        </a>
+        <a href="/products/" class="btn btn-ghost btn-xs">Products</a>
+        <a href="/blog/" class="btn btn-ghost btn-xs">Build Log</a>
+        <a href="/newsletter/" class="btn btn-ghost btn-xs">Newsletter</a>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const vcardBtn = document.getElementById('download-vcard-btn');
+      if (vcardBtn) {
+        vcardBtn.addEventListener('click', () => {
+          const vcard = [
+            'BEGIN:VCARD',
+            'VERSION:3.0',
+            'N:Burnsed;Bailey;;;',
+            'FN:Bailey Burnsed',
+            'ORG:Burnsedia',
+            'TITLE:Independent Software & AI Systems Engineer',
+            'URL:https://baileyburnsed.dev',
+            'URL;TYPE=WORK:https://baileyburnsed.dev/services/',
+            'NOTE:Flat-rate async full-stack dev, IronSource code audits, and self-hosted Hermes & OpenClaw AI agent setups. GitHub: https://github.com/Burnsedia',
+            'ADR;TYPE=WORK:;;Atlanta;GA;;USA',
+            'END:VCARD',
+          ].join('\r\n');
+          const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'bailey-burnsed.vcf';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+        });
+      }
+
+      const copyBtn = document.getElementById('copy-card-url-btn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+          const url = copyBtn.getAttribute('data-url') || window.location.href;
+          try {
+            await navigator.clipboard.writeText(url);
+            const prev = copyBtn.textContent;
+            copyBtn.textContent = 'Copied!';
+            setTimeout(() => {
+              copyBtn.textContent = prev || 'Copy Card Link';
+            }, 1800);
+          } catch {
+            // Clipboard fallback ignored
+          }
+        });
+      }
+    })();
+  </script>
+</BaseLayout>
