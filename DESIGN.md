@@ -1,242 +1,90 @@
 ---
-version: alpha
-name: Burnsedia
-description: Darksynthwave terminal aesthetic for a content-first "building in public" indie developer site.
+version: 1.0
+name: Burnsedia (darksynthwave)
+framework: Tailwind CSS 4 + daisyUI 5
+theme: darksynthwave
+description: Dark synthwave / 1980s vaporwave terminal aesthetic for baileyburnsed.dev — async-only senior engineering consulting hub and open-source product portfolio.
 colors:
-  background: "oklch(0% 0 0)"
-  surface: "oklch(14% 0.004 49.25)"
-  surface-raised: "oklch(21% 0.006 56.043)"
-  text: "oklch(100% 0 0)"
-  text-muted: "oklch(100% 0 0 / 0.7)"
+  base-100: "oklch(0% 0 0)"
+  base-200: "oklch(14% 0.004 49.25)"
+  base-300: "oklch(21% 0.006 56.043)"
+  base-content: "oklch(100% 0 0)"
   primary: "oklch(71% 0.202 349.761)"
-  on-primary: "oklch(28% 0.109 3.907)"
+  primary-content: "oklch(28% 0.109 3.907)"
   secondary: "oklch(82% 0.111 230.318)"
-  on-secondary: "oklch(29% 0.066 243.157)"
-  tertiary: "oklch(75% 0.183 55.934)"
-  on-tertiary: "oklch(26% 0.079 36.259)"
+  secondary-content: "oklch(29% 0.066 243.157)"
+  accent: "oklch(75% 0.183 55.934)"
+  accent-content: "oklch(26% 0.079 36.259)"
   neutral: "oklch(45% 0.24 277.023)"
-  on-neutral: "oklch(87% 0.065 274.039)"
+  neutral-content: "oklch(87% 0.065 274.039)"
   info: "oklch(74% 0.16 232.661)"
-  on-info: "oklch(29% 0.066 243.157)"
+  info-content: "oklch(29% 0.066 243.157)"
   success: "oklch(77% 0.152 181.912)"
-  on-success: "oklch(27% 0.046 192.524)"
+  success-content: "oklch(27% 0.046 192.524)"
   warning: "oklch(90% 0.182 98.111)"
-  on-warning: "oklch(42% 0.095 57.708)"
+  warning-content: "oklch(42% 0.095 57.708)"
   error: "oklch(73.7% 0.121 32.639)"
-  on-error: "oklch(23.501% 0.096 290.329)"
-typography:
-  h1:
-    fontFamily: ui-sans-serif, system-ui, sans-serif
-    fontSize: 3rem
-    fontWeight: 700
-    lineHeight: 1.1
-    letterSpacing: "-0.02em"
-  h2:
-    fontFamily: ui-sans-serif, system-ui, sans-serif
-    fontSize: 1.875rem
-    fontWeight: 700
-    lineHeight: 1.2
-  h3:
-    fontFamily: ui-sans-serif, system-ui, sans-serif
-    fontSize: 1.125rem
-    fontWeight: 700
-    lineHeight: 1.3
-  body-md:
-    fontFamily: ui-sans-serif, system-ui, sans-serif
-    fontSize: 1rem
-    fontWeight: 400
-    lineHeight: 1.5
-  label-caps:
-    fontFamily: ui-sans-serif, system-ui, sans-serif
-    fontSize: 0.75rem
-    fontWeight: 600
-    letterSpacing: "0.08em"
-  mono:
-    fontFamily: ui-monospace, Hack, monospace
-    fontSize: 0.875rem
-    fontWeight: 400
-    lineHeight: 1.5
-rounded:
-  sm: 8px
-  md: 8px
-  lg: 16px
-  full: 9999px
-spacing:
-  xs: 4px
-  sm: 8px
-  md: 16px
-  lg: 24px
-  xl: 48px
-  section: 96px
-components:
-  button-primary:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.on-primary}"
-    rounded: "{rounded.sm}"
-    padding: 12px
-  button-primary-hover:
-    backgroundColor: "{colors.tertiary}"
-    textColor: "{colors.on-tertiary}"
-  button-outline:
-    backgroundColor: "{colors.background}"
-    textColor: "{colors.text}"
-    rounded: "{rounded.sm}"
-    padding: 12px
-  button-outline-hover:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.primary}"
-  card:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.text}"
-    rounded: "{rounded.md}"
-    padding: 24px
-  card-hover:
-    backgroundColor: "{colors.surface-raised}"
-    textColor: "{colors.text}"
-  terminal-widget:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.text}"
-    rounded: "{rounded.md}"
-    padding: 16px
-  stat-value:
-    textColor: "{colors.primary}"
-  blog-content:
-    textColor: "{colors.text-muted}"
-  badge:
-    backgroundColor: "{colors.neutral}"
-    textColor: "{colors.on-neutral}"
-    rounded: "{rounded.full}"
-    padding: 4px
-  status-dot-active:
-    backgroundColor: "{colors.success}"
-    textColor: "{colors.on-success}"
-    rounded: "{rounded.full}"
-    size: 8px
-  status-dot-warning:
-    backgroundColor: "{colors.warning}"
-    textColor: "{colors.on-warning}"
-    rounded: "{rounded.full}"
-    size: 8px
-  status-dot-error:
-    backgroundColor: "{colors.error}"
-    textColor: "{colors.on-error}"
-    rounded: "{rounded.full}"
-    size: 8px
-  status-dot-info:
-    backgroundColor: "{colors.info}"
-    textColor: "{colors.on-info}"
-    rounded: "{rounded.full}"
-    size: 8px
+  error-content: "oklch(23.501% 0.096 290.329)"
+radius:
+  radius-selector: "1rem"
+  radius-field: "0.5rem"
+  radius-box: "0.5rem"
+themeFlags:
+  border: "1px"
+  depth: 0
+  noise: 0
 ---
 
 ## Overview
 
-Burnsedia is the digital storefront of an autistic hacker-builder who ships
-things that work. The identity is darksynthwave terminal: near-black
-backgrounds, one electric pink interaction color, cyan secondary, amber
-tertiary, and purple neutral. Copy is first-person, direct, anti-hype —
-"I build shit that works" is the tagline, not an accident.
+`baileyburnsed.dev` is the unified hub and consulting storefront for **Bailey Burnsed (`@Burnsedia`)**, an independent senior software & AI systems engineer. Its visual identity is **dark synthwave / 1980s vaporwave terminal**: pure black canvas (`base-100`), elevated charcoal terminal panels (`base-200` / `base-300`), electric pink (`primary`), neon cyan (`secondary`), amber (`accent`), and deep purple (`neutral`).
 
-The site is pivoting to a content business. The homepage leads with proof of
-work: a live "currently building" widget, real verifiable stats (repos,
-stars, posts), recent build-log entries, and a tutorials/courses section.
-Every surface should feel like a terminal window on a working system, not a
-marketing brochure. Content (build logs) is the primary product; products,
-membership, and services are secondary CTAs.
+Strategy and funnel priorities live in [`docs/PLAN.md`](./docs/PLAN.md): async-only productized consulting (**IronSource Audit**, **Production AI Agent Setup**, **Async Unlimited Dev Partner**) funding Bailey's own apps, games, and open-source tools.
 
-## Colors
+---
 
-- **Background (oklch(0% 0 0)):** Pure black page background. The terminal
-  is off; everything else glows against it.
-- **Surface (oklch(14% 0.004 49.25)):** Default card/panel fill — a dim
-  terminal window.
-- **Surface-raised (oklch(21% 0.006 56.043)):** Hover and elevated panels.
-- **Text (oklch(100% 0 0)):** Pure white primary text, always on dark.
-- **Text-muted (white at 70%):** Secondary prose, metadata, descriptions.
-- **Primary (oklch(71% 0.202 349.761)):** The electric pink — sole driver
-  for interactive elements: links, buttons, active nav, stat values.
-- **Secondary (oklch(82% 0.111 230.318)):** Cyan. Supporting interactive
-  elements and secondary CTAs.
-- **Tertiary (oklch(75% 0.183 55.934)):** Amber. Hover states and accent
-  highlights.
-- **Neutral (oklch(45% 0.24 277.023)):** Purple. Badges and category tags.
-- **Info/Success/Warning/Error:** Functional feedback only — alerts,
-  status dots on the live build widget, form validation. Never decorative.
+## DaisyUI 5 Theme Configuration (`src/styles/global.css`)
 
-Do not lighten the background or introduce white surfaces. The dark terminal
-is the brand.
+- Load Tailwind CSS 4 with `@import "tailwindcss";` — do **not** add legacy Tailwind v3 `@tailwind` directives.
+- Disable unused built-in themes with `@plugin "daisyui" { themes: false; }` before defining `@plugin "daisyui/theme" { name: "darksynthwave"; default: true; prefersdark: true; color-scheme: "dark"; ... }`.
+- `--depth` and `--noise` in DaisyUI 5 accept **only `0` or `1`** (never arbitrary numbers like `30`).
+- DaisyUI 5 has **no `.noise` utility class** — never add dead `.noise`, `.shadow-pink`, or `.shadow-glow` classes.
+
+---
+
+## Semantic Colors & Surface Layering
+
+Always use DaisyUI semantic utilities instead of hardcoded Tailwind colors (`text-white`, `bg-black`) or `dark:` prefixes:
+
+- **`bg-base-100` (`oklch(0% 0 0)`):** Pure black page canvas (applied automatically by DaisyUI's `rootcolor` module — no need to repeat `bg-base-100 text-white` on `<body>`).
+- **`bg-base-200` (`oklch(14% 0.004 49.25)`):** Default card and panel surface. Never use `bg-base-100/5` on a `base-100` canvas (5% black on black is invisible).
+- **`bg-base-300` (`oklch(21% 0.006 56.043)`):** Elevated or hovered interactive panels (`hover:bg-base-300`).
+- **`text-base-content` / `text-base-content/80`:** Pure white headings and high-legibility 80% prose copy.
+- **`primary` (Electric Pink):** High-emphasis CTAs, active navigation state, subtle header underline (`border-b border-primary/20`), and verifiable stat highlights.
+- **`secondary` (Cyan):** Supporting interactive accents, inline code highlights, and secondary actions.
+- **`accent` (Amber):** Accent highlights and contrast CTAs. (DaisyUI 5 names this token `accent`, not `tertiary`.)
+- **`neutral` (Purple):** Badges, category tags, and low-emphasis pills.
+- **`info` / `success` / `warning` / `error`:** Semantic status feedback only (badges, form validation, alerts).
+
+---
 
 ## Typography
 
-System sans-serif stack for everything readable — no web font dependency,
-fast load, native feel. Hierarchy comes from weight (bold headlines) and
-size, not family changes. Display sizes carry tight letter-spacing
-(-0.02em). Body is white at 100% for headings and 70% for prose paragraphs
-(`text-base-content/80` pattern in blog content).
+- **Default stack:** System sans-serif (`ui-sans-serif, system-ui`) for zero web-font latency unless custom brand fonts are explicitly approved.
+- **Monospace (`font-mono`):** Code blocks (`synthwave-84` Shiki theme), terminal widgets, prices, and numeric stats (`tabular-nums`).
 
-`font-mono` (ui-monospace, Hack, monospace) is reserved for terminal
-elements: the live build widget, code blocks, prices, stat numbers
-(`tabular-nums`), and ASCII/CRT flourishes. Monospace signals "this is a
-real system, live data."
+---
 
-## Layout
+## Shapes, Radius Tokens & Brand Mark
 
-Spacing scale is a 4px baseline: `xs` 4, `sm` 8, `md` 16, `lg` 24, `xl` 48.
-Sections breathe with `section` (96px) vertical padding — generous black
-space is part of the aesthetic. Content column is max-w-3xl for prose
-(blog), max-w-5xl for section grids. Section headings are `h2` at
-text-3xl/4xl bold; the homepage is one scrollable terminal session:
-hero → live build widget → stats → projects → blog preview → tutorials →
-CTA.
+- Control component corner radii natively through DaisyUI 5 theme tokens (`--radius-box`, `--radius-field`, `--radius-selector`) using valid DaisyUI scale values (`0rem`, `0.25rem`, `0.5rem`, `1rem`, `2rem`) and `rounded-box` / `rounded-field` / `rounded-selector` utilities — **never** slap `!important` radius overrides onto `.btn`, `.card`, or `.badge`.
+- **Hexagon Brand Mark (`mask mask-hexagon`):** Reserved **exclusively** for the brand logo mark (`HeroLogo`) using DaisyUI's SVG clip `mask` utility. Do **not** apply `mask-hexagon` to rectangular blog, course, or case-study photos (it clips focal points).
 
-## Elevation & Depth
+---
 
-Flat by design. Depth comes from borders (`border border-base-content/10`)
-and color layering (surface vs surface-raised), not shadows. Hover states
-shift border to primary and background to surface-raised. CRT scanline and
-noise overlays are acceptable as texture, never as shadow.
+## Component Rules
 
-## Shapes
-
-Rounded corners are modest: `sm` (8px) on interactive elements and cards
-(radius-box 0.5rem), `lg` (16px) on the hexagon mask and hero treatments,
-`full` reserved for pill badges and tags. The hexagon logo mask is the one
-signature shape — keep it.
-
-## Components
-
-- `button-primary` — the only high-emphasis action per screen. Electric
-  pink, dark text. Hover shifts to amber.
-- `button-outline` — ghost/outline secondary action. White text, border,
-  transparent fill. Hover shifts to pink.
-- `card` — default surface for projects, posts, and products. Dim panel,
-  no shadow, border on base-content/10. Hover: raised background + primary
-  border.
-- `terminal-widget` — the "currently building" live widget on the homepage.
-  Mono font, surface background, window-chrome header, status dot (green =
-  active), no shadows. Must fail safe: if the GitHub API is unreachable,
-  render static content, never break the page.
-- `stat-value` — real, verifiable numbers only (repos, stars, posts, years).
-  Pink, mono/tabular-nums. No invented metrics.
-- `blog-content` — prose at 70% white, headings 100%, blockquotes with a
-  primary left border, max-w-3xl.
-- `badge` — purple pill for category tags and tier labels.
-
-## Do's and Don'ts
-
-- **Do** keep the dark terminal background. This is non-negotiable.
-- **Do** use token references (`{colors.primary}`) instead of literal color
-  values in component definitions.
-- **Do** lead with content: the homepage is a build log first, a storefront
-  second.
-- **Do** show real data — stats must be verifiable, the build widget must
-  reflect actual repo activity.
-- **Do** write copy like a person: first-person, direct, no marketing fluff.
-- **Don't** introduce colors outside the palette — extend the palette
-  first.
-- **Don't** nest component variants. `button-primary-hover` is a sibling,
-  not a child.
-- **Don't** add shadows for elevation — use borders and surface layering.
-- **Don't** use light mode; the site is dark-only (color-scheme: dark).
-- **Don't** let external scripts (analytics, GitHub API) block rendering —
-  fail safely.
+- **Header:** Fixed glass top bar with subtle `border-b border-primary/20`, `aria-current="page"` active states, and skip-to-main-content link in `BaseLayout.astro`.
+- **Cards & Panels:** `bg-base-200 border border-base-content/10` (interactive cards: `hover:bg-base-300 hover:border-primary transition-colors`).
+- **Blog & Course Prose (`.blog-content`):** Max width `max-w-3xl`, `text-base-content/80` body text, `h2` dividers with `border-t border-primary/20`, syntax-highlighted `synthwave-84` code blocks, and standard rounded rectangular hero images.
+- **Verification:** Run `ASTRO_TELEMETRY_DISABLED=1 HOME=/tmp npm run check && npm run build` and verify 0 errors, 0 warnings, 0 hints before merging.

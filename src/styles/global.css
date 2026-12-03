@@ -6,19 +6,15 @@
 
 /* src/styles/global.css */
 @import "tailwindcss";
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
 
 @plugin "daisyui" {
-  /* Dark-only brand theme */
-  themes: ["darksynthwave"];
+  themes: false;
 }
 
 @plugin "daisyui/theme" {
   name: "darksynthwave";
   default: true;
-  prefersdark: false;
+  prefersdark: true;
   color-scheme: "dark";
   --color-base-100: oklch(0% 0 0);
   --color-base-200: oklch(14% 0.004 49.25);
