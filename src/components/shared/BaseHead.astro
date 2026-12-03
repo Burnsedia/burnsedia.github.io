@@ -1,7 +1,5 @@
 ---
 import '../../styles/global.css';
-import { ClientRouter } from "astro:transitions";
-import LOGO from '../../assets/CyberPunkLogo2.jpg'; // needed for preload-resolve
 
 export interface Props {
   title: string;
@@ -36,7 +34,8 @@ const isHomePage = pathname === '/';
 const isServicePage = pathname.startsWith('/service');
 const includeBusinessSchema = isHomePage || isServicePage;
 const isProd = import.meta.env.PROD;
-const enableAnalytics = isProd;
+const gaId = import.meta.env.PUBLIC_GA_ID || 'G-LRMSZ4V1XG';
+const enableAnalytics = isProd && Boolean(gaId);
 ---
 
 <!-- ====================================================================== -->
@@ -46,17 +45,18 @@ const enableAnalytics = isProd;
 {enableAnalytics && (
   <>
     <script
+      is:inline
       set:html={`
         if (window.location.hostname === 'baileyburnsed.dev') {
           const gaScript = document.createElement('script');
           gaScript.async = true;
-          gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-LRMSZ4V1XG';
+          gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=${gaId}';
           document.head.appendChild(gaScript);
 
           window.dataLayer = window.dataLayer || [];
           function gtag(){ window.dataLayer.push(arguments); }
           gtag('js', new Date());
-          gtag('config', 'G-LRMSZ4V1XG', {
+          gtag('config', '${gaId}', {
             send_page_view: true,
             allow_google_signals: false,
             allow_ad_personalization_signals: false
@@ -118,8 +118,7 @@ const enableAnalytics = isProd;
 <meta name="twitter:image" content={siteImage} />
 
 {type === 'article' && (
-  <script type="application/ld+json">
-    {JSON.stringify({
+  <script is:inline type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'BlogPosting',
       headline: title,
@@ -146,15 +145,13 @@ const enableAnalytics = isProd;
         '@type': 'WebPage',
         '@id': canonicalURL,
       },
-    })}
-  </script>
+    })} />
 )}
 
 {includeBusinessSchema && (
   <>
     <!-- Schema: Person -->
-    <script type="application/ld+json">
-    {JSON.stringify({
+    <script is:inline type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "Person",
       name: "Bailey Burnsed",
@@ -165,58 +162,37 @@ const enableAnalytics = isProd;
         "https://www.linkedin.com/in/bailey-burnsed-50051115a/",
         "https://x.com/baileyburnsed"
       ],
-      jobTitle: "Founder & Lead Developer",
+      jobTitle: "Independent Software & AI Systems Engineer",
       worksFor: { "@type": "Organization", name: "Burnsedia", url: "https://baileyburnsed.dev" }
-    })}
-    </script>
+    })} />
 
     <!-- Schema: Organization -->
-    <script type="application/ld+json">
-    {JSON.stringify({
+    <script is:inline type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "Organization",
       name: "Burnsedia",
       url: "https://baileyburnsed.dev",
       logo: "https://baileyburnsed.dev/favicon.svg",
-      description: "Burnsedia builds custom websites, AI solutions, and full-stack software for small businesses across Metro Atlanta.",
+      description: "Async software engineering, production AI agent deployment, code quality and security audits, and private-cloud infrastructure.",
       sameAs: [
         "https://github.com/Burnsedia",
-        "https://linkedin.com/in/bailey-burnsed-50051115a/",
+        "https://www.linkedin.com/in/bailey-burnsed-50051115a/",
         "https://x.com/baileyburnsed"
       ],
       founder: { "@type": "Person", name: "Bailey Burnsed" }
-    })}
-    </script>
+    })} />
 
     <!-- Schema: Service -->
-    <script type="application/ld+json">
-    {JSON.stringify({
+    <script is:inline type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "Service",
-      name: "AI, Cloud, Web, and Full-Stack Software Consulting",
+      name: "Production AI Systems, Code Audits & Async Software Engineering",
       provider: { "@type": "Organization", name: "Burnsedia", url: "https://baileyburnsed.dev" },
       serviceType: [
-        "Custom website design and development",
-        "Small business IT services",
-        "Small business technology consulting",
-        "AI consulting","LLM and GPT integration",
-        "Full stack software development",
-        "Cloud architecture and migration",
-        "DevOps and CI/CD pipelines",
-        "AWS / GCP / Azure deployments",
-        "IT audit and tech risk assessment",
-        "Serverless and edge deployments",
-        "Custom SaaS platforms",
-        "Social media automation (BulkPost)",
-        "Productivity & issue tracking (Virtue Tracker)",
-        "Client portal SaaS",
-        "Appointment booking SaaS",
-        "Lead generation SaaS",
-        "AI agents for marketing and analytics",
-        "Bookkeeping SaaS for freelancers",
-        "Python tutoring","DevOps tutoring","Linux tutoring","Neovim productivity training",
-        "AI/ChatGPT tutoring","Godot game dev tutoring",
-        "Indie game development consulting"
+        "IronSource code quality and security audits for AI-generated software",
+        "Production AI agent deployment (Hermes, OpenClaw, MCP, self-hosted VPS)",
+        "Private-cloud migration and infrastructure cost reduction",
+        "Async full-stack software development (Python, Django, Vue, Astro, Flutter)"
       ],
       areaServed: [
         { "@type": "Place", name: "Atlanta, GA" },
@@ -225,12 +201,10 @@ const enableAnalytics = isProd;
         { "@type": "Place", name: "Hapeville, GA" },
         { "@type": "Place", name: "Metro Atlanta Area, GA" }
       ]
-    })}
-    </script>
+    })} />
 
     <!-- LocalBusiness schema -->
-    <script type="application/ld+json">
-    {JSON.stringify({
+    <script is:inline type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "LocalBusiness",
       name: "Burnsedia",
@@ -238,13 +212,12 @@ const enableAnalytics = isProd;
       url: "https://baileyburnsed.dev",
       address: { "@type": "PostalAddress", addressLocality: "Atlanta", addressRegion: "GA", addressCountry: "US" },
       areaServed: ["Atlanta","East Point","College Park","Hapeville","Metro Atlanta"],
-      description: "Custom websites, AI solutions, and small business tech consulting across Metro Atlanta.",
+      description: "Independent software and AI systems engineering across Metro Atlanta and remote async engagements.",
       sameAs: [
         "https://github.com/Burnsedia",
-        "https://linkedin.com/in/bailey-burnsed-50051115a/",
+        "https://www.linkedin.com/in/bailey-burnsed-50051115a/",
         "https://x.com/baileyburnsed"
       ]
-    })}
-    </script>
+    })} />
   </>
 )}
