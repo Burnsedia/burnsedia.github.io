@@ -5,7 +5,7 @@ seoTitle: "Daily Tech Brief Nov 8, 2026: Claude Code secret leak, Microsoft kill
 seoDescription: "Today's biggest tech stories: Claude Code's saved approvals leaking 2,539 secrets on GitHub, Microsoft Research shutting down AI Frontiers, the undocumented kinship classifier in every Mac, the iPhone grey list of 100,000 phrases, an AI disproof of the Exponential Time Hypothesis, and Discord's Rust client."
 pubDate: "2026-11-08"
 heroImage: "/memes/buzz-secrets-everywhere.png"
-tags: ["claude code", "secrets leak", "microsoft research", "apple intelligence", "apple grey list", "discord", "electron", "openai", "anthropic", "daily brief", "tech news"]
+tags: ["daily brief", "ai agents", "security", "tech news"]
 schema: "article"
 faq:
   - question: "Did Claude Code really leak secrets to public GitHub?"
@@ -21,8 +21,6 @@ faq:
 ---
 
 Sunday is not quiet. Here is today's tech news, tldr.
-
-![Toy Story secrets everywhere meme: Claude Code's saved approvals leaking credentials across public GitHub](/memes/buzz-secrets-everywhere.png)
 
 ## Claude Code's "don't ask again" leaked 2,539 secrets to public GitHub
 

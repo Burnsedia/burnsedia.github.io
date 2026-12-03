@@ -5,7 +5,7 @@ seoTitle: "Daily Tech Brief Nov 14, 2026: FAA ground stop, ChatGPT Wallet, Cyber
 seoDescription: "Today's biggest tech stories: the FAA's first nationwide ground stop since 2023 and the questions about its new AI tool, OpenAI's ChatGPT Wallet letting agents pay, Sierra's Poppy protocol live on every Shopify store, Tesla Cybercab orders at $29,990 plus $299 a month, and the Nvidia scarcity allegations."
 pubDate: "2026-11-14"
 heroImage: "/memes/buzz-agents-everywhere.png"
-tags: ["faa", "ground stop", "openai", "chatgpt wallet", "sierra", "poppy protocol", "tesla", "cybercab", "nvidia", "agents", "daily brief", "tech news"]
+tags: ["daily brief", "ai agents", "tech news", "open source"]
 schema: "article"
 faq:
   - question: "What caused the FAA ground stop on November 13, 2026?"
@@ -21,8 +21,6 @@ faq:
 ---
 
 Saturday note: all of this happened Friday. Friday was not quiet. Here is today's tech news, tldr.
-
-![Toy Story meme: AI agents, AI agents everywhere, because every company shipped an agent this week](/memes/buzz-agents-everywhere.png)
 
 ## The FAA grounded the whole country for 4.5 hours
 

@@ -101,12 +101,12 @@ const breadcrumbSchema = {
   )}
   <article class="w-full">
   <!-- Exact same padded container as your Legal page -->
-  <div class="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8 py-16 md:py-20">
+  <div class="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8 py-12 md:py-16">
     {heroImage && (
-      <img 
-        class="w-full max-w-4xl mx-auto rounded-md shadow-lg mask mask-hexagon mt-25" 
-        src={heroImage} 
-        alt={title} 
+      <img
+        class="w-full max-w-2xl mx-auto rounded-xl border border-primary/30 shadow-lg mt-4 mb-6 object-contain"
+        src={heroImage}
+        alt={title}
       />
     )}
     <h1 class="title py-4 text-3xl md:text-4xl lg:text-5xl text-center">{title}</h1>
