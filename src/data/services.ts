@@ -7,7 +7,9 @@ export interface ServicePricingTier {
   name: string;
   price: string;
   cadence: string;
+  eyebrow?: string;
   badge?: string;
+  badgeTone?: 'primary' | 'secondary';
   featured?: boolean;
   summary: string;
   includes: string[];
@@ -27,7 +29,6 @@ export interface Service {
   ctaType: 'stripe' | 'intro';
   showAgentLogos?: boolean;
   pricingTiers?: ServicePricingTier[];
-  enterpriseTier?: ServicePricingTier;
   workflowExamples?: { title: string; detail: string }[];
   processSteps?: { step: string; title: string; detail: string }[];
   featuresHeading: string;
@@ -120,6 +121,7 @@ export const services: Service[] = [
     pricingTiers: [
       {
         name: 'MVP Security Audit',
+        eyebrow: 'Tier 01 • Fast Check',
         price: '$750',
         cadence: 'one-time • 48 hr turnaround',
         summary: 'For single-repo apps, AI-generated MVPs, and early launches that need a fast security and architecture check.',
@@ -148,6 +150,7 @@ export const services: Service[] = [
       },
       {
         name: 'Audit + P0 Fix Sprint',
+        eyebrow: 'Tier 03 • Audit + Patches',
         price: '$2,500',
         cadence: 'one-time • 5 business days',
         summary: 'Complete audit plus tested pull requests fixing every P0 security, auth, and billing bug I uncover.',
@@ -227,10 +230,11 @@ export const services: Service[] = [
     showAgentLogos: true,
     pricingTiers: [
       {
-        name: 'Starter VPS Setup',
+        name: 'Starter VPS',
+        eyebrow: 'One-Time Setup',
         price: '$1,500',
         cadence: 'one-time • 3 business days',
-        summary: 'Get one hardened Hermes or OpenClaw agent running 24/7 on infrastructure you own.',
+        summary: 'One hardened Hermes or OpenClaw agent running 24/7 on infrastructure you own.',
         includes: [
           'Hardened Linux VPS (Hetzner, Fly.io, or DigitalOcean) with Docker, TLS, and firewall',
           'Hermes Agent or OpenClaw runtime configured with isolated secrets',
@@ -240,51 +244,51 @@ export const services: Service[] = [
         ctaLabel: 'Start with Starter ($1,500)',
       },
       {
-        name: 'Production Multi-Workflow',
+        name: 'Production Stack',
         price: '$2,500',
         cadence: 'one-time • 5 business days',
         badge: 'Most Popular',
+        badgeTone: 'primary',
         featured: true,
-        summary: 'Full private agent stack wired into your real team tools, monitoring, and automated workflows.',
+        summary: 'Full private agent stack wired into your real team tools, monitoring, and workflows.',
         includes: [
-          'Everything in Starter VPS Setup (Hermes, OpenClaw, or both)',
+          'Everything in Starter VPS (Hermes, OpenClaw, or both)',
           'Up to 3 live workflows (inbox triage, GitHub/devlogs, CRM leads, or MCP tools)',
           'Automated backups, healthchecks, log rotation, and failure alerts',
           'Clean Docker Compose + CI repo handoff + 30-day bug and config warranty',
         ],
-        ctaLabel: 'Book Production Stack ($2,500)',
+        ctaLabel: 'Book Production ($2,500)',
       },
       {
         name: 'Managed Upkeep',
+        eyebrow: 'Optional Retainer',
         price: '$750',
-        cadence: 'per month (optional, cancel anytime)',
-        summary: 'Flat monthly maintenance if you want me to keep your agents updated and ship new skills every month.',
+        cadence: 'per month • cancel anytime',
+        summary: 'Flat monthly maintenance to keep your agents updated and ship new skills every month.',
         includes: [
           'Runtime security updates for Hermes and OpenClaw',
           'Prompt, skill, and workflow tuning as models change',
           '1 new workflow or custom MCP tool integration every month',
           'Uptime and spend monitoring with zero lock-in',
         ],
-        ctaLabel: 'Add Managed Upkeep ($750/mo)',
+        ctaLabel: 'Add Upkeep ($750/mo)',
+      },
+      {
+        name: 'Managed Enterprise',
+        price: '$5,000',
+        cadence: 'per month • 2-3 client cap',
+        badge: 'Enterprise',
+        badgeTone: 'secondary',
+        summary: 'Hands-off 24/7 Hermes and OpenClaw agent fleet built and expanded continuously async.',
+        includes: [
+          'Unlimited agent requests in Trello (1 active build or workflow at a time)',
+          'Dedicated 24/7 Hermes and OpenClaw VPS fleet on infrastructure you own',
+          'Custom MCP servers, Composio app integrations, and multi-agent pipelines',
+          'Async 48-hour SLA, Loom updates, and client-owned API keys with hard spend caps',
+        ],
+        ctaLabel: 'Apply Enterprise ($5K/mo)',
       },
     ],
-    enterpriseTier: {
-      name: 'Managed Enterprise Fleet',
-      price: '$5,000',
-      cadence: 'per month • capped at 2 to 3 clients',
-      badge: 'Enterprise',
-      summary:
-        'Hands-off autonomous agent operations for teams that want a dedicated Hermes and OpenClaw fleet built, maintained, and expanded continuously without hiring a full-time AI engineer.',
-      includes: [
-        'Unlimited agent requests in a shared Trello backlog (1 active build or workflow at a time)',
-        'Dedicated 24/7 Hermes and OpenClaw VPS fleet on private infrastructure you own',
-        'Custom MCP servers, Composio app integrations, and multi-agent workflow pipelines',
-        'Async-only fulfillment with a 48-hour business-day SLA and Loom walkthroughs',
-        'Client-owned LLM and API accounts with strict spend caps set before launch',
-        'Priority runtime updates, automated backups, uptime alerts, and pause/cancel anytime',
-      ],
-      ctaLabel: 'Apply for Managed Enterprise ($5,000/mo)',
-    },
     workflowExamples: [
       {
         title: 'Morning Inbox & Slack Triage',
