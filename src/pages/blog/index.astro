@@ -55,18 +55,20 @@ const blogItemListSchema = {
   <script is:inline type="application/ld+json" set:html={JSON.stringify(blogBreadcrumbSchema)} />
   <script is:inline type="application/ld+json" set:html={JSON.stringify(blogItemListSchema)} />
   <PageHeader
-    eyebrow="Burnsedia Journal"
-    title="Practical software strategy for founders and operators"
-    description="Field notes on shipping AI systems, running lean SaaS operations, and making better product decisions with constrained teams."
+    eyebrow="Build Log"
+    title="Build Log & Engineering Field Notes"
+    description="Case studies, shipping devlogs, self-hosted AI experiments, and notes on running lean software."
     typingPrefix="Topics"
-    typingPhrases={['AI workflows', 'SaaS operations', 'Product strategy', 'Execution systems']}
+    typingPhrases={['AI workflows', 'Self-hosted infra', 'Shipping devlogs', 'Lean SaaS execution']}
   >
-    <div class="mt-6 flex flex-wrap gap-3">
+    <div class="mt-6 flex flex-wrap items-center gap-3">
       <a class="btn btn-primary" href="/newsletter" data-track-event="cta_click" data-track-source="blog_index" data-track-placement="blog_index_top_newsletter" data-track-label="subscribe">
         Subscribe for Weekly Builds
       </a>
-      <a class="btn btn-outline" href="https://calendly.com/baileyburnsed/15min" target="_blank" rel="noopener noreferrer" data-track-event="work_with_me_click" data-track-source="blog_index" data-track-placement="blog_index_top_work_with_me" data-track-label="book-call">Book a 15-minute call</a>
-      <a class="btn btn-ghost" href="/tags/">Browse by tag</a>
+      <a class="btn btn-outline btn-secondary" href="/services/" data-track-event="work_with_me_click" data-track-source="blog_index" data-track-placement="blog_index_top_work_with_me" data-track-label="work-with-me">
+        Work With Me →
+      </a>
+      <a class="btn btn-ghost btn-sm font-mono" href="/tags/">Browse all tags</a>
     </div>
   </PageHeader>
   <PostsList />

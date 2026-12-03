@@ -1,0 +1,334 @@
+---
+import HeroLogo from '../shared/HeroLogo.astro';
+import HeroTyping from '../shared/HeroTyping.astro';
+import { INTRO_CALL_URL, STRIPE_RETAINER_URL } from '../../consts';
+
+const projects = [
+  {
+    title: 'Edudate',
+    description: 'Dating app for educators, in development',
+    span: 'lg:col-span-4',
+    href: undefined,
+  },
+  {
+    title: 'Dracula',
+    description: 'Blood Sugar Tracker with a privacy-focused design',
+    span: 'lg:col-span-4',
+    href: 'https://github.com/Burnsedia',
+  },
+  {
+    title: 'NerdTime',
+    description: 'Open-source terminal time tracker for developers',
+    span: 'lg:col-span-4',
+    href: 'https://github.com/Burnsedia/nerdtime',
+  },
+  {
+    title: 'FullerITConsulting.dev',
+    description: "IT consulting company's website and internal tools",
+    span: 'lg:col-span-6',
+    href: undefined,
+  },
+  {
+    title: 'Virtue Tracker',
+    description: 'An Eisenhower Matrix based project manager',
+    span: 'lg:col-span-3',
+    href: 'https://github.com/Burnsedia',
+  },
+  {
+    title: 'LunarVim',
+    description: 'An IDE layer for Neovim',
+    span: 'lg:col-span-3',
+    href: 'https://github.com/LunarVim/LunarVim',
+  },
+];
+
+const testimonials = [
+  {
+    quote:
+      '“Bailey Burnsed created a landing page and facilitated process ideation for my app idea. Flexible, wonderful to work with, and has a wicked sense of humor.”',
+    author: '— Sylvia Pace',
+  },
+  {
+    quote:
+      '“Bailey has given great advice in seeing what works in my next pursuit. He dissects problems quickly and gives proper solutions.”',
+    author: '— ST',
+  },
+  {
+    quote:
+      '“It is with great pleasure that I officially hired an amazing full-stack developer, Bailey Burnsed. He has shown himself to be very knowledgeable and skilled, comprehending the needs of his clients and bringing their vision to reality.”',
+    author: '— AJ, Limelite.live',
+  },
+];
+---
+
+<div class="w-full">
+  <!-- Hero Section (Original /service structure + true cyan hexagon ring + subtle synthwave grid) -->
+  <section class="hero py-12">
+    <div class="hero-content flex-col lg:flex-row w-full max-w-7xl gap-8 lg:gap-12">
+      <div class="w-2/3 sm:w-full md:w-2/3 mt-5">
+        <HeroLogo />
+      </div>
+      <div class="w-full">
+        <div class="px-3">
+          <p class="text-xs font-medium uppercase tracking-wider text-base-content/55 mb-2">
+            Flat-rate • Async • $4,000/month
+          </p>
+          <h1 class="text-3xl sm:text-6xl font-bold">I build apps for:</h1>
+          <HeroTyping
+            phrases={['Mobile', 'Web', 'AI', 'More']}
+            class="text-4xl sm:text-6xl mt-1"
+            loop={true}
+          />
+        </div>
+        <div class="px-3 py-6">
+          <h2 class="text-2xl font-bold mb-2">Here's how it works:</h2>
+          <ol class="list-decimal pl-5 space-y-1.5 text-base-content/90">
+            <li>Pay for 30 days of software development services</li>
+            <li>Kick off async with a written brief or short Loom</li>
+            <li>Assign tasks on a Trello board</li>
+            <li>Sit back and relax</li>
+          </ol>
+        </div>
+        <div class="px-3 py-4 flex flex-wrap items-center gap-4">
+          <div class="aura aura-dual text-primary bg-secondary rounded-field">
+            <a href={STRIPE_RETAINER_URL} class="btn btn-outline btn-primary">Buy Now</a>
+          </div>
+          <a href={INTRO_CALL_URL} target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-accent">Book Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bento Row 1: Verbatim Sales Copy + Checklist -->
+  <section class="w-full py-8">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <article class="lg:col-span-7 card bg-base-200 border border-base-content/10">
+          <div class="card-body space-y-3">
+            <h2 class="card-title text-xl sm:text-2xl leading-snug">
+              Building your software does not have to be stressful. You don’t have to hire people halfway around the world. I make it easy.
+            </h2>
+            <p class="text-base-content/80 leading-relaxed">
+              Hi, my name is Bailey. I have been writing software for a long time. My job is to help people like you build great software without any hassles. All you have to do is click buy, and I’ll take care of the rest. No need to waste time working with amateurs who don’t know how to deliver a product. No need to pay an expensive consultant focused on increasing their billable hours.
+            </p>
+            <p class="text-base-content/80 leading-relaxed">
+              The whole point of my offer is to write your software without any of the normally associated pain.
+            </p>
+            <p class="font-semibold">Ok, what’s the catch?</p>
+            <p class="text-base-content/90 leading-relaxed">
+              No catch. Ever. You pay the <span class="font-mono font-bold text-primary">$4000/month</span> and you get a full stack experienced onshore developer.
+            </p>
+          </div>
+        </article>
+
+        <aside class="lg:col-span-5 card bg-base-200 border border-base-content/10">
+          <div class="card-body justify-between gap-6">
+            <div class="space-y-4">
+              <p class="font-mono text-2xl font-bold text-primary">$4,000/month</p>
+              <p class="font-semibold">Here’s how I’m able to make this amazing offer available to you:</p>
+              <ul class="list-disc pl-5 space-y-2 text-base-content/80">
+                <li>No time wasted negotiating cost</li>
+                <li>You and I focus on one task at a time</li>
+                <li>You manage the project through a convenient Trello board</li>
+                <li>Async-first by default (no recurring Zoom meetings)</li>
+                <li>You control how much work is done</li>
+                <li>No long term contracts</li>
+              </ul>
+            </div>
+            <div class="card-actions pt-4 border-t border-base-content/10 gap-3">
+              <a href={STRIPE_RETAINER_URL} class="btn btn-outline btn-primary">Buy Now</a>
+              <a href={INTRO_CALL_URL} target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-accent">Book Now</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bento Row 2: Tech Stack + Transparent Pricing Q&A -->
+  <section class="w-full py-6">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <article class="lg:col-span-5 card bg-base-200 border border-base-content/10">
+          <div class="card-body space-y-4">
+            <h2 class="card-title text-xl">Here’s the proven industry standard technologies I specialize on:</h2>
+            <ul class="space-y-2.5 text-base-content/85">
+              <li class="p-3 rounded-field bg-base-300 border border-base-content/10"><strong>Django:</strong> websites and APIs</li>
+              <li class="p-3 rounded-field bg-base-300 border border-base-content/10"><strong>Vue.js:</strong> interactive web apps</li>
+              <li class="p-3 rounded-field bg-base-300 border border-base-content/10"><strong>Astro:</strong> fast static sites</li>
+              <li class="p-3 rounded-field bg-base-300 border border-base-content/10"><strong>Flutter:</strong> mobile apps</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="lg:col-span-7 card bg-base-200 border border-base-content/10">
+          <div class="card-body space-y-4">
+            <h2 class="card-title text-xl">Flat-rate pricing, no hidden fees</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="p-4 rounded-field bg-base-300 border border-base-content/10">
+                <p class="text-xs text-base-content/70">How much does it cost to build a mobile app?</p>
+                <p class="font-mono text-lg font-bold text-primary mt-2">$4000/month</p>
+              </div>
+              <div class="p-4 rounded-field bg-base-300 border border-base-content/10">
+                <p class="text-xs text-base-content/70">How about an API?</p>
+                <p class="font-mono text-lg font-bold text-primary mt-2">$4000/month</p>
+              </div>
+              <div class="p-4 rounded-field bg-base-300 border border-base-content/10">
+                <p class="text-xs text-base-content/70">Website + API + mobile app?</p>
+                <p class="font-mono text-lg font-bold text-primary mt-2">$4000/month</p>
+              </div>
+            </div>
+            <p class="text-base-content/80">
+              <strong>Does this include design?</strong> I can design your app and website, or some clients prefer to bring their own designs. Either way it's $4000/month.
+            </p>
+            <p class="text-sm text-base-content/70">
+              The price will never change. I will never charge you hidden fees. Note that this does not include the price of third-party platforms, licenses, or special equipment required. Review full <a href="/legal" class="link link-secondary">Client Terms &amp; Conditions</a>.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Entry Offer Cross-Links -->
+  <section class="w-full py-4">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <a href="/services/ironsource-audit/" class="card bg-base-200 hover:bg-base-300 border border-base-content/10 hover:border-primary transition">
+          <div class="card-body flex-row items-center justify-between gap-4">
+            <div>
+              <p class="font-mono text-xs text-secondary">Not ready for $4,000/mo yet?</p>
+              <h3 class="font-bold text-base mt-0.5">IronSource Code &amp; Security Audit ($750 to $1,500)</h3>
+            </div>
+            <span class="font-mono text-sm text-primary shrink-0">View →</span>
+          </div>
+        </a>
+        <a href="/services/ai-agent-setup/" class="card bg-base-200 hover:bg-base-300 border border-base-content/10 hover:border-primary transition">
+          <div class="card-body flex-row items-center justify-between gap-4">
+            <div>
+              <p class="font-mono text-xs text-accent">Need private self-hosted AI?</p>
+              <h3 class="font-bold text-base mt-0.5">Production AI Agent Setup (From $1,500)</h3>
+            </div>
+            <span class="font-mono text-sm text-primary shrink-0">View →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bento Row 3: Recent Projects -->
+  <section class="w-full py-12">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-center mb-10">
+        Here are some of my most recent projects:
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-5">
+        {projects.map((project) => (
+          project.href ? (
+            <a
+              href={project.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class={`${project.span} card bg-base-200 hover:bg-base-300 border border-base-content/10 hover:border-primary transition`}
+            >
+              <div class="card-body">
+                <h3 class="card-title text-lg">{project.title}</h3>
+                <p class="text-sm text-base-content/75">{project.description}</p>
+              </div>
+            </a>
+          ) : (
+            <article class={`${project.span} card bg-base-200 border border-base-content/10`}>
+              <div class="card-body">
+                <h3 class="card-title text-lg">{project.title}</h3>
+                <p class="text-sm text-base-content/75">{project.description}</p>
+              </div>
+            </article>
+          )
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Bento Row 4: 3-Up Testimonials -->
+  <section class="w-full py-12">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <h2 class="text-2xl sm:text-4xl font-bold tracking-tight">What Clients Say</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        {testimonials.map((item) => (
+          <article class="card bg-base-200 border border-base-content/10">
+            <div class="card-body text-center justify-between">
+              <p class="italic text-sm leading-relaxed">{item.quote}</p>
+              <p class="mt-4 font-semibold text-sm">{item.author}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Bento Row 5: Bio + Closing CTA -->
+  <section class="w-full py-12">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <article class="lg:col-span-7 card bg-base-200 border border-base-content/10">
+          <div class="card-body space-y-3">
+            <h2 class="card-title text-2xl">Bailey Burnsed, Senior Software Engineer</h2>
+            <p class="text-base-content/80 leading-relaxed">
+              Bailey Burnsed is a senior software engineer with over eight years of experience building software for small businesses and startups. He builds custom tools and apps so smaller teams can ship like larger ones without agency pricing.
+            </p>
+            <p class="text-base-content/80 leading-relaxed">
+              He works across Python, Django, Vue, Astro, Flutter, and Linux/Docker infrastructure, with open-source contributions to Godot and LunarVim, and has shipped client software for teams including <span class="italic text-base-content">Tunj</span> and <span class="italic text-base-content">AJ</span>.
+            </p>
+          </div>
+        </article>
+
+        <aside class="lg:col-span-5 card bg-base-200 border border-primary">
+          <div class="card-body justify-between gap-6">
+            <div class="space-y-3">
+              <h2 class="card-title text-xl">Ready to get started?</h2>
+              <p class="text-base-content/80 leading-relaxed">
+                Click Buy Now to purchase your first 30 days and start assigning work on Trello. Have questions first?{' '}
+                <a class="link link-success" href={INTRO_CALL_URL} target="_blank" rel="noopener noreferrer">
+                  Book an optional 15-minute intro
+                </a>
+                . Ongoing work runs async by default, and references are available on request.
+              </p>
+            </div>
+            <div class="card-actions gap-3">
+              <a id="myBuyButton" href={STRIPE_RETAINER_URL} class="btn btn-outline btn-primary">Buy Now</a>
+              <a id="myBookButton" href={INTRO_CALL_URL} target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-accent">Book Now</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  const buyButton = document.getElementById('myBuyButton');
+  const bookButton = document.getElementById('myBookButton');
+  const track = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag;
+
+  if (buyButton && typeof track === 'function') {
+    buyButton.addEventListener('click', function () {
+      track('event', 'purchase', {
+        event_category: 'Sales',
+        event_label: 'Buy Now Button',
+        value: 1,
+      });
+    });
+  }
+
+  if (bookButton && typeof track === 'function') {
+    bookButton.addEventListener('click', function () {
+      track('event', 'schedule_meeting', {
+        event_category: 'Engagement',
+        event_label: 'Optional Intro Link',
+        value: 1,
+      });
+    });
+  }
+</script>

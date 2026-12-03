@@ -1,93 +1,334 @@
 ---
+import type { CollectionEntry } from 'astro:content';
 import { getCollection } from 'astro:content';
 import FormattedDate from './FormattedDate.astro';
 import NewsletterCtaCard from '../shared/NewsletterCtaCard.astro';
 import { getEntrySlug } from '../../utils/content';
 import { getNormalizedTags, getTagLabel } from '../../utils/tags';
+import {
+  BLOG_PAGE_SIZE,
+  getBlogPageUrl,
+  splitFeaturedAndArchive,
+} from '../../utils/blogPagination';
 
-const posts = (await getCollection('blog')).sort(
-  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
-);
+interface Props {
+  currentPage?: number;
+  totalPages?: number;
+  pagePosts?: CollectionEntry<'blog'>[];
+  featuredPost?: CollectionEntry<'blog'> | null;
+  totalArchiveCount?: number;
+}
 
-const [featuredPost, ...remainingPosts] = posts;
+type CategoryKey = 'guides' | 'devlogs' | 'briefs';
+
+function classifyPost(slug: string): { key: CategoryKey; label: string; badgeClass: string } {
+  const lower = slug.toLowerCase();
+  if (lower.includes('devlog')) {
+    return { key: 'devlogs', label: 'Devlog', badgeClass: 'badge-secondary' };
+  }
+  if (lower.startsWith('daily-tech-brief')) {
+    return { key: 'briefs', label: 'Daily Brief', badgeClass: 'badge-accent' };
+  }
+  if (lower.includes('casestudy') || lower.includes('case-study')) {
+    return { key: 'guides', label: 'Case Study', badgeClass: 'badge-success' };
+  }
+  return { key: 'guides', label: 'Guide', badgeClass: 'badge-primary' };
+}
+
+const props = Astro.props as Props;
+const allPosts = props.pagePosts ? [] : await getCollection('blog');
+const fallback = props.pagePosts ? null : splitFeaturedAndArchive(allPosts);
+
+const currentPage = props.currentPage ?? 1;
+const totalPages = props.totalPages ?? fallback?.totalPages ?? 1;
+const featuredPost =
+  props.featuredPost !== undefined
+    ? props.featuredPost
+    : currentPage === 1
+      ? fallback?.featuredPost ?? null
+      : null;
+
+const slice =
+  props.pagePosts ??
+  (fallback?.archivePosts.slice(0, BLOG_PAGE_SIZE) ?? []);
+
+const totalArchiveCount = props.totalArchiveCount ?? fallback?.archivePosts.length ?? slice.length;
+
 const featuredPostSlug = featuredPost ? getEntrySlug(featuredPost.id) : null;
+const featuredMeta = featuredPostSlug ? classifyPost(featuredPostSlug) : null;
+
+const gridPosts = slice.map((post) => {
+  const slug = getEntrySlug(post.id);
+  const category = classifyPost(slug);
+  const normalizedTags = getNormalizedTags(post.data.tags);
+  const searchBlob = [
+    post.data.title,
+    post.data.description,
+    category.label,
+    ...normalizedTags.map((t) => getTagLabel(t)),
+  ]
+    .join(' ')
+    .toLowerCase();
+  return { post, slug, category, normalizedTags, searchBlob };
+});
+
+const counts = {
+  all: gridPosts.length,
+  guides: gridPosts.filter((p) => p.category.key === 'guides').length,
+  devlogs: gridPosts.filter((p) => p.category.key === 'devlogs').length,
+  briefs: gridPosts.filter((p) => p.category.key === 'briefs').length,
+};
+
+const pageNumbers = Array.from({ length: totalPages }, (_, i) => i + 1);
 ---
 
-<section class="w-full max-w-5xl px-4 pb-12">
-  {featuredPost && (
-    <article class="mb-10 rounded-2xl border border-primary/40 bg-base-200/30 p-6">
-      <p class="mb-2 text-xs uppercase tracking-wide text-primary">Featured Post</p>
-      <a href={`/blog/${featuredPostSlug}/`} class="block">
-        <h2 class="text-3xl font-bold leading-tight hover:text-primary transition-colors">{featuredPost.data.title}</h2>
-      </a>
-      <p class="mt-3 text-base text-base-content/85">{featuredPost.data.description}</p>
-      <div class="mt-4 flex flex-wrap items-center gap-3 text-sm text-base-content/70">
-        <FormattedDate date={featuredPost.data.pubDate} />
-      </div>
-      {getNormalizedTags(featuredPost.data.tags).length > 0 && (
-        <div class="mt-4 flex flex-wrap gap-2">
-          {getNormalizedTags(featuredPost.data.tags).map((tag) => (
-            <a class="badge badge-outline badge-sm hover:badge-primary" href={`/tags/${tag}/`}>
-              {getTagLabel(tag)}
-            </a>
-          ))}
+<section class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 pb-16 space-y-12">
+  {featuredPost && featuredPostSlug && featuredMeta && (
+    <article class="card bg-base-200 border border-primary/40 hover:border-primary/70 transition">
+      <div class="card-body p-6 sm:p-8 gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="font-medium uppercase tracking-wider text-primary">
+            Featured {featuredMeta.label}
+          </span>
+          <span class="font-mono text-base-content/55">
+            <FormattedDate date={featuredPost.data.pubDate} />
+          </span>
         </div>
-      )}
-      <div class="mt-6 flex flex-wrap gap-3">
-        <a class="btn btn-primary btn-sm" href="https://calendly.com/baileyburnsed/15min" target="_blank" rel="noopener noreferrer" data-track-event="work_with_me_click" data-track-source="blog_index" data-track-placement="blog_featured_work_with_me" data-track-label="book-call-featured">
-          Book a 15-minute call
-        </a>
-        <a class="btn btn-outline btn-sm" href={`/blog/${featuredPostSlug}/`}>Read article</a>
-      </div>
-    </article>
-  )}
 
-  <div class="space-y-0">
-    {remainingPosts.map((post) => {
-      const normalizedTags = getNormalizedTags(post.data.tags);
-      const postSlug = getEntrySlug(post.id);
-
-      return (
-        <article class="border-t border-primary/40 py-6">
-          <div class="mb-2 text-sm text-base-content/70">
-            <FormattedDate date={post.data.pubDate} />
-          </div>
-          <a href={`/blog/${postSlug}/`} class="block">
-            <h3 class="text-2xl font-semibold leading-snug hover:text-primary transition-colors">{post.data.title}</h3>
+          <a href={`/blog/${featuredPostSlug}/`} class="block group">
+            <h2 class="text-2xl sm:text-3xl font-bold leading-tight group-hover:text-primary transition-colors">
+              {featuredPost.data.title}
+            </h2>
           </a>
-          <p class="mt-2 text-base text-base-content/80">{post.data.description}</p>
-          {normalizedTags.length > 0 && (
-            <div class="mt-3 flex flex-wrap gap-2">
-              {normalizedTags.map((tag) => (
-                <a class="badge badge-outline badge-sm hover:badge-primary" href={`/tags/${tag}/`}>
-                  {getTagLabel(tag)}
+
+          <p class="text-base text-base-content/80 max-w-3xl leading-relaxed">
+            {featuredPost.data.description}
+          </p>
+
+          {getNormalizedTags(featuredPost.data.tags).length > 0 && (
+            <div class="flex flex-wrap gap-2">
+              {getNormalizedTags(featuredPost.data.tags).slice(0, 5).map((tag) => (
+                <a class="badge badge-outline badge-sm hover:badge-primary font-mono" href={`/tags/${tag}/`}>
+                  #{getTagLabel(tag)}
                 </a>
               ))}
             </div>
           )}
+
+          <div class="pt-2 flex flex-wrap items-center gap-3">
+            <a class="btn btn-primary btn-sm" href={`/blog/${featuredPostSlug}/`}>
+              Read full case study →
+            </a>
+            <a
+              class="btn btn-outline btn-secondary btn-sm"
+              href="/services/"
+              data-track-event="work_with_me_click"
+              data-track-source="blog_index"
+              data-track-placement="blog_featured_work_with_me"
+              data-track-label="services-featured"
+            >
+              Want results like this?
+            </a>
+          </div>
+        </div>
+      </article>
+  )}
+
+  <!-- Filter, Page Status & Search Bar -->
+  <div class="space-y-6">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-base-content/10">
+      <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter posts by category">
+        <button type="button" class="btn btn-sm btn-primary font-mono blog-filter-btn" data-filter="all" aria-pressed="true">
+          All <span class="badge badge-xs badge-ghost ml-1">{counts.all}</span>
+        </button>
+        <button type="button" class="btn btn-sm btn-ghost border border-base-content/15 font-mono blog-filter-btn" data-filter="guides" aria-pressed="false">
+          Guides &amp; Essays <span class="badge badge-xs badge-ghost ml-1">{counts.guides}</span>
+        </button>
+        <button type="button" class="btn btn-sm btn-ghost border border-base-content/15 font-mono blog-filter-btn" data-filter="devlogs" aria-pressed="false">
+          Devlogs <span class="badge badge-xs badge-ghost ml-1">{counts.devlogs}</span>
+        </button>
+        <button type="button" class="btn btn-sm btn-ghost border border-base-content/15 font-mono blog-filter-btn" data-filter="briefs" aria-pressed="false">
+          Daily Briefs <span class="badge badge-xs badge-ghost ml-1">{counts.briefs}</span>
+        </button>
+      </div>
+
+      <label class="input input-bordered input-sm bg-base-200 border-base-content/15 focus-within:border-primary flex items-center gap-2 w-full md:w-64">
+        <input
+          id="blog-search-input"
+          type="search"
+          placeholder="Filter posts..."
+          aria-label="Search posts on this page"
+          class="grow text-xs"
+        />
+      </label>
+    </div>
+
+    <!-- 2-Column Scannable Post Grid -->
+    <div id="blog-posts-grid" class="grid gap-5 md:grid-cols-2">
+      {gridPosts.map(({ post, slug, category, normalizedTags, searchBlob }) => (
+        <article
+          class="card bg-base-200 hover:bg-base-300 border border-base-content/10 hover:border-primary transition blog-post-card"
+          data-category={category.key}
+          data-search={searchBlob}
+        >
+          <div class="card-body p-6 justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2 text-xs text-base-content/55">
+                <span class="font-medium uppercase tracking-wider">
+                  {category.label}
+                </span>
+                <span class="font-mono">
+                  <FormattedDate date={post.data.pubDate} />
+                </span>
+              </div>
+
+              <a href={`/blog/${slug}/`} class="block group">
+                <h3 class="card-title text-xl leading-snug group-hover:text-primary transition-colors">
+                  {post.data.title}
+                </h3>
+              </a>
+
+              <p class="text-sm text-base-content/75 line-clamp-3 leading-relaxed">
+                {post.data.description}
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-base-content/10">
+              <div class="flex flex-wrap gap-1.5">
+                {normalizedTags.slice(0, 3).map((tag) => (
+                  <a class="badge badge-outline badge-xs hover:badge-primary font-mono" href={`/tags/${tag}/`}>
+                    {getTagLabel(tag)}
+                  </a>
+                ))}
+              </div>
+              <a href={`/blog/${slug}/`} class="font-mono text-xs link link-primary no-underline hover:underline shrink-0">
+                Read →
+              </a>
+            </div>
+          </div>
         </article>
-      );
-    })}
+      ))}
+    </div>
+
+    <div id="blog-empty-state" class="hidden card bg-base-200 border border-base-content/10 p-8 text-center">
+      <p class="font-mono text-sm text-base-content/75">No matching posts on this page. Try clearing your filter or checking another page below.</p>
+    </div>
+
+    <!-- DaisyUI Static Pagination Controls -->
+    {totalPages > 1 && (
+      <nav aria-label="Blog pagination" class="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="font-mono text-xs text-base-content/60">
+          Page <strong class="text-base-content">{currentPage}</strong> of <strong class="text-base-content">{totalPages}</strong> • {totalArchiveCount} archived posts
+        </p>
+
+        <div class="join">
+          {currentPage > 1 ? (
+            <a href={getBlogPageUrl(currentPage - 1)} class="join-item btn btn-sm btn-outline border-base-content/20 font-mono">
+              « Prev
+            </a>
+          ) : (
+            <span class="join-item btn btn-sm btn-disabled font-mono" aria-disabled="true">« Prev</span>
+          )}
+
+          {pageNumbers.map((num) => (
+            num === currentPage ? (
+              <span class="join-item btn btn-sm btn-primary font-mono" aria-current="page">
+                {num}
+              </span>
+            ) : (
+              <a href={getBlogPageUrl(num)} class="join-item btn btn-sm btn-outline border-base-content/20 font-mono">
+                {num}
+              </a>
+            )
+          ))}
+
+          {currentPage < totalPages ? (
+            <a href={getBlogPageUrl(currentPage + 1)} class="join-item btn btn-sm btn-outline border-base-content/20 font-mono">
+              Next »
+            </a>
+          ) : (
+            <span class="join-item btn btn-sm btn-disabled font-mono" aria-disabled="true">Next »</span>
+          )}
+        </div>
+      </nav>
+    )}
   </div>
 
-  <section class="mt-10 rounded-2xl border border-base-300 bg-base-200/30 p-6 text-center">
-    <h3 class="text-2xl font-bold">Need help building this in your product?</h3>
-    <p class="mt-2 text-base-content/80">I help founders and teams ship practical AI and software systems without unnecessary complexity.</p>
-    <a
-      class="btn btn-primary mt-4"
-      href="https://calendly.com/baileyburnsed/15min"
-      target="_blank"
-      rel="noopener noreferrer"
-      data-track-event="work_with_me_click"
-      data-track-source="blog_index"
-      data-track-placement="blog_index_bottom_work_with_me"
-      data-track-label="book-call-bottom"
-    >
-      Book a 15-minute call
-    </a>
+  <!-- Async Services CTA -->
+  <section class="card bg-base-200 border border-base-content/10">
+    <div class="card-body p-6 sm:p-8 flex-col md:flex-row md:items-center justify-between gap-6">
+      <div class="space-y-2 max-w-xl">
+        <h3 class="text-2xl font-bold">Need help building this in your product?</h3>
+        <p class="text-sm sm:text-base text-base-content/75">
+          Flat-rate, async engineering for founders and small teams. Ship web apps, cloud migrations, and self-hosted AI without agency overhead.
+        </p>
+      </div>
+      <a
+        class="btn btn-primary shrink-0"
+        href="/services/"
+        data-track-event="work_with_me_click"
+        data-track-source="blog_index"
+        data-track-placement="blog_index_bottom_work_with_me"
+        data-track-label="work-with-me-bottom"
+      >
+        See Services →
+      </a>
+    </div>
   </section>
 
-  <section class="mt-6">
+  <section>
     <NewsletterCtaCard placement="blog_index_bottom_newsletter" source="blog_index" />
   </section>
 </section>
+
+<script is:inline>
+  (() => {
+    const buttons = Array.from(document.querySelectorAll('.blog-filter-btn'));
+    const cards = Array.from(document.querySelectorAll('.blog-post-card'));
+    const searchInput = document.getElementById('blog-search-input');
+    const emptyState = document.getElementById('blog-empty-state');
+    if (!buttons.length || !cards.length) return;
+
+    let activeCategory = 'all';
+
+    const applyFilter = () => {
+      const query = (searchInput && 'value' in searchInput ? String(searchInput.value) : '')
+        .trim()
+        .toLowerCase();
+      let visible = 0;
+
+      for (const card of cards) {
+        const cat = card.getAttribute('data-category') || '';
+        const blob = card.getAttribute('data-search') || '';
+        const matchesCat = activeCategory === 'all' || cat === activeCategory;
+        const matchesQuery = !query || blob.includes(query);
+        const show = matchesCat && matchesQuery;
+        card.classList.toggle('hidden', !show);
+        if (show) visible += 1;
+      }
+
+      if (emptyState) {
+        emptyState.classList.toggle('hidden', visible > 0);
+      }
+    };
+
+    for (const btn of buttons) {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.getAttribute('data-filter') || 'all';
+        for (const b of buttons) {
+          const isSelected = b === btn;
+          b.setAttribute('aria-pressed', String(isSelected));
+          b.classList.toggle('btn-primary', isSelected);
+          b.classList.toggle('btn-ghost', !isSelected);
+          b.classList.toggle('border', !isSelected);
+          b.classList.toggle('border-base-content/15', !isSelected);
+        }
+        applyFilter();
+      });
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', applyFilter);
+    }
+  })();
+</script>

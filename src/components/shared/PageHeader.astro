@@ -14,19 +14,24 @@ const { eyebrow, title, description, typingPrefix, typingPhrases = [] } = Astro.
 ---
 
 <section class="hero py-12">
-  <div class="hero-content flex-col lg:flex-row w-full max-w-5xl px-4">
-    <div class="w-2/3 sm:w-full md:w-2/3 mask mask-hexagon ring ring-info ring-offset-4 ring-offset-info p-2 mt-5">
+  <div class="hero-content flex-col lg:flex-row w-full max-w-7xl gap-8 lg:gap-12 px-4">
+    <div class="w-2/3 sm:w-64 lg:w-72 shrink-0 mt-5">
       <HeroLogo />
     </div>
     <div class="w-full">
-      {eyebrow && <p class="text-sm uppercase tracking-wide text-primary">{eyebrow}</p>}
-      <h1 class="mt-2 text-4xl font-bold leading-tight">{title}</h1>
-      <p class="mt-4 text-lg text-base-content/80 max-w-3xl">{description}</p>
+      {eyebrow && (
+        <p class="text-xs font-medium uppercase tracking-widest text-base-content/55">
+          {eyebrow}
+        </p>
+      )}
+      <h1 class="mt-2 text-3xl sm:text-5xl font-bold tracking-tight leading-tight">{title}</h1>
+      <p class="mt-4 text-lg text-base-content/75 max-w-3xl">{description}</p>
       {typingPhrases.length > 0 && (
         <HeroTyping
-          class="mt-2 text-base sm:text-lg text-base-content/70"
+          class="mt-3 text-base sm:text-lg text-base-content/75"
           prefix={typingPrefix}
           phrases={typingPhrases}
+          loop={true}
         />
       )}
       <slot />

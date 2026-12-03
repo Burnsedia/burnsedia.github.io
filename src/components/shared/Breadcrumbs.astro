@@ -1,0 +1,82 @@
+---
+interface Crumb {
+  label: string;
+  href?: string;
+}
+
+const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const segments = pathname === '/' ? [] : pathname.split('/').filter(Boolean);
+
+const labelOverrides: Record<string, string> = {
+  blog: 'Build Log',
+  services: 'Services',
+  service: 'Service',
+  socials: 'Socials',
+  newsletter: 'Newsletter',
+  legal: 'Legal',
+  about: 'About',
+  products: 'Products',
+  stack: 'Stack & Skills',
+  bulkpost: 'BulkPost',
+  devleads: 'DevLeads',
+  'virtue-tracker': 'Virtue Tracker',
+  boomerbill: 'boomerbill',
+  nerdtime: 'NerdTime',
+  'django-agent': 'Django-Agent',
+  'sherlock-mcp': 'sherlock-mcp',
+  tags: 'Tags',
+  courses: 'Courses',
+  location: 'Locations',
+  page: 'Page',
+  'unlimited-dev': 'Unlimited Dev',
+  'ironsource-audit': 'IronSource Audit',
+  'ai-agent-setup': 'Self-Hosted AI Setup',
+  'django-saas-foundations': 'Django SaaS Foundations',
+  'thank-you': 'Thank You',
+};
+
+function formatSegment(seg: string): string {
+  if (labelOverrides[seg]) return labelOverrides[seg];
+  return seg
+    .replace(/[-_]+/g, ' ')
+    .replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
+const crumbs: Crumb[] = [];
+if (segments.length > 0) {
+  crumbs.push({ label: 'Home', href: '/' });
+  let acc = '';
+  segments.forEach((seg, idx) => {
+    acc += `/${seg}`;
+    const isLast = idx === segments.length - 1;
+    // Skip non-routable intermediate segments like /services/location or /blog/page
+    const isNonRoutable = acc === '/services/location' || acc === '/blog/page';
+    crumbs.push({
+      label: formatSegment(seg),
+      href: isLast || isNonRoutable ? undefined : `${acc}/`,
+    });
+  });
+}
+---
+
+{crumbs.length > 1 && (
+  <nav aria-label="Breadcrumb" class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+    <div class="breadcrumbs text-xs font-mono text-base-content/65">
+      <ul>
+        {crumbs.map((crumb) => (
+          <li>
+            {crumb.href ? (
+              <a href={crumb.href} class="hover:text-primary transition-colors">
+                {crumb.label}
+              </a>
+            ) : (
+              <span class="text-primary font-semibold" aria-current="page">
+                {crumb.label}
+              </span>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </nav>
+)}

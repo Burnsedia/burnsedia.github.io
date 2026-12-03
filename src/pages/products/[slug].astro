@@ -1,0 +1,263 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { products, type Product } from '../../data/products';
+import { SITE_TITLE } from '../../consts';
+
+export function getStaticPaths() {
+  return products.map((product) => ({
+    params: { slug: product.slug },
+    props: { product },
+  }));
+}
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+const relatedProducts = products.filter((p) => p.slug !== product.slug).slice(0, 3);
+
+const baseUrl = Astro.site?.toString() ?? 'https://baileyburnsed.dev';
+const toAbsoluteUrl = (path: string) => new URL(path, baseUrl).toString();
+const canonicalUrl = toAbsoluteUrl(`/products/${product.slug}/`);
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: toAbsoluteUrl('/') },
+    { '@type': 'ListItem', position: 2, name: 'Products', item: toAbsoluteUrl('/products/') },
+    { '@type': 'ListItem', position: 3, name: product.name, item: canonicalUrl },
+  ],
+};
+
+const softwareSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: product.name,
+  description: product.summary,
+  applicationCategory: product.applicationCategory,
+  operatingSystem: 'Web, Linux, Cross-Platform',
+  url: canonicalUrl,
+  author: {
+    '@type': 'Person',
+    name: 'Bailey Burnsed',
+    url: toAbsoluteUrl('/'),
+  },
+  ...(product.githubUrl ? { codeRepository: product.githubUrl } : {}),
+  ...(product.domain && product.domainLive ? { sameAs: [`https://${product.domain}`] } : {}),
+};
+---
+
+<BaseLayout
+  title={`${product.name} | ${SITE_TITLE}`}
+  description={product.tagline}
+  canonical={`/products/${product.slug}/`}
+>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(softwareSchema)} />
+
+  <section class="w-full py-8 md:py-12">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Main Product Content Column -->
+        <article class="lg:col-span-8 rounded-box border border-base-content/10 bg-base-200/95 p-6 sm:p-10 space-y-8">
+          <header class="pb-6 border-b border-base-content/10 space-y-4">
+            <div class="flex flex-wrap items-center gap-3 text-xs font-mono">
+              <span class="text-base-content/60">{product.category}</span>
+              <span class="text-base-content/30">•</span>
+              <span class={product.visibility === 'public' ? 'text-success font-semibold' : 'text-primary font-semibold'}>
+                {product.status}
+              </span>
+              {product.stars && (
+                <>
+                  <span class="text-base-content/30">•</span>
+                  <span class="text-base-content/75">★ {product.stars} GitHub stars</span>
+                </>
+              )}
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-bold tracking-tight leading-tight">
+              {product.name}
+            </h1>
+
+            <p class="text-lg sm:text-xl text-base-content/80 leading-relaxed">
+              {product.tagline}
+            </p>
+
+            <div class="flex flex-wrap gap-2 pt-1">
+              {product.stack.map((tech) => (
+                <span class="badge badge-outline badge-sm font-mono">{tech}</span>
+              ))}
+            </div>
+          </header>
+
+          <div class="space-y-6 text-base sm:text-lg text-base-content/85 leading-relaxed">
+            <section class="space-y-2">
+              <h2 class="text-2xl font-bold text-base-content">What it is</h2>
+              <p>{product.summary}</p>
+            </section>
+
+            <section class="space-y-2">
+              <h2 class="text-2xl font-bold text-base-content">Why I built it</h2>
+              <p>{product.problem}</p>
+            </section>
+
+            <section class="space-y-3">
+              <h2 class="text-2xl font-bold text-base-content">Key capabilities</h2>
+              <ul class="space-y-2.5 list-disc pl-5">
+                {product.highlights.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </section>
+          </div>
+
+          <div class="pt-6 border-t border-base-content/10 flex flex-wrap items-center gap-3">
+            {product.domain && product.domainLive && (
+              <a
+                href={`https://${product.domain}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary btn-sm"
+              >
+                Visit {product.domain} ↗
+              </a>
+            )}
+            {product.domain && !product.domainLive && (
+              <span class="badge badge-outline badge-md font-mono py-3 px-3 text-base-content/75">
+                {product.domain} (launching soon)
+              </span>
+            )}
+            {product.devlogSlug && (
+              <a href={`/blog/${product.devlogSlug}/`} class="btn btn-outline btn-primary btn-sm">
+                Read the Devlog →
+              </a>
+            )}
+            {product.githubUrl && (
+              <a
+                href={product.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                class="btn btn-outline btn-sm"
+              >
+                Source on GitHub ↗
+              </a>
+            )}
+            <a href="/products/" class="btn btn-ghost btn-sm">
+              ← All Products
+            </a>
+          </div>
+        </article>
+
+        <!-- Sticky Desktop Sidebar -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-24 space-y-6">
+          {product.waitlistEnabled ? (
+            <section class="rounded-box border border-primary/40 bg-base-200 p-6 space-y-4">
+              <p class="text-xs font-medium uppercase tracking-wider text-primary">Early Access</p>
+              <h2 class="text-xl font-bold leading-snug">Get notified when {product.name} opens</h2>
+              <p class="text-sm text-base-content/75 leading-relaxed">
+                Drop your email for release updates and beta access. Unsubscribe anytime.
+              </p>
+              <form
+                name={`waitlist-${product.slug}`}
+                method="POST"
+                data-netlify="true"
+                netlify-honeypot="bot-field"
+                action="/thank-you"
+                class="space-y-3"
+              >
+                <input type="hidden" name="form-name" value={`waitlist-${product.slug}`} />
+                <input type="hidden" name="product" value={product.name} />
+                <p class="hidden">
+                  <label>
+                    Do not fill this out if you are human: <input name="bot-field" />
+                  </label>
+                </p>
+                <input
+                  type="email"
+                  name="email"
+                  required
+                  autocomplete="email"
+                  placeholder="you@company.com"
+                  aria-label="Email address"
+                  class="input input-bordered w-full bg-base-300/60"
+                />
+                <button type="submit" class="btn btn-primary w-full">
+                  Join {product.name} Waitlist
+                </button>
+              </form>
+            </section>
+          ) : (
+            <section class="rounded-box border border-primary/40 bg-base-200 p-6 space-y-4">
+              <p class="text-xs font-medium uppercase tracking-wider text-success">Open Source</p>
+              <h2 class="text-xl font-bold leading-snug">Use or inspect {product.name}</h2>
+              <p class="text-sm text-base-content/75 leading-relaxed">
+                Built in public. Browse the code, fork it, or sponsor ongoing open-source work.
+              </p>
+              <div class="flex flex-col gap-2.5">
+                {product.domain && product.domainLive && (
+                  <a
+                    href={`https://${product.domain}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-primary btn-sm w-full"
+                  >
+                    Launch {product.domain} ↗
+                  </a>
+                )}
+                {product.githubUrl && (
+                  <a
+                    href={product.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer nofollow"
+                    class={`btn btn-sm w-full ${product.domain && product.domainLive ? 'btn-outline' : 'btn-primary'}`}
+                  >
+                    Open GitHub Repo ↗
+                  </a>
+                )}
+                <a
+                  href="https://github.com/sponsors/Burnsedia"
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                  class="btn btn-outline btn-sm w-full"
+                >
+                  Sponsor on GitHub ↗
+                </a>
+              </div>
+            </section>
+          )}
+
+          <section class="rounded-box border border-base-content/10 bg-base-200 p-6 space-y-3">
+            <p class="text-xs font-medium uppercase tracking-wider text-base-content/55">Need something similar?</p>
+            <h2 class="text-xl font-bold leading-snug">Hire me to build your version</h2>
+            <p class="text-sm text-base-content/75 leading-relaxed">
+              Flat-rate, async engineering for web apps, self-hosted AI agents, and code audits.
+            </p>
+            <a href="/services/" class="btn btn-outline btn-primary btn-sm w-full">
+              See Services →
+            </a>
+          </section>
+
+          <section class="rounded-box border border-base-content/10 bg-base-200 p-6 space-y-4">
+            <h2 class="text-sm font-semibold uppercase tracking-wider text-base-content/60">More builds</h2>
+            <div class="space-y-3">
+              {relatedProducts.map((item) => (
+                <a
+                  href={`/products/${item.slug}/`}
+                  class="block p-3.5 rounded-field bg-base-300/60 hover:bg-base-300 border border-base-content/10 hover:border-primary transition"
+                >
+                  <div class="flex items-center justify-between gap-2">
+                    <h3 class="font-semibold text-sm">{item.name}</h3>
+                    <span class="font-mono text-[11px] text-base-content/55">{item.category}</span>
+                  </div>
+                  <p class="mt-1 text-xs text-base-content/70 line-clamp-2">{item.tagline}</p>
+                </a>
+              ))}
+            </div>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

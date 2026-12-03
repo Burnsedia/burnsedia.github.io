@@ -1,0 +1,119 @@
+---
+interface Props {
+  text: string;
+  speedMs?: number;
+  delayMs?: number;
+  cursorColor?: 'primary' | 'secondary';
+  keepCursor?: boolean;
+  class?: string;
+}
+
+const {
+  text,
+  speedMs = 24,
+  delayMs = 80,
+  cursorColor = 'primary',
+  keepCursor = false,
+  class: className = '',
+} = Astro.props as Props;
+---
+
+<span
+  data-terminal-type
+  data-text={text}
+  data-speed={String(speedMs)}
+  data-delay={String(delayMs)}
+  data-cursor-color={cursorColor}
+  data-keep-cursor={keepCursor ? 'true' : 'false'}
+  aria-label={text}
+  class={`relative inline-block ${className}`}
+>
+  <span data-terminal-placeholder class="invisible select-none" aria-hidden="true">{text}<span class="terminal-cursor" style="animation: none;"></span></span>
+  <span data-terminal-live class="absolute inset-0">{text}</span>
+</span>
+
+<script is:inline>
+  (() => {
+    if (window.__terminalTypeBound) {
+      return;
+    }
+    window.__terminalTypeBound = true;
+
+    const initTerminalType = () => {
+      const nodes = Array.from(document.querySelectorAll('[data-terminal-type]'));
+      if (!nodes.length) return;
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReducedMotion) return;
+
+      const typeNode = (el) => {
+        if (!(el instanceof HTMLElement) || el.dataset.typed === 'true') return;
+        el.dataset.typed = 'true';
+
+        const live = el.querySelector('[data-terminal-live]');
+        if (!(live instanceof HTMLElement)) return;
+
+        const fullText = el.dataset.text ?? '';
+        const speed = Math.max(10, Number(el.dataset.speed ?? '24'));
+        const delay = Math.max(0, Number(el.dataset.delay ?? '80'));
+        const cursorColor =
+          el.dataset.cursorColor === 'secondary'
+            ? 'terminal-cursor terminal-cursor-secondary'
+            : 'terminal-cursor';
+        const keepCursor = el.dataset.keepCursor === 'true';
+
+        const textSpan = document.createElement('span');
+        const cursor = document.createElement('span');
+        cursor.className = cursorColor;
+        cursor.setAttribute('aria-hidden', 'true');
+
+        live.textContent = '';
+        live.appendChild(textSpan);
+        live.appendChild(cursor);
+
+        let index = 0;
+        const step = () => {
+          if (!document.contains(el)) return;
+          index += 1;
+          textSpan.textContent = fullText.slice(0, index);
+          if (index < fullText.length) {
+            const jitter = speed + Math.floor(Math.random() * 14);
+            window.setTimeout(step, jitter);
+          } else if (!keepCursor) {
+            window.setTimeout(() => {
+              cursor.style.animation = 'none';
+              cursor.style.opacity = '0';
+            }, 900);
+          }
+        };
+
+        window.setTimeout(step, delay);
+      };
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            typeNode(entry.target);
+            observer.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.2 }
+      );
+
+      nodes.forEach((node) => {
+        if (node instanceof HTMLElement && node.dataset.typed !== 'true') {
+          observer.observe(node);
+        }
+      });
+    };
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initTerminalType, { once: true });
+    } else {
+      initTerminalType();
+    }
+
+    document.addEventListener('astro:page-load', initTerminalType);
+  })();
+</script>

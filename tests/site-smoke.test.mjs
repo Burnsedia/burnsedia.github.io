@@ -59,6 +59,8 @@ test('dist build output and core routes exist', () => {
     'blog/index.html',
     'courses/index.html',
     'services/index.html',
+    'products/index.html',
+    'stack/index.html',
     'legal/index.html',
     'newsletter/index.html',
     'socials/index.html',

@@ -2,6 +2,14 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/shared/PageHeader.astro';
 import { SITE_TITLE } from '../consts';
+import { getGitHubStats } from '../utils/githubStats';
+
+const gh = await getGitHubStats();
+const totalContributions = gh.contributions?.totalContributions ?? 0;
+const githubSummary =
+  totalContributions > 0
+    ? `${gh.originalRepos} original repos • ${totalContributions.toLocaleString()} contributions in the last 12 months.`
+    : `${gh.publicRepos} public repos • open-source tooling, skills, and self-hosted AI builds.`;
 ---
 
 <BaseLayout
@@ -12,60 +20,197 @@ import { SITE_TITLE } from '../consts';
   <PageHeader
     eyebrow="Connect"
     title="Follow the builds and support the mission"
-    description="Pick how you want to stay in the loop: follow updates, support with sponsorship, or work together directly."
+    description="Pick how you want to stay in the loop: follow public code and devlogs, sponsor open source, or hire me async."
     typingPrefix="Choose"
     typingPhrases={['Follow updates', 'Support open source', 'Work together']}
   />
 
-  <section class="w-full py-16 md:py-20">
-    <div class="mx-auto w-full max-w-3xl px-4 sm:px-6 lg:px-8">
-      <div class="rounded-2xl border border-primary/25 bg-base-200 p-5 sm:p-6 shadow-[0_0_24px] shadow-primary/15">
-        <div class="space-y-6">
-          <section>
-            <h2 class="text-sm uppercase tracking-wide text-primary mb-3">Follow</h2>
-            <div class="flex flex-col gap-3">
-              <a href="https://github.com/Burnsedia" class="btn btn-outline w-full justify-between" target="_blank" rel="noopener noreferrer" data-track-event="social_follow_click" data-track-source="socials_page" data-track-placement="socials_follow" data-track-platform="github" data-track-label="github-follow">
-                <span>GitHub</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-              <a href="https://x.com/baileyburnsed" class="btn btn-outline w-full justify-between" target="_blank" rel="noopener noreferrer" data-track-event="social_follow_click" data-track-source="socials_page" data-track-placement="socials_follow" data-track-platform="x" data-track-label="x-follow">
-                <span>X</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-              <a href="https://www.linkedin.com/in/bailey-burnsed-50051115a/" class="btn btn-outline w-full justify-between" target="_blank" rel="noopener noreferrer" data-track-event="social_follow_click" data-track-source="socials_page" data-track-placement="socials_follow" data-track-platform="linkedin" data-track-label="linkedin-follow">
-                <span>LinkedIn</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </section>
+  <section class="w-full py-10 md:py-14">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
+      <!-- Follow Channels -->
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-6">Follow the public builds</h2>
 
-          <section>
-            <h2 class="text-sm uppercase tracking-wide text-primary mb-3">Support</h2>
-            <div class="flex flex-col gap-3">
-              <a href="https://github.com/sponsors/Burnsedia" class="btn btn-primary btn-outline w-full justify-between" target="_blank" rel="noopener noreferrer" data-track-event="github_sponsor_click" data-track-source="socials_page" data-track-placement="socials_support" data-track-label="github-sponsor">
-                <span>GitHub Sponsors</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-              <a href="https://www.patreon.com/burnsedia" class="btn btn-outline w-full justify-between" target="_blank" rel="noopener noreferrer" data-track-event="patreon_click" data-track-source="socials_page" data-track-placement="socials_support" data-track-label="patreon">
-                <span>Patreon</span>
-                <span aria-hidden="true">↗</span>
-              </a>
+        <div class="grid gap-5 md:grid-cols-3">
+          <a
+            href="https://github.com/Burnsedia"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="card bg-base-200 hover:bg-base-300 border border-base-content/10 hover:border-primary transition group"
+            data-track-event="social_follow_click"
+            data-track-source="socials_page"
+            data-track-placement="socials_follow"
+            data-track-platform="github"
+            data-track-label="github-follow"
+          >
+            <div class="card-body p-6 justify-between gap-4">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between font-mono text-xs text-base-content/55">
+                  <span>@Burnsedia</span>
+                  <span class="group-hover:text-primary transition" aria-hidden="true">↗</span>
+                </div>
+                <h3 class="card-title text-xl group-hover:text-primary transition-colors">GitHub</h3>
+                <p class="text-sm text-base-content/75 leading-relaxed">{githubSummary}</p>
+              </div>
+              <div class="pt-3 border-t border-base-content/10 text-xs text-base-content/55">
+                Code, commits &amp; open source
+              </div>
             </div>
-          </section>
+          </a>
 
-          <section>
-            <h2 class="text-sm uppercase tracking-wide text-primary mb-3">Need Execution?</h2>
-            <div class="flex flex-col gap-3">
-              <a href="/service" class="btn btn-outline w-full justify-between" data-track-event="work_with_me_click" data-track-source="socials_page" data-track-placement="socials_client" data-track-label="work-with-me">
-                <span>Work With Me</span>
-                <span aria-hidden="true">→</span>
-              </a>
-              <a href="/newsletter" class="btn btn-outline w-full justify-between" data-track-event="cta_click" data-track-source="socials_page" data-track-placement="socials_client_newsletter" data-track-label="newsletter">
-                <span>Get Weekly Build Notes</span>
-                <span aria-hidden="true">→</span>
-              </a>
+          <a
+            href="https://x.com/baileyburnsed"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="card bg-base-200 hover:bg-base-300 border border-base-content/10 hover:border-primary transition group"
+            data-track-event="social_follow_click"
+            data-track-source="socials_page"
+            data-track-placement="socials_follow"
+            data-track-platform="x"
+            data-track-label="x-follow"
+          >
+            <div class="card-body p-6 justify-between gap-4">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between font-mono text-xs text-base-content/55">
+                  <span>@baileyburnsed</span>
+                  <span class="group-hover:text-primary transition" aria-hidden="true">↗</span>
+                </div>
+                <h3 class="card-title text-xl group-hover:text-primary transition-colors">X</h3>
+                <p class="text-sm text-base-content/75 leading-relaxed">
+                  Daily build updates, self-hosted AI experiments, and indie engineering notes.
+                </p>
+              </div>
+              <div class="pt-3 border-t border-base-content/10 text-xs text-base-content/55">
+                Daily shipping logs
+              </div>
             </div>
-          </section>
+          </a>
+
+          <a
+            href="https://www.linkedin.com/in/bailey-burnsed-50051115a/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="card bg-base-200 hover:bg-base-300 border border-base-content/10 hover:border-primary transition group"
+            data-track-event="social_follow_click"
+            data-track-source="socials_page"
+            data-track-placement="socials_follow"
+            data-track-platform="linkedin"
+            data-track-label="linkedin-follow"
+          >
+            <div class="card-body p-6 justify-between gap-4">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between font-mono text-xs text-base-content/55">
+                  <span>/in/bailey-burnsed</span>
+                  <span class="group-hover:text-primary transition" aria-hidden="true">↗</span>
+                </div>
+                <h3 class="card-title text-xl group-hover:text-primary transition-colors">LinkedIn</h3>
+                <p class="text-sm text-base-content/75 leading-relaxed">
+                  Architecture case studies, founder engineering posts, and PyATL community updates.
+                </p>
+              </div>
+              <div class="pt-3 border-t border-base-content/10 text-xs text-base-content/55">
+                Case studies &amp; network
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Support + Work Together Bento -->
+      <div class="grid gap-6 lg:grid-cols-12">
+        <!-- Support Column -->
+        <div class="lg:col-span-5 flex flex-col gap-5">
+          <h2 class="text-2xl font-bold tracking-tight">Back the open-source work</h2>
+
+          <a
+            href="https://github.com/sponsors/Burnsedia"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="card bg-base-200 hover:bg-base-300 border border-base-content/10 hover:border-primary transition group flex-1"
+            data-track-event="github_sponsor_click"
+            data-track-source="socials_page"
+            data-track-placement="socials_support"
+            data-track-label="github-sponsor"
+          >
+            <div class="card-body p-6 justify-between gap-3">
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between font-mono text-xs text-base-content/55">
+                  <span>github.com/sponsors/Burnsedia</span>
+                  <span class="group-hover:text-primary transition" aria-hidden="true">↗</span>
+                </div>
+                <h3 class="card-title text-lg group-hover:text-primary transition-colors">GitHub Sponsors</h3>
+                <p class="text-sm text-base-content/75">
+                  Directly funds my public tooling, open-source agent skills, and indie engineering guides.
+                </p>
+              </div>
+            </div>
+          </a>
+
+          <a
+            href="https://www.patreon.com/burnsedia"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="card bg-base-200 hover:bg-base-300 border border-base-content/10 hover:border-primary transition group flex-1"
+            data-track-event="patreon_click"
+            data-track-source="socials_page"
+            data-track-placement="socials_support"
+            data-track-label="patreon"
+          >
+            <div class="card-body p-6 justify-between gap-3">
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between font-mono text-xs text-base-content/55">
+                  <span>patreon.com/burnsedia</span>
+                  <span class="group-hover:text-primary transition" aria-hidden="true">↗</span>
+                </div>
+                <h3 class="card-title text-lg group-hover:text-primary transition-colors">Patreon</h3>
+                <p class="text-sm text-base-content/75">
+                  Monthly patronage for behind-the-scenes build notes, experiments, and community perks.
+                </p>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Execution / Services Column -->
+        <div class="lg:col-span-7 flex flex-col gap-5">
+          <h2 class="text-2xl font-bold tracking-tight">Need execution?</h2>
+
+          <div class="card bg-base-200 border border-primary/40 flex-1">
+            <div class="card-body p-6 sm:p-8 justify-between gap-6">
+              <div class="space-y-3">
+                <p class="text-xs font-medium uppercase tracking-wider text-primary">Async • Flat-Rate</p>
+                <h3 class="text-2xl sm:text-3xl font-bold">Work With Me</h3>
+                <p class="text-base text-base-content/80 leading-relaxed">
+                  Web apps, mobile apps, code audits, and self-hosted AI setups. You work directly with me at a flat rate, async over Trello and Loom.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-4 pt-2">
+                <div class="aura aura-dual text-primary bg-secondary rounded-field">
+                  <a
+                    href="/services/"
+                    class="btn btn-primary"
+                    data-track-event="work_with_me_click"
+                    data-track-source="socials_page"
+                    data-track-placement="socials_client"
+                    data-track-label="work-with-me"
+                  >
+                    See Services →
+                  </a>
+                </div>
+                <a
+                  href="/newsletter"
+                  class="btn btn-outline btn-secondary"
+                  data-track-event="cta_click"
+                  data-track-source="socials_page"
+                  data-track-placement="socials_client_newsletter"
+                  data-track-label="newsletter"
+                >
+                  Get Weekly Build Notes
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>

@@ -31,17 +31,20 @@ const staticPhraseList = sanitizedPhrases.join(', ');
 
 <p class={className}>
   {prefix && <span>{prefix} </span>}
-  <span
-    data-hero-typing
-    data-phrases={JSON.stringify(sanitizedPhrases)}
-    data-type-speed={String(typeSpeedMs)}
-    data-delete-speed={String(deleteSpeedMs)}
-    data-hold={String(holdMs)}
-    data-start-delay={String(startDelayMs)}
-    data-loop={loop ? 'true' : 'false'}
-    class="inline sm:inline-block align-baseline max-w-full break-words"
-    style={`min-width: min(${maxChars + 1}ch, 100%);`}
-  >{firstPhrase}</span>
+  <span class="relative inline-block align-baseline whitespace-nowrap font-mono text-primary font-bold" style={`min-width: ${maxChars + 2}ch;`}>
+    <span class="invisible select-none" aria-hidden="true">{firstPhrase.padEnd(maxChars, ' ')}<span class="terminal-cursor" style="animation: none;"></span></span>
+    <span class="absolute inset-0 whitespace-nowrap">
+      <span
+        data-hero-typing
+        data-phrases={JSON.stringify(sanitizedPhrases)}
+        data-type-speed={String(typeSpeedMs)}
+        data-delete-speed={String(deleteSpeedMs)}
+        data-hold={String(holdMs)}
+        data-start-delay={String(startDelayMs)}
+        data-loop={loop ? 'true' : 'false'}
+      >{firstPhrase}</span><span class="terminal-cursor" aria-hidden="true"></span>
+    </span>
+  </span>
   <noscript><span>{staticPhraseList}</span></noscript>
   {suffix && <span> {suffix}</span>}
 </p>

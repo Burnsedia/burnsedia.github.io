@@ -1,24 +1,12 @@
 ---
 import { SITE_TITLE } from '../consts';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from "../components/marketing/Hero.astro";
-import Tech from "../components/legacy/Technolgy.astro";
-import SalesHero from "../components/shared/SalesHero.astro";
-import Projects from "../components/marketing/projects.astro";
-import ContactForm from "../components/marketing/ContactForm.astro";
-import Bio from "../components/legacy/Bio.astro";
-import Testimonials from "../components/legacy/testimonials.astro"
+import UnlimitedDevBento from '../components/marketing/UnlimitedDevBento.astro';
 ---
 <BaseLayout
-  title={`Services | ${SITE_TITLE}`}
-	description="Custom software, AI automation, and product development services for founders and small businesses."
-  canonical="/service/"
+  title={`Unlimited Dev Partner | ${SITE_TITLE}`}
+  description="Flat-rate full-stack onshore engineering ($4,000/month), async-first via Trello with zero agency bloat."
+  canonical="/services/unlimited-dev/"
 >
- <Hero />
- <SalesHero />
- <Tech />
- <Projects />
- <Testimonials />
- <Bio />
- <ContactForm />
+  <UnlimitedDevBento />
 </BaseLayout>

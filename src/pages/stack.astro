@@ -1,0 +1,264 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/shared/PageHeader.astro';
+import AgentPlatformLogos from '../components/shared/AgentPlatformLogos.astro';
+import { SITE_TITLE } from '../consts';
+
+const baseUrl = Astro.site?.toString() ?? 'https://baileyburnsed.dev';
+const toAbsoluteUrl = (path: string) => new URL(path, baseUrl).toString();
+
+const stackSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Production Tech Stack and AI Agent Skills | Bailey Burnsed',
+  description:
+    'The production engineering stack, open-source AI agent skills, and Hermes/OpenClaw skill packs built by Bailey Burnsed (Burnsedia).',
+  url: toAbsoluteUrl('/stack/'),
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: toAbsoluteUrl('/') },
+    { '@type': 'ListItem', position: 2, name: 'Stack & Skills', item: toAbsoluteUrl('/stack/') },
+  ],
+};
+
+const openSourceSkills = [
+  {
+    name: 'Django-Agent',
+    badge: '★ 5 • Open Source',
+    badgeClass: 'badge-primary',
+    lang: 'Django / Agent Suite',
+    summary:
+      'Django AI Agent Suite for indie hackers. Structured agent workflows, prompts, and automation for shipping Django SaaS apps.',
+    url: '/products/django-agent/',
+    external: false,
+    cta: 'View product page →',
+  },
+  {
+    name: 'sherlock-mcp',
+    badge: '★ 8 • MCP Server',
+    badgeClass: 'badge-secondary',
+    lang: 'Python / FastMCP',
+    summary:
+      'Open-source Model Context Protocol server for checking usernames across 400+ platforms directly from an AI assistant.',
+    url: '/products/sherlock-mcp/',
+    external: false,
+    cta: 'View product page →',
+  },
+  {
+    name: 'tactical-planner-skill',
+    badge: 'Open Source Skill',
+    badgeClass: 'badge-success',
+    lang: 'Python',
+    summary:
+      'Turns rough specs and loose engineering goals into ordered execution plans for coding agents.',
+    url: 'https://github.com/Burnsedia/tactical-planner-skill',
+    external: true,
+    cta: 'View on GitHub ↗',
+  },
+  {
+    name: 'hsm-skill',
+    badge: 'Open Source Skill',
+    badgeClass: 'badge-success',
+    lang: 'Python',
+    summary:
+      'Hierarchical state-machine patterns for multi-step agent runs that can pause and recover cleanly (paired with agentic-core-blueprint).',
+    url: 'https://github.com/Burnsedia/hsm-skill',
+    external: true,
+    cta: 'View on GitHub ↗',
+  },
+];
+
+const stackModules = [
+  {
+    tag: './backend-and-ai',
+    title: 'Backend & AI Agents',
+    accent: 'text-primary',
+    border: 'border-primary/35',
+    items: ['Python & Django / DRF', 'FastAPI & Celery', 'Hermes & OpenClaw Agents', 'Local LLMs (Ollama / vLLM)', 'PostgreSQL & SQLite'],
+    note: 'Portable, easy-to-debug server stacks and self-hosted AI workflows you can inspect and own.',
+  },
+  {
+    tag: './frontend-and-mobile',
+    title: 'Web & Mobile UI',
+    accent: 'text-secondary',
+    border: 'border-secondary/35',
+    items: ['Astro (Static & Hybrid)', 'Vue.js & TypeScript', 'Tailwind CSS + DaisyUI 5', 'Flutter / Dart Mobile', 'Local-First PWAs'],
+    note: 'Fast static HTML for pages that need SEO, and reactive Vue or Flutter apps where state is worth the weight.',
+  },
+  {
+    tag: './infra-and-systems',
+    title: 'Self-Hosted Infra & Systems',
+    accent: 'text-accent',
+    border: 'border-accent/35',
+    items: ['Docker & Compose', 'VPS-First Linux / Fly.io', 'Rust CLI & Daemons', 'GitHub Actions CI/CD', 'Neovim + Hyprland'],
+    note: 'The same VPS-first setup I used to move a client cloud bill from $1,220/mo down to $6.99/mo with git-push deploys.',
+  },
+];
+---
+
+<BaseLayout
+  title={`Stack & Agent Skills | ${SITE_TITLE}`}
+  description="Bailey Burnsed's production tech stack, open-source AI agent skills, and Hermes/OpenClaw skill packs for developers."
+  canonical="/stack/"
+>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(stackSchema)} />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+
+  <PageHeader
+    eyebrow="Stack & Agent Skills"
+    title="Production Stack & AI Agent Skills"
+    description="The stack I use for client work, plus open-source and pro AI agent skills built for developers who want to own their tools."
+    typingPrefix="Built for"
+    typingPhrases={['AI builders', 'Indie devs', 'Self-hosted teams', 'Working engineers']}
+  >
+    <div class="mt-6 flex flex-wrap items-center gap-3">
+      <a href="#agent-skills" class="btn btn-primary">Browse Agent Skills</a>
+      <a href="/services/ai-agent-setup/" class="btn btn-outline btn-secondary">Deploy Custom Agents →</a>
+    </div>
+  </PageHeader>
+
+  <!-- Section 1: Sellable + Open-Source Agent Skills Catalog -->
+  <section id="agent-skills" class="w-full py-12 md:py-16">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
+      <div>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">AI Agent Skills</h2>
+        <p class="text-base sm:text-lg text-base-content/75 max-w-2xl">
+          Reusable agent skills pulled straight from my daily dev work. Grab the open-source repos free, or sign up for early access to the full Pro Pack.
+        </p>
+      </div>
+
+      <!-- Flagship Pro Pack Bento Card -->
+      <article class="card bg-base-200 border border-primary/40">
+        <div class="card-body p-6 sm:p-8 grid gap-6 lg:grid-cols-12 items-center">
+          <div class="lg:col-span-8 space-y-4">
+            <p class="text-xs font-medium uppercase tracking-wider text-primary">
+              Pro Pack • 94+ Agent Skills
+            </p>
+            <h3 class="text-2xl sm:text-3xl font-bold">Burnsedia Agent Skills Bundle</h3>
+            <p class="text-base text-base-content/80 leading-relaxed">
+              My private library of 94+ working skills for planning, automated devlogs, repo audits, CI triage, SEO content pipelines, and local-first deploys. Drop them straight into your agent setup.
+            </p>
+            <AgentPlatformLogos compact={true} />
+            <ul class="grid sm:grid-cols-2 gap-2 pt-1 text-sm text-base-content/75">
+              <li>• Task planning and state-machine skills</li>
+              <li>• Git-to-devlog writing pipelines</li>
+              <li>• Code audit and cloud cost checklists</li>
+              <li>• Full Markdown and script source you keep</li>
+            </ul>
+          </div>
+          <div class="lg:col-span-4 flex flex-col gap-3">
+            <div class="aura aura-dual text-primary bg-secondary rounded-field w-full">
+              <a
+                href="/newsletter"
+                class="btn btn-primary w-full"
+                data-track-event="cta_click"
+                data-track-source="stack_page"
+                data-track-placement="stack_pro_skills_waitlist"
+                data-track-label="skills-early-access"
+              >
+                Get Early Access Drops →
+              </a>
+            </div>
+            <a
+              href="/services/ai-agent-setup/"
+              class="btn btn-outline btn-secondary w-full"
+              data-track-event="work_with_me_click"
+              data-track-source="stack_page"
+              data-track-placement="stack_custom_agent_setup"
+              data-track-label="custom-agent-setup"
+            >
+              Need Custom Team Setup?
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Free Open-Source Starter Skills & Agent Suites -->
+      <div class="grid gap-5 md:grid-cols-2">
+        {openSourceSkills.map((skill) => (
+          <a
+            href={skill.url}
+            target={skill.external ? '_blank' : undefined}
+            rel={skill.external ? 'noopener noreferrer nofollow' : undefined}
+            class="card bg-base-200 hover:bg-base-300 border border-base-content/10 hover:border-primary transition group"
+          >
+            <div class="card-body p-6 justify-between gap-4">
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between gap-2 font-mono text-xs text-base-content/55">
+                  <span>{skill.badge}</span>
+                  <span>{skill.lang}</span>
+                </div>
+                <h3 class="card-title text-lg font-mono group-hover:text-primary transition-colors">
+                  {skill.name}
+                </h3>
+                <p class="text-sm text-base-content/75 leading-relaxed">{skill.summary}</p>
+              </div>
+              <div class="pt-3 border-t border-base-content/10 font-mono text-xs text-primary">
+                {skill.cta}
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Core Production Stack -->
+  <section class="w-full py-12 md:py-16 border-t border-base-content/10">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
+      <div>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">Core Production Stack</h2>
+        <p class="text-base sm:text-lg text-base-content/75 max-w-2xl">
+          Boring, portable tools where reliability matters, and newer tools where they save real time.
+        </p>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-3">
+        {stackModules.map((mod) => (
+          <article class="card bg-base-200 border border-base-content/10">
+            <div class="card-body p-6 justify-between gap-5">
+              <div class="space-y-4">
+                <h3 class="card-title text-xl">{mod.title}</h3>
+                <ul class="space-y-2 text-sm text-base-content/85">
+                  {mod.items.map((item) => (
+                    <li class="flex items-center gap-2">
+                      <span class="text-base-content/40" aria-hidden="true">•</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <p class="text-xs text-base-content/65 pt-3 border-t border-base-content/10 leading-relaxed">
+                {mod.note}
+              </p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <!-- Proof Callout -->
+      <div class="card bg-base-200 border border-base-content/10">
+        <div class="card-body p-6 sm:p-8 flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="space-y-1.5 max-w-2xl">
+            <h3 class="text-xl sm:text-2xl font-bold">See this stack in production</h3>
+            <p class="text-sm sm:text-base text-base-content/75">
+              Read how this VPS-first Docker stack cut a client's hosting bill from $1,220/mo down to $6.99/mo without sacrificing deploy speed.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3 shrink-0">
+            <a href="/blog/casestudy-privatecloud-ai-update/" class="btn btn-outline btn-sm">
+              Read Case Study →
+            </a>
+            <a href="/services/" class="btn btn-primary btn-sm">
+              Work With Me
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

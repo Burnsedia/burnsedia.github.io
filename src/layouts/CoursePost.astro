@@ -103,34 +103,56 @@ const breadcrumbSchema = {
       })),
     })} />
   )}
-  <article class="w-full max-w-4xl px-4 sm:px-8 md:px-12 lg:px-16">
-    <div class="mb-4 flex flex-wrap items-center gap-2 text-sm">
-      <a class="btn btn-ghost btn-sm" href="/courses/">All courses</a>
-      {courseSlug && <a class="btn btn-ghost btn-sm" href={backToCourseHref}>{courseTitle ?? 'Course overview'}</a>}
-    </div>
-    {heroImage && <img class="w-full max-w-2xl mx-auto rounded-xl border border-primary/30 shadow-lg mt-4 mb-6 object-contain" src={heroImage} alt={title} />}
-    <h1 class="title py-4 text-3xl md:text-4xl lg:text-5xl text-center">{title}</h1>
-    <div class="text-center">
-      <FormattedDate date={pubDate} />
-      {updatedDate && <div class="last-updated-on">Last updated on <FormattedDate date={updatedDate} /></div>}
-    </div>
-    <div class="blog-content">
-      <Content />
-    </div>
+  <article class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-8 rounded-box border border-base-content/10 bg-base-200/95 p-6 sm:p-10">
+        {heroImage && <img class="w-full rounded-box border border-base-content/10 mb-8 object-contain" src={heroImage} alt={title} />}
+        <header class="pb-6 mb-8 border-b border-base-content/10 space-y-3">
+          <div class="text-sm font-mono text-base-content/60 flex flex-wrap items-center gap-x-3 gap-y-1">
+            <FormattedDate date={pubDate} />
+            {updatedDate && <span class="last-updated-on">• Updated <FormattedDate date={updatedDate} /></span>}
+          </div>
+          <h1 class="title text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight">{title}</h1>
+        </header>
+        <div class="blog-content">
+          <Content />
+        </div>
 
-    {(previousLesson || nextLesson) && (
-      <nav class="mt-10 grid gap-3 border-t border-primary/40 pt-6 sm:grid-cols-2" aria-label="Course lesson navigation">
-        {previousLesson ? (
-          <a class="btn btn-outline justify-start" href={previousLesson.href}>← {previousLesson.title}</a>
-        ) : (
-          <div />
+        {(previousLesson || nextLesson) && (
+          <nav class="mt-10 grid gap-3 border-t border-base-content/10 pt-6 sm:grid-cols-2" aria-label="Course lesson navigation">
+            {previousLesson ? (
+              <a class="btn btn-outline justify-start" href={previousLesson.href}>← {previousLesson.title}</a>
+            ) : (
+              <div />
+            )}
+            {nextLesson ? (
+              <a class="btn btn-primary justify-end" href={nextLesson.href}>{nextLesson.title} →</a>
+            ) : (
+              <a class="btn btn-primary justify-end" href={backToCourseHref}>Finish course</a>
+            )}
+          </nav>
         )}
-        {nextLesson ? (
-          <a class="btn btn-primary justify-end" href={nextLesson.href}>{nextLesson.title} →</a>
-        ) : (
-          <a class="btn btn-primary justify-end" href={backToCourseHref}>Finish course</a>
-        )}
-      </nav>
-    )}
+      </div>
+
+      <aside class="lg:col-span-4 lg:sticky lg:top-24 space-y-6">
+        <section class="rounded-box border border-base-content/10 bg-base-200 p-6 space-y-3">
+          <p class="text-xs font-medium uppercase tracking-wider text-base-content/55">Course Navigation</p>
+          <div class="flex flex-col gap-2">
+            <a class="btn btn-outline btn-sm justify-start" href="/courses/">← All courses</a>
+            {courseSlug && <a class="btn btn-outline btn-sm justify-start" href={backToCourseHref}>{courseTitle ?? 'Course overview'}</a>}
+            {nextLesson && <a class="btn btn-primary btn-sm justify-start" href={nextLesson.href}>Next: {nextLesson.title} →</a>}
+          </div>
+        </section>
+
+        <section class="rounded-box border border-base-content/10 bg-base-200 p-6 space-y-3">
+          <p class="text-xs font-medium uppercase tracking-wider text-primary">Work With Me</p>
+          <h2 class="text-xl font-bold leading-snug">Want this built for your team?</h2>
+          <p class="text-sm text-base-content/75 leading-relaxed">
+            Flat-rate, async Django, Vue, and self-hosted AI engineering.
+          </p>
+          <a class="btn btn-outline btn-primary btn-sm w-full" href="/services/">See Services →</a>
+        </section>
+      </aside>
+    </div>
   </article>
 </BaseLayout>
