@@ -18,56 +18,48 @@ faq:
 
 ## Quick answer
 
-This migration was not about ideology. It was about margin. We moved a low-traffic SaaS workload from public cloud to a private cloud setup and cut infrastructure cost by over 99% while keeping shipping speed intact.
+We moved a low-traffic SaaS workload from public cloud to a $6.99/month private VPS and cut infrastructure costs by over 99% while keeping automated Docker deployments intact.
 
 ## Who this is for
 
-- Bootstrapped SaaS teams with rising cloud bills
-- Founders validating product-market fit under tight runway constraints
-- Technical teams comfortable running Docker-based deployments
+- Bootstrapped SaaS teams watching cloud bills climb faster than revenue
+- Founders validating product-market fit on tight runway
+- Small technical teams comfortable running Docker containers
 
 ## Background
 
-Our client initially hosted their SaaS MVP on a public cloud provider. While this setup offered convenience, it quickly became unsustainable—despite having fewer than 100 daily users, the hosting costs were unreasonably high for the size and usage of the project.
+A client hosted their SaaS MVP on a public cloud provider. The developer experience was smooth, but the billing did not fit the traffic. Even with fewer than 100 daily users, hosting costs were way too high for an early product.
 
 ## Challenge
 
-The main challenge was to find a more cost-effective infrastructure that could handle up to 10,000 daily users without incurring substantial overage fees.
+We needed infrastructure that could handle up to 10,000 daily users without surprise overage charges.
 
-I evaluated several options. Public cloud providers like Vercel offered a great developer experience but came with a high price tag. Private cloud providers like Hostinger were significantly more affordable but required manual setup and DevOps effort.
+Public cloud platforms like Vercel give you a fast workflow, but the monthly bill grows quickly. Private VPS providers like Hostinger cost a fraction as much, though you have to handle Docker and deployment setup yourself.
 
 ## Solution
 
-We migrated the application to a private cloud provider for **$6.99/month**, which included:
+We migrated the app to a **$6.99/month** private VPS with:
 
 - 2 virtual CPU cores
 - 8 GB of RAM
 - 100 GB of NVMe SSD storage
 - 8 TB of bandwidth
 
-A similar configuration with a public cloud provider like Vercel would have cost approximately **$1,220/month**.
+A similar setup on a public cloud provider like Vercel would have cost roughly **$1,220/month**.
 
-To retain the same ease of use that platforms like Vercel and [Fly.io](https://fly.io) provide, I set up a modern CI/CD pipeline using:
+To keep the same push-to-deploy workflow you get from Vercel or [Fly.io](https://fly.io), I built a simple CI/CD pipeline using GitHub Actions for automated builds, Docker for packaging, and Watchtower for automatic container updates.
 
-- **GitHub Actions** for automated deployments
-- **Docker** for containerization
-- **Watchtower** for automatic container updates
-
-This setup delivered the same developer velocity at **less than 1% of the cost**.
+The team kept the same shipping speed at less than 1% of the previous cost.
 
 ## Results
 
-- **Cost per user/month (public cloud):** $0.122
-- **Cost per user/month (private cloud):** $0.0007
-- **Savings:** Over **99%** reduction in per-user hosting costs
+- Cost per user/month on public cloud: $0.122
+- Cost per user/month on private cloud: $0.0007
+- Total savings: over 99% reduction in per-user hosting costs
 
-This made the infrastructure sustainable for early-stage scaling and dramatically reduced burn rate.
+## Why this works for early SaaS
 
-## Strategic Insight
-
-Private cloud hosting is ideal for **bootstrapped startups** validating a business idea. With Docker-based deployments, you can scale to 100k daily users on a fixed monthly cost.
-
-When you hit the performance ceiling of your private cloud provider, your app is already Dockerized making it easy to migrate to scalable public cloud platforms like:
+For bootstrapped startups validating a product, a single Dockerized VPS gives you predictable fixed costs and plenty of headroom. Once traffic actually outgrows a single machine, your app is already containerized, so moving to a managed platform takes hours instead of a rewrite:
 
 - [Fly.io](https://fly.io)
 - AWS Fargate
@@ -76,16 +68,12 @@ When you hit the performance ceiling of your private cloud provider, your app is
 
 ## Recommendation
 
-Use private cloud providers in the early stages of building your SaaS. Once a cost-benefit analysis favors moving, transition to an [Open Cloud Stack-compliant](https://www.opencloud.tech/) public provider.
-
-## Conclusion
-
-Migrating to a private cloud saved over 99% in hosting costs while preserving performance and scalability. This case study shows how a strategic shift in infrastructure can create massive efficiency gains for early-stage startups.
+Start on a private VPS while you validate the product and protect your margin. Move to an [Open Cloud Stack-compliant](https://www.opencloud.tech/) public provider later, only when the math actually justifies it.
 
 ## Next step
 
-Use this framework to model infrastructure decisions against revenue and margin.
+Use these numbers to compare your current hosting bill against actual user revenue.
 
-Get weekly build and cost notes in the [newsletter](/newsletter).
+I share one real deployment and cost story every week in the [Agents in Production newsletter](/newsletter).
 
-If you want a migration plan tailored to your stack, start from the [service page](/service).
+If you want a migration plan tailored to your stack, check out my [services page](/services/).
