@@ -11,9 +11,9 @@ import { SITE_TITLE } from '../consts';
   <PageHeader
     eyebrow="Legal"
     title="Client Service Terms & Conditions"
-    description="Clear ownership, async-first workflow boundaries, and plain-English terms for Burnsedia engagements."
+    description="Clear ownership, client-owned accounts and billing, async boundaries, and balanced legal protections for Burnsedia engagements."
     typingPrefix="Covers"
-    typingPhrases={['Full client IP ownership', 'Async-first workflow', 'Pause & cancellation', 'AI & third-party boundaries']}
+    typingPhrases={['Client-owned accounts & keys', 'Template IP & non-exclusivity', 'Async-first boundaries', 'Termination & liability shields']}
   />
 
   <section class="w-full py-16 md:py-20">
@@ -21,36 +21,47 @@ import { SITE_TITLE } from '../consts';
       <article class="max-w-3xl space-y-6 text-base-content/80">
         <p class="text-sm text-base-content/60">Last Updated: December 3, 2026</p>
 
-        <h2 class="text-2xl font-bold text-base-content">1. Intellectual Property &amp; Code Ownership</h2>
-        <p><strong>Client Ownership of Custom Deliverables:</strong> Upon receipt of full payment for an engagement, sprint, or billing cycle, Burnsedia (&ldquo;Developer&rdquo;) assigns and transfers to the Client all right, title, and interest in custom code, configurations, and documentation created specifically for the Client (&ldquo;Custom Deliverables&rdquo;). No vendor lock-in.</p>
-        <p><strong>Pre-Existing Tools &amp; Boilerplates:</strong> Developer retains ownership of pre-existing reusable frameworks, scripts, templates, and open-source libraries (&ldquo;Background IP&rdquo;) incorporated into deliverables, and grants Client a perpetual, worldwide, royalty-free license to use, modify, and self-host any Background IP included in the delivered project.</p>
-        <p><strong>Website Content:</strong> All articles, courses, branding, and media published on baileyburnsed.dev remain the property of Bailey Burnsed / Burnsedia unless explicitly licensed under an open-source license.</p>
+        <h2 class="text-2xl font-bold text-base-content">1. Intellectual Property, Templates &amp; Non-Exclusivity</h2>
+        <p><strong>Conditional Client Ownership of Custom Deliverables:</strong> Custom application code, configurations, and documentation created specifically for the Client (&ldquo;Custom Deliverables&rdquo;) remain the property of Burnsedia (&ldquo;Developer&rdquo;) until Developer receives <strong>full, cleared, undisputed payment</strong> for the applicable sprint, engagement, or billing period. Upon full payment, Developer assigns all right, title, and interest in the Custom Deliverables to Client. Developer takes no equity or ownership in Client&rsquo;s SaaS or business, and Client assumes full ownership and responsibility for its product once delivered.</p>
+        <p><strong>Pre-Existing Templates &amp; Background IP:</strong> Developer retains sole, exclusive ownership of all pre-existing and independently developed reusable templates, boilerplates, starter kits, CI/CD pipelines, scripts, components, and open-source libraries (&ldquo;Background IP&rdquo;). Upon full payment, Developer grants Client a non-exclusive, perpetual, royalty-free license to use, modify, and self-host any Background IP embedded in the delivered project—Client may not resell or redistribute Developer&rsquo;s templates as a competing template or toolkit.</p>
+        <p><strong>Non-Exclusivity &amp; Similar Projects:</strong> Developer serves multiple clients across overlapping industries. Nothing in these Terms restricts Developer from reusing general engineering skills, architectural patterns, CRUD/AI structures, or Background IP templates to build similar software or applications (including products in the same market or category) for other clients or for Developer&rsquo;s own products, provided Developer never discloses or reuses Client&rsquo;s confidential data or proprietary trade secrets.</p>
+        <p><strong>Website Content:</strong> All articles, courses, branding, and media published on baileyburnsed.dev remain the sole property of Bailey Burnsed / Burnsedia unless explicitly released under an open-source license.</p>
 
-        <h2 class="text-2xl font-bold text-base-content">2. Engagement Models &amp; Async-First Workflow</h2>
-        <p>Services are delivered <strong>asynchronously by default</strong> via written specifications, shared issue/Trello boards, pull requests, and recorded video walkthroughs (Loom). Recurring synchronous status meetings are not included unless explicitly agreed in a separate Statement of Work (SOW).</p>
+        <h2 class="text-2xl font-bold text-base-content">2. Client-Owned Publishing Accounts, Infrastructure &amp; API Keys</h2>
+        <p>Developer builds software and CI/CD pipelines; Developer is <strong>not</strong> a hosting reseller, app-store publisher of record, or credit line for Client&rsquo;s business.</p>
         <ul class="list-disc pl-6 space-y-2">
-          <li><strong>Fixed-Scope Audits &amp; Deployments</strong> (e.g., IronSource Audits, Production AI Agent Setups) are delivered according to the written scope agreed prior to payment.</li>
-          <li><strong>Monthly Retainers</strong> operate on a 30-day cycle with one active task or priority lane in progress at a time.</li>
+          <li><strong>App Store &amp; Developer Accounts:</strong> For any mobile or platform release, Client must register, own, and maintain its own <strong>Apple Developer Program</strong> account, <strong>Google Play Developer</strong> account, domain registrars, and app-store listings so all apps are published strictly under Client&rsquo;s credentials and legal responsibility. If an explicit written exception is ever made to publish or host under a Developer-owned account, Developer retains full administrative control, operational authority, and immediate takedown rights over that account and listing.</li>
+          <li><strong>Cloud Hosting &amp; API Keys:</strong> Client must provide its own cloud/VPS accounts (e.g., AWS, GCP, Hostinger, Netlify, Fly.io), LLM/AI provider API keys, payment gateways, and third-party SaaS subscriptions billed directly to Client&rsquo;s own payment method.</li>
+          <li><strong>Billing, Spend Caps &amp; AI Output Responsibility:</strong> Client is 100% responsible for configuring billing alerts, hard usage/spend caps, rate limits, and security policies on its accounts and API keys. Developer is never liable for cloud overages, runaway API/LLM bills, DDoS charges, third-party outages, or AI-generated outputs.</li>
         </ul>
 
-        <h2 class="text-2xl font-bold text-base-content">3. Billing, Pause, Cancellation &amp; Refunds</h2>
+        <h2 class="text-2xl font-bold text-base-content">3. Async-First Workflow &amp; Engagement Scope</h2>
+        <p>Services are delivered <strong>asynchronously by default</strong> via written specifications, shared Trello/GitHub issue boards, pull requests, and recorded video walkthroughs (Loom). Recurring or unscheduled synchronous meetings are not included unless explicitly contracted in a separate Statement of Work (SOW).</p>
         <ul class="list-disc pl-6 space-y-2">
-          <li><strong>Upfront Payment:</strong> Monthly retainers and fixed-fee sprints under $2,500 are billed 100% upfront; larger turnkey builds may be split 50% upfront / 50% upon delivery.</li>
-          <li><strong>No Long-Term Contracts:</strong> Monthly retainers may be paused or canceled anytime prior to the next billing date with no cancellation fees.</li>
-          <li><strong>Refunds:</strong> Because engineering capacity is reserved immediately upon booking, payments for completed work or started billing cycles are non-refundable unless Developer is unable to deliver the agreed scope.</li>
+          <li><strong>Fixed-Scope Audits &amp; Deployments</strong> (e.g., IronSource Audits, Production AI Agent Setups) follow the written scope agreed prior to payment.</li>
+          <li><strong>Monthly Retainers</strong> run on a 30-day cycle with one active task or priority lane in progress at a time.</li>
         </ul>
 
-        <h2 class="text-2xl font-bold text-base-content">4. Third-Party Infrastructure, APIs &amp; AI Systems</h2>
-        <p>Clients own and remain directly responsible for their own hosting accounts (VPS/cloud), domains, third-party SaaS subscriptions, and LLM/API provider keys and usage charges. For AI agent deployments and automated workflows, Client is responsible for reviewing AI-generated outputs, configuring spend limits, and ensuring compliance with applicable laws and provider terms.</p>
+        <h2 class="text-2xl font-bold text-base-content">4. Billing, Pause, Cancellation &amp; Refunds</h2>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong>Upfront Payment:</strong> Monthly retainers and fixed-fee sprints under $2,500 are billed 100% upfront; larger turnkey engagements may be split 50% upfront / 50% prior to final handoff.</li>
+          <li><strong>No Long-Term Contracts:</strong> Monthly retainers may be paused or canceled anytime prior to the next billing date with no cancellation penalties.</li>
+          <li><strong>No Refunds on Started Work:</strong> Because engineering capacity is reserved upon payment, fees for completed work or started billing cycles are non-refundable unless Developer fails to deliver the agreed written scope. Chargebacks or reversed payments automatically revoke all IP licenses and assignments until resolved.</li>
+        </ul>
 
-        <h2 class="text-2xl font-bold text-base-content">5. Client Responsibilities</h2>
-        <p>Client agrees to provide timely written feedback, required credentials/access in least-privilege form, and lawful instructions. Delays in client input pause delivery timelines without extending monthly billing periods.</p>
+        <h2 class="text-2xl font-bold text-base-content">5. Right to Refuse, Suspend or Terminate</h2>
+        <p>Developer reserves the right to pause work, suspend access, or terminate an engagement immediately upon written notice—without liability—if Client fails to pay on time, initiates a payment dispute, violates async communication boundaries (including repeated unscheduled meeting demands or abusive conduct), requests unlawful/unethical work, or compromises system security. Upon termination for cause, Client remains responsible for all fees earned through the termination date.</p>
 
-        <h2 class="text-2xl font-bold text-base-content">6. Limitation of Liability</h2>
-        <p>To the maximum extent permitted by law, Developer shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including lost profits or data loss. Total cumulative liability for any claim arising from an engagement shall not exceed the total fees paid by Client to Developer for that specific engagement in the preceding thirty (30) days.</p>
+        <h2 class="text-2xl font-bold text-base-content">6. Client Obligations &amp; Indemnification</h2>
+        <p>Client agrees to provide lawful instructions, least-privilege credentials, and timely written feedback. Delays in Client feedback pause delivery timelines without extending monthly billing periods.</p>
+        <p><strong>Indemnification:</strong> Client agrees to defend, indemnify, and hold harmless Developer from and against any third-party claims, demands, damages, fines, losses, or expenses (including reasonable attorneys&rsquo; fees) arising out of or relating to: (a) Client&rsquo;s business operations, SaaS product, or end users; (b) content, data, or credentials supplied by Client; (c) app-store policy violations or regulatory non-compliance; or (d) Client&rsquo;s deployment or use of AI agents and automated workflows.</p>
 
-        <h2 class="text-2xl font-bold text-base-content">7. Governing Law &amp; Contact</h2>
-        <p>These Terms are governed by the laws of the State of Georgia, United States, without regard to conflict-of-law principles. Any signed Statement of Work (SOW) or Master Services Agreement (MSA) supersedes these general website terms in the event of a conflict.</p>
+        <h2 class="text-2xl font-bold text-base-content">7. Limitation of Liability</h2>
+        <p>To the maximum extent permitted by law, Developer shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including lost profits, lost revenue, data loss, business interruption, or third-party infrastructure/API billing spikes. Developer&rsquo;s total cumulative liability for any claim arising out of an engagement shall not exceed the actual fees paid by Client to Developer for that specific engagement during the preceding thirty (30) days.</p>
+
+        <h2 class="text-2xl font-bold text-base-content">8. Modifications, Governing Law &amp; Acceptance</h2>
+        <p><strong>Acceptance Through Payment:</strong> By paying an invoice, completing Stripe checkout, or authorizing work to begin, Client acknowledges and agrees to these Terms. Any mutually signed Statement of Work (SOW) or Master Services Agreement (MSA) supersedes these general website terms in the event of a conflict.</p>
+        <p><strong>Changes &amp; Governing Law:</strong> Developer may update these Terms prospectively at any time by updating the date above. These Terms are governed by the laws of the State of Georgia, United States, without regard to conflict-of-law rules.</p>
         <p>Questions or contract inquiries: <a class="link link-primary" href="mailto:mail@baileyburnsed.dev">mail@baileyburnsed.dev</a>.</p>
       </article>
     </div>
