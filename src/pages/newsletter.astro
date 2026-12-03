@@ -1,11 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/shared/newsletter.astro';
-import { SITE_TITLE } from '../consts';
+import { NEWSLETTER_DESCRIPTION, NEWSLETTER_NAME, SITE_TITLE } from '../consts';
 ---
 <BaseLayout
-  title={`Newsletter | ${SITE_TITLE}`}
-  description="Subscribe to get actionable insights on AI agents, SaaS growth, and developer workflows from Burnsedia."
+  title={`${NEWSLETTER_NAME} Newsletter | ${SITE_TITLE}`}
+  description={NEWSLETTER_DESCRIPTION}
   canonical="/newsletter/"
 >
   <Hero />

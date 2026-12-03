@@ -35,130 +35,65 @@ faq:
     answer: "I keep it lean: a plugin manager, LSP, fuzzy finder, and terminal integration rather than a bloated config."
 ---
 
-# TL;DR
+## Quick overview
 
-Neovim improved my speed because it removed editor lag, reduced context switching, and made keyboard-first workflows practical across every machine I use.
+Neovim made me faster because it removed editor lag, cut context switching, and gave me the same keyboard-first workflow across every machine I use.
 
-## When the Editor Became the Bottleneck
+## When VS Code became the bottleneck
 
-I type fast.  
-So fast that VS Code couldn’t keep up. It kept freezing, crashing, lagging.
+I type fast. Fast enough that VS Code kept freezing, crashing every few hours, and lagging on autocompletion while extensions fought for memory. It felt like running a web browser just to edit text.
 
-At first I thought it was my extensions. Then my laptop.  
-Turns out, it was me.
+At first I blamed my extensions, then my laptop. Eventually I realized I had outgrown the editor.
 
-When you start moving faster than your tools, you’ve outgrown them.
+I opened the terminal, installed **Vim**, moved to **Neovim**, and spent a weekend setting it up. Two years later, I have no reason to go back. It runs on my Arch laptop, remote Linux servers, Docker containers, and even a Raspberry Pi with the exact same config.
 
-That’s when I switched to **Vim**, then **Neovim**.  
-No UI lag, no crashes, just text and speed. It’s on every one of my servers.
+The deeper I got into the command line, the clearer one rule became: the best tools are rarely the easiest on day one, they are the ones that reward skill. Once you get comfortable with keyboard control, you stop hoarding plugins for comfort and start learning motions that actually speed you up.
 
-The deeper I went into the command line, the more I realized:
+## Why Neovim made me twice as fast
 
-> The best tools aren’t the easiest ones - they’re the ones that reward skill.
+### 1. Instant startup, zero bloat
 
-Once you taste that power, you start chasing it.  
-You stop downloading plugins for comfort and start learning commands for control.  
-And before you know it, you’ve joined a cult of high-efficiency weirdos who can out-code entire teams from a terminal window.
+Neovim opens faster than my fingers can finish typing `nvim .`, with no Electron overhead sitting in RAM. Every machine feels like home because I pull the same dotfiles everywhere.
 
-## When VS Code Couldn’t Keep Up
+### 2. Modal editing keeps you in flow
 
-There was a point where I was typing faster than my editor could handle.
+The first thing you learn in Vim is the split between Insert Mode and Normal Mode. Soon after, your hands stop leaving the keyboard. Deleting a word, moving a block, or wrapping text becomes a one-second keystroke instead of reaching for a mouse.
 
-VS Code started crashing every few hours. Extensions fought for memory.  
-Autocompletion lagged. The editor felt heavy — like running a web browser just to type text.
+### 3. Plugins that stay out of the way
 
-I realized I had outgrown it.
+Modern Neovim with Lua configs keeps plugins fast and composable. My daily stack is small:
 
-So I opened the terminal, installed Neovim, and spent a weekend configuring it.  
-Two years later, I’m never going back.
+- LazyVim / LunarVim for sane defaults
+- Telescope for fuzzy search
+- nvim-treesitter for syntax and folding
+- LSP + Mason for language servers
+- Harpoon for fast file hopping
+- Lualine for a clean status bar
 
-Neovim didn’t just change _how_ I code — it changed _how I think_ about coding.
+### 4. One editor for every language
 
-## Why Neovim Made Me Twice as Fast
+I build Django backends, Flutter apps, and Godot games in the same editor. Built-in LSP gives me autocompletion, type hints, and jump-to-definition just like VS Code, only faster.
 
-### 1. Instant Startup, Zero Bloat
+### 5. Terminal-first workflow
 
-Neovim loads faster than my fingers can type `nvim .`  
-No Electron. No overhead.  
-Just code.
-
-It runs on everything - my Arch laptop, remote servers, Docker containers, and even a Raspberry Pi.  
-I open the same config everywhere, and it feels like home.
-
-### 2. Modal Editing = Flow State
-
-The first thing you learn in Vim is the difference between _Insert Mode_ and _Normal Mode_.  
-The next thing you learn is that **your hands never have to leave the keyboard again.**
-
-Text editing becomes muscle memory.  
-Deleting a word, moving a block, wrapping text — all become one-second actions instead of ten-second clicks.
-
-Neovim turns editing into rhythm.
-
-### 3. Plugins That Actually Help
-
-Modern Neovim with **Lua config** means plugins feel integrated, not tacked on.
-
-My essential stack:
-
-- **LazyVim / LunarVim** for sane defaults
-- **Telescope** for fuzzy search
-- **nvim-treesitter** for syntax and folding
-- **LSP + Mason** for language servers
-- **Harpoon** for fast file hopping
-- **Lualine** for a slick status bar
-
-With these, I get IDE-level power inside the terminal.
-
-### 4. One Editor for Every Language
-
-I build everything from Django backends to Flutter apps to Godot games.  
-Neovim handles them all.  
-LSP support means full autocompletion, type hints, and jump-to-definition - no different from VS Code.
-
-The difference is: it’s all _faster_.
-
-### 5. Terminal-First Workflow
-
-I don’t Alt-Tab anymore.  
-My workflow lives entirely in the terminal:
+I barely Alt-Tab anymore. Everything stays inside one terminal session:
 
 - Neovim for code
-- LazyGit for version control
-- fzf + ripgrep for search
-- tmux for sessions
+- LazyGit for git branches and commits
+- fzf + ripgrep for searching repos
+- tmux for persistent panes and sessions
 
-No mouse. No context switching.  
-Just raw focus.
+## How to build a Neovim setup that works
 
-## How to Build a Neovim Setup That Works
+### Step 1: Start with defaults
 
-### Step 1 - Start with Defaults
+Install Neovim from your package manager and run it plain for a few days. Learn `h`, `j`, `k`, `l` for movement, `:wq` to save and quit, and `/` to search. Run `vimtutor` to drill the basics before adding plugins.
 
-Install Neovim from your package manager.  
-Use it for a few days with no config.  
-Learn the basics:
+### Step 2: Add a plugin manager
 
-- `h`, `j`, `k`, `l` for movement
-- `:wq` to save and quit
-- `/` to search
+Use `lazy.nvim`. If you want an IDE setup out of the box, start with LazyVim or LunarVim. If you prefer building from scratch, wire up `lazy.nvim` in `~/.config/nvim/init.lua`.
 
-Master the fundamentals before adding plugins.
-
-I recommend taking the VimTutor Course to learn the basics in a structured way.
-
-### Step 2 - Add a Plugin Manager
-
-I recommend using Lazy.
-Lazy is a simple and easy to use plugin manager with many Neovim Distros build on it.
-
-#### Try a Distro
-
-I recommend **LazyVim** or **LunarVim**.  
-They turn Neovim into a complete IDE out of the box.  
-If you prefer manual setup, use **lazy.nvim** and a `~/.config/nvim/init.lua` file.
-
-### Step 3 - Configure Your Language Servers
+### Step 3: Configure your language servers
 
 For Python, JavaScript, and Dart, I install:
 
@@ -166,33 +101,24 @@ For Python, JavaScript, and Dart, I install:
 :MasonInstall pyright tsserver dartls
 ```
 
-Then I add formatting with:
+Then formatters:
 
 ```bash
 :MasonInstall black prettier
 ```
 
-Your LSP config will auto-load with your editor.
+Your LSP config will load automatically once installed.
 
-### Step 4 - Integrate Git
+### Step 4: Integrate Git
 
-Install **LazyGit** and run it inside tmux.  
-It gives you a GUI-style Git dashboard without leaving your terminal.  
-Switch branches, stage commits, and push in seconds.
+Install LazyGit and run it inside tmux. You get a full interactive Git dashboard right in the terminal to switch branches, stage hunks, and push in seconds.
 
-### Step 5 - Make It Yours
+### Step 5: Make it yours
 
-This is where Neovim shines.  
-Add custom keymaps, colorschemes, or autocommands.  
-For me, I use a tokyonight, LazyVim and Lualine
+Add custom keymaps, colorschemes, and autocommands only when you notice real friction. I run `tokyonight`, LazyVim, and Lualine.
 
-## Final Thoughts
+## Final thoughts
 
-Neovim isn’t “cool” because it’s hard.  
-It’s powerful because it disappears.  
-Once you master the motions, you stop thinking about tools and start thinking about _logic._
+Neovim works because it gets out of the way. Once the motions become muscle memory, you spend your energy on program logic instead of fighting menus and editor freezes.
 
-I don’t measure productivity by lines of code anymore.  
-I measure it by how long I can stay in flow.
-
-If you want to learn how to set up Neovim, automate your terminal workflow, or build apps with speed and focus - I teach this stuff.
+If you want help speeding up your dev workflow or shipping software faster, check out my [services](/services/).

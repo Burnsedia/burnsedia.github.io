@@ -27,150 +27,53 @@ faq:
     answer: "Talk to your target customers and confirm the problem is real before writing code."
 ---
 
-## How to Plan Your SaaS
+## How to plan your SaaS
 
-1. **Identify the Problem**
+1. Identify the problem. Write down the exact pain point your SaaS solves and confirm real buyers already pay or waste time dealing with it.
+2. Define your target audience. Pick a concrete customer profile (small businesses, freelancers, or specific B2B teams) and talk to at least 10 of them before writing code.
+3. Scope a lean MVP. List only the features required to solve the core problem and cut everything else until after launch.
+4. Map your budget. Estimate upfront build costs alongside recurring monthly hosting, API, and marketing expenses so you know your real runway.
 
-- Define the specific problem your SaaS will solve.
-- Ensure there is a market need for the solution.
+## How to build your SaaS
 
-1. **Target Audience**
+1. Hire the right developer or team. Look for engineers who have actually shipped multi-tenant SaaS apps and can explain tradeoffs clearly.
+2. Pick a boring, reliable tech stack. Standard tools like Python/Django or Node.js on predictable hosting (a private VPS, Fly.io, or AWS) beat trendy frameworks that slow you down.
+3. Keep the UI simple. Clean, mobile-friendly screens that let users finish one job quickly beat flashy dashboards.
+4. Lock down security early. Enforce HTTPS/TLS, use proven auth (OAuth, sessions, or 2FA), set spend limits on third-party APIs, and handle GDPR/CCPA data deletion cleanly.
+5. Build and test core flows first. Prioritize signup, billing, and the main user workflow, and add automated tests around payments and permissions.
 
-- Specify your ideal customer profile (e.g., small businesses, freelancers, enterprise clients).
-- Conduct market research to validate demand.
+## How to prepare for launch
 
-1. **Define Your MVP (Minimum Viable Product)**
+1. Run a small beta. Put the app in front of 5 to 10 target users, watch where they get stuck, and fix real friction before opening public signups.
+2. Add analytics and uptime alerts. Wire up basic product analytics and error monitoring so you find out about crashes before customers email you.
+3. Set simple pricing. Check what competitors charge and start with 2 or 3 clear tiers instead of a complicated matrix.
+4. Write minimal docs. Put together a short getting-started guide and FAQ answering the questions your beta users already asked.
+5. Prep your landing page and email capture. State what the app does, who it is for, and give visitors one obvious next step.
 
-- List essential features to solve the core problem.
-- Avoid feature creep—focus on simplicity.
+## How to launch your SaaS
 
-1. **Budget and Funding**
+1. Start with a soft launch. Roll out to your waitlist or a small group first so you can fix edge cases under real traffic.
+2. Promote consistently. Share demos, build notes, and problem-focused posts across email, social channels, and relevant communities.
+3. Answer support fast. Set up a dedicated inbox or chat channel and treat early support replies as direct product research.
 
-- Estimate initial costs (development, marketing, hosting, etc.).
-- Plan for ongoing operational expenses.
-- Explore funding options (self-funding, investors, loans).
+## How to grow after launch
 
-## How to Build Your SaaS
+1. Collect real feedback. Talk to paying customers and people who churned to see what actually moves the needle.
+2. Ship small, frequent updates. Prioritize fixes and features tied to retention rather than building items nobody asked for.
+3. Protect retention. Improve onboarding, offer annual plans with a clear discount, and remind users before trials expire.
+4. Scale infrastructure when traffic demands it. Avoid paying for enterprise cloud complexity while you still have a few hundred users.
+5. Track core metrics. Watch monthly recurring revenue (MRR), churn, and customer acquisition cost (CAC) every month.
 
-1. **Hire the Right Team**
+## Quick launch checklist
 
-- Look for experienced developers or agencies with SaaS experience.
-- Ensure the team understands your vision and priorities.
+- Problem validated with real target users
+- Lean MVP scope locked
+- Budget and monthly hosting costs mapped
+- Developer or build partner selected
+- Boring, maintainable tech stack chosen
+- Auth, TLS, and billing webhooks tested
+- Beta feedback collected and P0 bugs fixed
+- Analytics, error tracking, and pricing live
+- Landing page, docs, and support inbox ready
 
-1. **Choose a Tech Stack**
-
-- Select a reliable backend (e.g., Python/Django, Node.js).
-- Consider scalability and performance for your tech stack.
-- Choose a cloud hosting provider (e.g., AWS, Google Cloud, Fly.io).
-
-1. **Design User-Friendly Interfaces**
-
-- Hire a UX/UI designer if needed.
-- Focus on simplicity, accessibility, and responsiveness.
-
-1. **Secure Your Platform**
-
-- Implement SSL/TLS for encrypted connections.
-- Use secure authentication methods (e.g., OAuth, 2FA).
-- Ensure data protection compliance (e.g., GDPR, CCPA).
-
-1. **Develop Core Features**
-
-- Build out your MVP’s essential features.
-- Test functionality regularly to catch bugs early.
-
-## How to Prepare for Launch
-
-1. **Testing and Quality Assurance**
-
-- Conduct beta testing with a small group of target users.
-- Gather feedback and iterate on improvements.
-- Stress test for performance and scalability.
-
-1. **Set Up Analytics and Monitoring**
-
-- Integrate tools like Google Analytics or Mixpanel for user behavior insights.
-- Use monitoring tools (e.g., New Relic, Datadog) for uptime and performance.
-
-1. **Pricing Strategy**
-
-- Research competitor pricing.
-- Offer tiered pricing plans (free trial, basic, premium).
-- Clearly communicate value at each pricing level.
-
-1. **Create Documentation**
-
-- Write user manuals and FAQs for customers.
-- Provide developer documentation for APIs (if applicable).
-
-1. **Prepare Marketing Materials**
-
-- Build a landing page with a clear call-to-action.
-- Create an email list and social media presence.
-
-## How to Launch Your SaaS
-
-1. **Launch the MVP**
-
-- Start with a soft launch or limited rollout to control initial feedback.
-- Monitor user behavior and address issues quickly.
-
-1. **Marketing Campaign**
-
-- Leverage email marketing, social media, and paid ads.
-- Reach out to influencers or industry blogs for reviews.
-
-1. **Customer Support**
-
-- Set up support channels (e.g., email, chat, helpdesk).
-- Provide prompt and helpful responses to early users.
-
-## How to Grow After Launch
-
-1. **Collect Feedback**
-
-- Use surveys and interviews to understand user needs.
-- Track usage metrics to identify popular features.
-
-1. **Iterate and Improve**
-
-- Regularly release updates based on user feedback.
-- Add new features gradually, focusing on customer priorities.
-
-1. **Optimize Retention**
-
-- Provide tutorials, webinars, or onboarding materials.
-- Encourage annual subscriptions with discounts.
-- Use automated tools to remind users of expiring trials or subscriptions.
-
-1. **Scale Your Business**
-
-- Plan for scaling infrastructure as your user base grows.
-- Consider partnerships or integrations to expand functionality.
-
-1. **Monitor KPIs**
-
-- Track metrics like Monthly Recurring Revenue (MRR), churn rate, and customer acquisition cost (CAC).
-- Adjust strategies to meet growth targets.
-
-## **Checklist Summary**
-
-- ✅ Problem Identification
-- ✅ Market Research
-- ✅ MVP Defined
-- ✅ Development Team Hired
-- ✅ Budget Finalized
-- ✅ Tech Stack Chosen
-- ✅ Security Measures Implemented
-- ✅ User-Friendly Design
-- ✅ Beta Testing Completed
-- ✅ Pricing Strategy Set
-- ✅ Marketing Campaign Ready
-- ✅ Documentation Prepared
-- ✅ Launch Executed
-- ✅ Feedback Collected
-- ✅ Regular Updates Released
-
-By following this checklist, you can transform your SaaS idea into a scalable, market-ready product.
-
-If you'd rather skip the guesswork and hire senior help, check out my [Unlimited Dev Service](/service) or the [Django SaaS Foundations course](/courses/django-saas-foundations/).
+If you want to skip the guesswork and ship a working MVP fast, check out my [Unlimited Dev Partner service](/services/unlimited-dev/) or the [Django SaaS Foundations course](/courses/django-saas-foundations/).
