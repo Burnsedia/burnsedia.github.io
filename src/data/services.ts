@@ -27,6 +27,7 @@ export interface Service {
   ctaType: 'stripe' | 'intro';
   showAgentLogos?: boolean;
   pricingTiers?: ServicePricingTier[];
+  enterpriseTier?: ServicePricingTier;
   workflowExamples?: { title: string; detail: string }[];
   processSteps?: { step: string; title: string; detail: string }[];
   featuresHeading: string;
@@ -213,14 +214,14 @@ export const services: Service[] = [
   {
     id: 'ai-agent-setup',
     title: 'Production AI Agent Setup (Hermes & OpenClaw)',
-    eyebrow: 'PRIVATE VPS • 3 FLAT TIERS • 30-DAY WARRANTY',
+    eyebrow: 'PRIVATE VPS • 4 FLAT TIERS • 30-DAY WARRANTY',
     command: '> deploy --agent=hermes,openclaw --host=private-vps --spend-cap=strict',
     description:
-      'Hardened 24/7 private AI agent setup running Hermes or OpenClaw on your own VPS, with Docker, isolated secrets, hard API spend caps, and live workflows.',
+      'Hardened 24/7 private AI agent setup running Hermes or OpenClaw on your own VPS, from $1,500 one-time setups up to a $5,000/mo managed enterprise fleet.',
     longDescription:
-      'Stop paying $500 to $1,200/month for fragile SaaS automation wrappers or running untrusted agents with root access on your laptop. I deploy a hardened 24/7 Hermes or OpenClaw stack on your own Linux VPS with Docker isolation, hard API spend caps, real workflows, and a 30-day config warranty.',
+      'Stop paying $500 to $1,200/month for fragile SaaS automation wrappers or running untrusted agents with root access on your laptop. I deploy a hardened 24/7 Hermes or OpenClaw stack on your own Linux VPS with Docker isolation, hard API spend caps, real workflows, and optional managed enterprise operations.',
     price: 'From $1,500',
-    priceNote: '3 flat tiers • Live in 3 to 5 business days',
+    priceNote: '4 tiers • $1,500 setup to $5,000/mo managed enterprise',
     ctaLabel: 'Book AI Agent Setup',
     ctaType: 'intro',
     showAgentLogos: true,
@@ -267,6 +268,23 @@ export const services: Service[] = [
         ctaLabel: 'Add Managed Upkeep ($750/mo)',
       },
     ],
+    enterpriseTier: {
+      name: 'Managed Enterprise Fleet',
+      price: '$5,000',
+      cadence: 'per month • capped at 2 to 3 clients',
+      badge: 'Enterprise',
+      summary:
+        'Hands-off autonomous agent operations for teams that want a dedicated Hermes and OpenClaw fleet built, maintained, and expanded continuously without hiring a full-time AI engineer.',
+      includes: [
+        'Unlimited agent requests in a shared Trello backlog (1 active build or workflow at a time)',
+        'Dedicated 24/7 Hermes and OpenClaw VPS fleet on private infrastructure you own',
+        'Custom MCP servers, Composio app integrations, and multi-agent workflow pipelines',
+        'Async-only fulfillment with a 48-hour business-day SLA and Loom walkthroughs',
+        'Client-owned LLM and API accounts with strict spend caps set before launch',
+        'Priority runtime updates, automated backups, uptime alerts, and pause/cancel anytime',
+      ],
+      ctaLabel: 'Apply for Managed Enterprise ($5,000/mo)',
+    },
     workflowExamples: [
       {
         title: 'Morning Inbox & Slack Triage',
@@ -328,7 +346,7 @@ export const services: Service[] = [
       {
         question: 'Do I have to pay an ongoing monthly fee?',
         answer:
-          'No. The $1,500 and $2,500 setup tiers include full handoff and documentation. Monthly upkeep is optional.',
+          'No. The $1,500 and $2,500 setup tiers include full handoff and documentation. Ongoing help is optional: $750/mo for Managed Upkeep or $5,000/mo for a full Managed Enterprise Fleet.',
       },
     ],
   },
