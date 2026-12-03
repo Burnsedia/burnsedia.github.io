@@ -1,10 +1,14 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AgentPlatformLogos from '../../components/shared/AgentPlatformLogos.astro';
 import { services } from '../../data/services';
 import { SITE_TITLE } from '../../consts';
 
 const baseUrl = Astro.site?.toString() ?? 'https://baileyburnsed.dev';
 const toAbsoluteUrl = (path: string) => new URL(path, baseUrl).toString();
+
+const flagship = services.find((s) => s.id === 'unlimited-dev') ?? services[0];
+const entryServices = services.filter((s) => s.id !== flagship.id);
 
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
@@ -29,31 +33,69 @@ const itemListSchema = {
 
 <BaseLayout
   title={`Services | ${SITE_TITLE}`}
-  description="Productized software development services: flat-rate full-stack development, AI automation, and integrations for founders and small businesses."
+  description="Flat-rate, async-first engineering services: Unlimited Dev Partner ($4,000/mo), IronSource Code & Security Audits ($750–$1,500), and Production AI Agent Setup ($1,500–$2,500)."
   canonical="/services/"
 >
   <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
   <script is:inline type="application/ld+json" set:html={JSON.stringify(itemListSchema)} />
 
   <section class="w-full py-16 md:py-20">
-    <div class="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8">
-      <h1 class="text-3xl sm:text-5xl font-bold mb-4">Services</h1>
-      <p class="text-lg text-base-content/80 max-w-3xl mb-10">
-        Productized development, priced up front and shipped without agency bloat.
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <h1 class="text-3xl sm:text-5xl font-bold tracking-tight mb-4">
+        Services
+      </h1>
+      <p class="text-lg text-base-content/75 max-w-3xl mb-10">
+        Three ways to work with me. Everything is flat-rate, onshore, and async by default. Pick the scope that fits where you are right now.
       </p>
 
-      <div class="grid gap-6 md:grid-cols-2">
-        {services.map((service) => (
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Flagship Offer Full-Width Bento Card -->
+        <a
+          href={`/services/${flagship.id}/`}
+          class="lg:col-span-12 card bg-base-200 hover:bg-base-300 border border-primary/50 hover:border-primary transition"
+        >
+          <div class="card-body md:flex-row md:items-center justify-between gap-6">
+            <div class="space-y-2 max-w-2xl">
+              <p class="text-xs font-medium uppercase tracking-wider text-primary">{flagship.eyebrow}</p>
+              <h2 class="card-title text-2xl sm:text-3xl">{flagship.title}</h2>
+              <p class="text-base-content/80">{flagship.description}</p>
+            </div>
+            <div class="shrink-0 flex flex-col items-start md:items-end gap-3">
+              <span class="font-mono text-2xl font-bold text-primary">{flagship.price}</span>
+              <span class="btn btn-primary btn-sm">View Full Offer →</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Entry / Fixed-Scope Offers -->
+        {entryServices.map((service) => (
           <a
             href={`/services/${service.id}/`}
-            class="p-6 border border-base-content/10 bg-base-200 hover:bg-base-300 rounded-2xl hover:border-primary transition-colors"
+            class="lg:col-span-6 card bg-base-200 hover:bg-base-300 border border-base-content/10 hover:border-primary transition"
           >
-            <h2 class="text-2xl font-bold mb-2">{service.title}</h2>
-            <p class="text-base-content/80 mb-4">{service.description}</p>
-            <span class="font-semibold text-primary">{service.price}</span>
+            <div class="card-body justify-between gap-5">
+              <div class="space-y-3">
+                <p class="text-xs font-medium uppercase tracking-wider text-base-content/55">{service.eyebrow}</p>
+                <h2 class="card-title text-2xl">{service.title}</h2>
+                <p class="text-base-content/80">{service.description}</p>
+                {service.showAgentLogos && (
+                  <div class="pt-1">
+                    <AgentPlatformLogos compact={true} />
+                  </div>
+                )}
+              </div>
+              <div class="flex items-center justify-between pt-4 border-t border-base-content/10">
+                <span class="font-mono text-lg font-bold text-base-content">{service.price}</span>
+                <span class="btn btn-outline btn-sm">View Full Page →</span>
+              </div>
+            </div>
           </a>
         ))}
       </div>
+
+      <p class="text-sm text-base-content/65 mt-10">
+        All engagements are covered by clear, client-owned IP and billing terms in <a href="/legal" class="link link-secondary">/legal</a>.
+      </p>
     </div>
   </section>
 </BaseLayout>
