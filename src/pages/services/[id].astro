@@ -89,9 +89,11 @@ const primaryHref = service.ctaType === 'stripe' ? STRIPE_RETAINER_URL : INTRO_C
             {service.priceNote && <span class="font-mono text-xs text-base-content/65">({service.priceNote})</span>}
           </div>
           <div class="flex flex-wrap gap-3 pt-2">
-            <a href={primaryHref} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-              {service.ctaLabel}
-            </a>
+            <div class="aura aura-dual text-primary bg-secondary rounded-field">
+              <a href={primaryHref} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                {service.ctaLabel}
+              </a>
+            </div>
             <a href="/services/unlimited-dev/" class="btn btn-outline btn-accent">
               Or Go Straight to $4K/mo Dev →
             </a>
