@@ -25,7 +25,7 @@ faq:
     answer: "Use reusable helpers, stable selectors, and avoid asserting fragile UI details that change often."
 ---
 
-## How to Develop a UI Test Sweet
+## How to Develop a UI Test Suite
 
 ### What is Pytest
 
@@ -37,7 +37,7 @@ Selenium is an open-source umbrella project for various tools and libraries to s
 
 ### Functional or OOP
 
-Selenium and Pytest both work very well in Functional and OOP styles of programming, although I think Functional is far easier for Pytest, but do you need to create and call a Utility Function for pure functional programming to work with selenium? This is unnecessary for OOP test classes; you just call the selenium constructor in the Class constructor. But for ease of use, I recommend Functional Tests, and if you require OOP for your business requirements, I recommend the Singleton Pattern for your test sweet.
+Selenium and Pytest both work very well in Functional and OOP styles of programming, although I think Functional is far easier for Pytest, but do you need to create and call a Utility Function for pure functional programming to work with selenium? This is unnecessary for OOP test classes; you just call the selenium constructor in the Class constructor. But for ease of use, I recommend Functional Tests, and if you require OOP for your business requirements, I recommend the Singleton Pattern for your test suite.
 
 ### How to Setup Function Testing
 

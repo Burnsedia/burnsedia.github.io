@@ -69,8 +69,8 @@ const tagsItemListSchema = {
   description="Browse blog topics by tag to find articles on AI agents, SaaS growth, developer tools, and practical software strategy."
   canonical="/tags/"
 >
-  <script type="application/ld+json" set:html={JSON.stringify(tagsBreadcrumbSchema)} />
-  <script type="application/ld+json" set:html={JSON.stringify(tagsItemListSchema)} />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(tagsBreadcrumbSchema)} />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(tagsItemListSchema)} />
   <PageHeader
     eyebrow="Topic Index"
     title="Find the exact topic you need"

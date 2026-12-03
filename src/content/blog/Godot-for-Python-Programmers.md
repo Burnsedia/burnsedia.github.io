@@ -1,6 +1,8 @@
 ---
 title: "Godot and GDScript for Python Devs"
 description: "A beginner-friendly guide for Python developers transitioning to Godot, covering core concepts, workflows, and game scripting patterns."
+seoTitle: "Godot & GDScript for Python Developers (Fast Guide)"
+seoDescription: "Transition from Python to Godot 4 and GDScript quickly: compare syntax, learn the scene and node tree, physics, and cross-platform game exports."
 pubDate: "Sep 07, 2023"
 heroImage: "/CyberPunkLogo2.jpg"
 tags: ["godot", "python", "game-development", "tutorial"]

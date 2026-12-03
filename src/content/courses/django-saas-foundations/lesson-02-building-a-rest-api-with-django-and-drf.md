@@ -1,9 +1,19 @@
 ---
 title: "Lesson 2: Building a REST API with Django and DRF"
 description: "A practical guide for indie developers to build, serialize, and expose data with Django REST Framework."
+seoTitle: "Build a REST API with Django & DRF (Complete Guide)"
+seoDescription: "Step-by-step Django REST Framework tutorial: build serializers, ViewSets, routers, and production-ready JSON API endpoints for web and mobile apps."
 pubDate: "2025-10-24"
 lesson: 2
+tags: ["Django", "DRF", "REST API", "Python", "tutorial"]
 heroImage: "/CyberPunkLogo2.jpg"
+faq:
+  - question: "What is Django REST Framework (DRF) used for?"
+    answer: "Django REST Framework turns Django models into structured JSON REST APIs with built-in serialization, authentication, permissions, pagination, and ViewSets."
+  - question: "Should I use ViewSets or APIView in Django REST Framework?"
+    answer: "Use ModelViewSet with a DRF router for standard CRUD endpoints to minimize boilerplate, and drop down to APIView when you need custom non-model behavior."
+  - question: "How do serializers work in DRF?"
+    answer: "Serializers convert Django querysets and model instances into JSON responses and validate incoming JSON payloads before saving them to the database."
 ---
 
 # Building a REST API with Django and DRF

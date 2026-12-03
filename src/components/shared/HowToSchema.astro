@@ -15,7 +15,7 @@ const { name, description, steps } = Astro.props;
 ---
 
 {steps.length > 0 && (
-  <script type="application/ld+json" set:html={JSON.stringify({
+  <script is:inline type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'HowTo',
     name,
