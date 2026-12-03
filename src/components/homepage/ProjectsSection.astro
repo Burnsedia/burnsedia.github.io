@@ -176,11 +176,14 @@ function formatRelativeDate(iso: string): string {
         .replaceAll('>', '&gt;')
         .replaceAll('"', '&quot;');
 
-    fetch(`https://api.github.com/users/${encodeURIComponent(username)}/repos?type=owner&sort=pushed&per_page=15`, {
-      headers: { Accept: 'application/vnd.github+json' },
-    })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((repos) => {
+    const loadLiveRepos = async () => {
+      try {
+        const res = await fetch(
+          `https://api.github.com/users/${encodeURIComponent(username)}/repos?type=owner&sort=pushed&per_page=15`,
+          { headers: { Accept: 'application/vnd.github+json' } }
+        );
+        if (!res.ok) return;
+        const repos = await res.json();
         if (!Array.isArray(repos)) return;
         const active = repos
           .filter((r) => !r.fork && !r.archived && !excluded.has(r.name))
@@ -227,9 +230,15 @@ function formatRelativeDate(iso: string): string {
         if (statusEl) {
           statusEl.textContent = `Live from GitHub API`;
         }
-      })
-      .catch(() => {
+      } catch {
         // Fail safely to build-time snapshot already rendered
-      });
+      }
+    };
+
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(loadLiveRepos, { timeout: 2500 });
+    } else {
+      window.addEventListener('load', loadLiveRepos, { once: true });
+    }
   })();
 </script>

@@ -1,157 +1,127 @@
 ---
-title: "How I Built an MVP in 7 Days — My Rapid-Dev Process"
-description: "How I helped a startup go from idea to working prototype in just a week using Django, Vue, and Fly.io. A step-by-step breakdown of my rapid MVP workflow."
+title: "How I Built an MVP in 7 Days: My Rapid-Dev Process"
+description: "How I took a startup from a rough idea to a working prototype in one week using Django, Vue, and Fly.io, broken down day by day."
 seoTitle: "How to Build a SaaS MVP in 7 Days (Django + Vue)"
-seoDescription: "Exact 7-day rapid MVP process using Django, Vue.js, and Fly.io: cut scope ruthlessly, reuse battle-tested foundations, and deploy for $5/month."
+seoDescription: "A 7-day MVP workflow using Django, Vue 3, PostgreSQL, and Fly.io: narrow the scope, reuse a starter template, and ship a working prototype on a $5/month server bill."
 pubDate: "Oct 23 2025"
+lesson: 7
 heroImage: "/CyberPunkLogo2.jpg"
-tags: ["MVP development", "Django", "Fly.io", "Vue.js", "rapid prototyping", "startup advice"]
+tags: ["mvp", "django", "vue", "fly.io", "rapid-prototyping"]
 faq:
   - question: "How is it possible to build a working SaaS MVP in 7 days?"
-    answer: "By cutting scope to one core user workflow, starting from a reusable Django + Vue starter template, and deploying immediately on Fly.io instead of over-engineering infra."
+    answer: "Cut scope to one core user workflow, start from a reusable Django and Vue starter repo, and deploy to Fly.io on day one so the whole week goes toward product logic."
   - question: "What tech stack works best for a 7-day MVP?"
-    answer: "A batteries-included backend like Django paired with Vue or Astro and Docker deploys on Fly.io eliminates weeks of auth, ORM, and hosting boilerplate."
+    answer: "Django paired with Vue 3, PostgreSQL, and Docker deploys on Fly.io gives you auth, an ORM, an admin panel, and repeatable hosting without weeks of setup."
 ---
 
-# How I Built an MVP in 7 Days — My Rapid-Dev Process
+A startup founder reached out with a clear problem and a short deadline: "I need a prototype for my investors next week."
 
-## 1️⃣ Story: From Idea to App in a Week
+There were no specs and no wireframes, only a rough idea. Most agencies would spend a month scoping a project like that before writing a line of code. I built and shipped the working MVP in 7 days with a Django backend, a Vue frontend, and a live Fly.io deployment running on a $5/month server bill.
 
-A startup founder reached out with a clear problem and a tight deadline:  
-> “I need a prototype for my investors — next week.”
+Moving that fast comes down to cutting decisions that do not help test the product and reusing everything you built in the earlier lessons of this course.
 
-No specs, no wireframes, just a rough idea.  
-The kind of project most agencies would spend a month scoping before writing a line of code.
+## Five habits that make a 7-day build possible
 
-Instead, I shipped it in 7 days.  
-Fully functional MVP: Django backend, Vue frontend, live on Fly.io with a $5/month server bill.
+### 1. Stick to one proven stack
 
-That’s the difference between working with a process and just writing code.
+Once you have shipped a handful of web apps, switching frameworks on every new project only slows you down. I reach for the same stack on almost every MVP:
 
-## 2️⃣ List: The Framework That Makes It Possible
+- Django for the backend, ORM, and built-in admin panel
+- Vue 3 with Vite for the interactive frontend
+- PostgreSQL for relational data
+- Fly.io for Docker-based hosting
 
-### ⚙️ 1. Start With Proven Tools
+Because I already know where these tools break, I can spend the whole week on product features.
 
-When you’ve built enough projects, you learn to stop reinventing the wheel.  
-I use the same battle-tested stack for most MVPs:  
+### 2. Cut scope to one testable workflow
 
-- **Django** for the backend and admin panel  
-- **Vue.js** for the interactive frontend  
-- **Fly.io** for lightning-fast deploys  
-- **PostgreSQL** for data integrity  
+An MVP is a working test of one core idea. Every feature in version one has to either prove value to a user or collect data that tells you what to build next. Anything outside that core loop goes on a backlog for version two.
 
-This stack is simple, scalable, and cost-effective.
+I tell clients on day one that we are building for real user feedback. If a feature can wait until after investors or early users click through the app, it stays out of the first build.
 
-### 🧩 2. Focus on Core Functionality
+### 3. Automate setup and deploys
 
-An MVP isn’t a full product — it’s a **testable concept**.  
-Every feature should either prove value or gather data.  
-If it doesn’t help validate the idea, it doesn’t make it into version one.
+Time spent configuring servers or hand-loading test records is time taken away from the product. My starter template automates four things out of the box:
 
-I tell clients:  
-> “We’re not building forever — we’re building for feedback.”
+- Docker configuration for local development and production builds
+- GitHub Actions deployment pipelines (covered in [Lesson 5](/courses/django-saas-foundations/lesson-05-django-ci-cd-pipeline-with-github-actions/))
+- Environment variable templates
+- Seed scripts for realistic dummy data
 
-### 🕹️ 3. Automate the Boring Stuff
+With those pieces already wired up, deploying from a laptop to a live URL takes a single `fly deploy` or a push to `main`.
 
-Every minute I save on setup is a minute I can spend refining UX.  
-So I automate:
+### 4. Design for clarity first
 
-- Docker setup  
-- Deployment pipelines  
-- Environment configuration  
-- Dummy data seeding  
+Early users need a layout they can understand right away so they can finish the main task without getting stuck. I use simple page structures, Tailwind CSS, daisyUI components, and clean typography to get to a presentable interface quickly.
 
-My scripts turn “it works on my machine” into “it’s live on production” in one command.
+Real usage shows you which screens need design polish far better than spending a week iterating on static mockups before anyone tries the product.
 
-### ⚡ 4. Design for Speed, Not Perfection
+### 5. Collect feedback as soon as the link is live
 
-MVP design is about clarity, not polish.  
-I use simple layouts, DaisyUI components, and modern typography.  
-If users understand the flow and can complete tasks, it’s a win.
+Once the prototype is running on a public URL, watch real people use it. Pay attention to where they hesitate, which steps take too many clicks, and what they ignore. Those observations decide what changes in the next iteration.
 
-Good design evolves from usage, not from a Dribbble mockup.
+## The 7-day build schedule
 
-### 📊 5. Validate Early and Iterate Fast
+### Day 1: Scope and starter setup
 
-Once the prototype is live, I immediately collect user feedback.  
-What’s confusing? What takes too long? What do they actually click?  
-That data drives the next iteration — not opinions.
+- Run a short kickoff call to lock down the single core user flow and cut nice-to-have features.
+- Clone the Django and Vue starter template.
+- Configure Docker and `fly.toml`, then run an initial `fly launch` and `fly deploy` (using the workflow from [Lesson 1](/courses/django-saas-foundations/lesson-01-getting-started-with-django-on-flyio/)).
 
-The faster I get real feedback, the sooner the product becomes something people want.
+Goal: a live skeleton app and working deployment pipeline by the end of day one.
 
-## 3️⃣ Steps: My 7-Day MVP Workflow
+### Day 2: Database and models
 
-Here’s exactly how I break down the process:
+- Connect PostgreSQL locally and on Fly.io.
+- Define Django models for the core objects (users, posts, events, or whatever records anchor the workflow) and run `python manage.py makemigrations` and `python manage.py migrate`.
+- Register the models in Django Admin so you can inspect and edit records during development.
 
-### **Day 1 — Scope and Setup**
+Goal: a stable schema that supports the main workflow.
 
-- Quick call to define core features.  
-- Initialize Django + Vue template.  
-- Create Docker + Fly.io configs.  
+### Day 3: API endpoints
 
-Goal: have the repo deployable by the end of day one.
+- Build REST endpoints with Django REST Framework (see [Lesson 2](/courses/django-saas-foundations/lesson-02-building-a-rest-api-with-django-and-drf/)).
+- Wire up JWT authentication with Djoser and SimpleJWT if the MVP requires user accounts (see [Lesson 3](/courses/django-saas-foundations/lesson-03-adding-authentication-with-djoser-and-simplejwt/)).
+- Test every endpoint and error case with `curl` or Postman.
 
-### **Day 2 — Database and Models**
+Goal: a working API serving and saving real data.
 
-- Set up PostgreSQL.  
-- Define models for core objects (users, posts, events, etc.).  
-- Create basic admin panel for internal testing.
+### Day 4: Frontend wiring
 
-Goal: data structure stable enough for the entire project.
+- Scaffold the Vue 3 views and components in Vite.
+- Connect the frontend to the Django API via `VITE_API_URL` (see [Lesson 4](/courses/django-saas-foundations/lesson-04-connecting-django-and-vuejs/)).
+- Add Vue Router and lightweight state management.
 
-### **Day 3 — API Endpoints**
+Goal: users can sign in and complete the main workflow against the real backend.
 
-- Build REST endpoints with Django Rest Framework.  
-- Add authentication if needed.  
-- Test endpoints in Postman or cURL.
+### Day 5: UI and styling
 
-Goal: working API that serves the core data.
+- Style the screens with Tailwind CSS and daisyUI.
+- Check responsive layouts on desktop and mobile viewports.
+- Clean up forms, loading states, and validation messages.
 
-### **Day 4 — Frontend Foundations**
+Goal: an interface clean enough to demo with confidence.
 
-- Scaffold Vue components.  
-- Connect to the API.  
-- Set up routing and simple state management.
+### Day 6: Staging, QA, and analytics
 
-Goal: users can interact with real data.
+- Deploy the complete build to Fly.io and verify environment variables and migrations.
+- Walk through every flow on staging and production to catch broken states or permission bugs.
+- Add basic analytics and ship fixes for anything that breaks under realistic data.
 
-### **Day 5 — UI and Styling**
+Goal: a stable demo URL ready to share with investors.
 
-- Add Tailwind + DaisyUI.  
-- Create responsive layouts.  
-- Polish forms and feedback messages.
+### Day 7: Feedback and final fixes
 
-Goal: it looks good enough to demo confidently.
+- Run a live test session with the client.
+- Write down every confusing label, slow screen, and UX snag.
+- Ship targeted fixes before demo day.
 
-### **Day 6 — Deploy and QA**
+Goal: a working MVP that holds up in a live demo.
 
-- Push to Fly.io.  
-- Test on staging and production environments.  
-- Fix bugs and add analytics.
+## Why speed matters at the prototype stage
 
-Goal: live demo link ready for investors.
+Most early-stage products stall because teams spend months building features before a single user touches the software. Starting from a Django and Vue template with automated deploys gets a focused version one in front of real users within a week. Once people are clicking through the app, you know what is worth building next.
 
-### **Day 7 — Feedback and Iteration**
+## Want to build an MVP fast?
 
-- Run a test session with the client.  
-- Note issues and UX friction points.  
-- Ship small fixes before demo day.
-
-Goal: functional MVP that feels real.
-
-## 4️⃣ The Big Idea: Ship Fast, Learn Faster
-
-Most founders don’t fail because they can’t build — they fail because they **build too slow.**  
-Perfectionism kills momentum.  
-Speed builds clarity.
-
-By combining a proven stack, automation, and focused goals, I can go from **idea → live app → feedback loop** in under a week.
-
-That’s the real MVP advantage.
-
-## 📞 Call to Action
-
-If you’ve got an idea you want to test — not next quarter, but this month — let’s build your MVP fast.  
-
-👉 [Schedule a 15-minute Zoom call](https://calendly.com/baileyburnsed/15min)  
-👉 or [Start your 30-day development plan now](https://baileyburnsed.dev/)
+If you have an idea you want tested this month, you can [schedule a 15-minute Zoom call](https://calendly.com/baileyburnsed/15min) or look at my [30-day development plan](/services/unlimited-dev/).
