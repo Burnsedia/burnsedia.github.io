@@ -1,4 +1,6 @@
 ---
+import { NEWSLETTER_CTA_LABEL, NEWSLETTER_DESCRIPTION, NEWSLETTER_NAME } from '../../consts';
+
 interface Props {
   placement: string;
   source: string;
@@ -9,12 +11,13 @@ interface Props {
 const {
   placement,
   source,
-  title = 'Get new posts in your inbox',
-  description = 'Weekly build notes, practical AI workflows, and lessons from shipping in public.',
+  title = `${NEWSLETTER_NAME} Newsletter`,
+  description = NEWSLETTER_DESCRIPTION,
 } = Astro.props as Props;
 ---
 
-<section class="rounded-2xl border border-base-content/10 bg-base-200 p-6" data-anim="reveal">
+<section class="rounded-box border border-base-content/10 hover:border-primary/50 transition bg-base-200 p-6" data-anim="reveal">
+  <p class="font-mono text-xs uppercase tracking-wider text-primary mb-2">1 Real Deployment Story / Week</p>
   <h3 class="text-xl font-bold">{title}</h3>
   <p class="mt-2 text-base-content/75 max-w-2xl">{description}</p>
   <div class="mt-4 flex flex-wrap gap-3">
@@ -26,7 +29,7 @@ const {
       data-track-placement={placement}
       data-track-label="newsletter-cta"
     >
-      Join the Newsletter
+      {NEWSLETTER_CTA_LABEL}
     </a>
     <a class="btn btn-ghost" href="/blog">
       Keep Reading
