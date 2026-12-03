@@ -1,10 +1,9 @@
 ---
-import { SITE_DESCRIPTION } from '../../consts';
-import { Typing } from '../typing';
+import HeroTyping from '../shared/HeroTyping.astro';
 import HeroLogo from '../shared/HeroLogo.astro';
 ---
 
-<div class="hero py-12 noise">
+<div class="hero py-12">
   <div class="hero-content flex-col lg:flex-row w-full">
     <div class="w-2/3 sm:w-full md:w-2/3 mask mask-hexagon ring ring-info ring-offset-4 ring-offset-info p-2 mt-5">
       <HeroLogo />
@@ -12,7 +11,11 @@ import HeroLogo from '../shared/HeroLogo.astro';
     <div class="">
       <div class="items-center px-3 ">
          <h1 class="text-2xl sm:text-6xl font-bold px-3">I build apps for:</h1>
-          <Typing client:load />
+          <HeroTyping
+            phrases={['Mobile', 'Web', 'AI', 'More']}
+            class="text-white text-4xl sm:text-6xl px-3"
+            loop={true}
+          />
       </div>
       <div class="px-3 py-6">
         <h2 class="text-2xl font-bold">Here's how it works:</h2>

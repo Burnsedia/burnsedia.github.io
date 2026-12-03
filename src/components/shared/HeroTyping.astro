@@ -39,8 +39,8 @@ const staticPhraseList = sanitizedPhrases.join(', ');
     data-hold={String(holdMs)}
     data-start-delay={String(startDelayMs)}
     data-loop={loop ? 'true' : 'false'}
-    class="inline-block align-baseline"
-    style={`min-width: ${maxChars + 1}ch;`}
+    class="inline sm:inline-block align-baseline max-w-full break-words"
+    style={`min-width: min(${maxChars + 1}ch, 100%);`}
   >{firstPhrase}</span>
   <noscript><span>{staticPhraseList}</span></noscript>
   {suffix && <span> {suffix}</span>}
