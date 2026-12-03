@@ -1,8 +1,7 @@
-const CACHE_NAME = 'projects-pwa-v1';
+const CACHE_NAME = 'baileyburnsed-v2';
 const urlsToCache = [
-  '/projects/',
+  '/',
   '/CyberPunkLogo2.jpg',
-  // Add other assets as needed
 ];
 
 self.addEventListener('install', (event) => {

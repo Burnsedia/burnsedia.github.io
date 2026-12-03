@@ -1,0 +1,100 @@
+{
+  "username": "Burnsedia",
+  "profileUrl": "https://github.com/Burnsedia",
+  "fetchedAt": "2026-12-03T05:43:26.834Z",
+  "publicRepos": 47,
+  "originalRepos": 32,
+  "totalStars": 61,
+  "totalForks": 6,
+  "followers": 162,
+  "createdAt": "2017-10-26T19:35:00Z",
+  "yearsOnGithub": 9,
+  "topLanguages": [
+    {
+      "language": "Python",
+      "count": 5
+    },
+    {
+      "language": "GDScript",
+      "count": 4
+    },
+    {
+      "language": "Rust",
+      "count": 3
+    },
+    {
+      "language": "Dart",
+      "count": 3
+    },
+    {
+      "language": "Shell",
+      "count": 2
+    },
+    {
+      "language": "JavaScript",
+      "count": 2
+    }
+  ],
+  "topRepos": [
+    {
+      "name": "The-Hive",
+      "description": "PC and Mobile 4x Space RTS/FPS Sim Game",
+      "htmlUrl": "https://github.com/Burnsedia/The-Hive",
+      "homepage": "",
+      "stars": 17,
+      "forks": 5,
+      "language": "Rust",
+      "pushedAt": "2022-10-14T04:18:19Z"
+    },
+    {
+      "name": "sherlock-mcp",
+      "description": "Sherlock MCP Server: Find truth and counter propaganda through ethical OSINT. FastMCP integration for social media username searches across 400+ platforms using Model Context Protocol. Empowering investigators, journalists, and AI assistants with transparent, verifiable tools.",
+      "htmlUrl": "https://github.com/Burnsedia/sherlock-mcp",
+      "homepage": "",
+      "stars": 8,
+      "forks": 1,
+      "language": "Python",
+      "pushedAt": "2026-02-03T01:31:03Z"
+    },
+    {
+      "name": "Django-Agent",
+      "description": "Django AI Agent Suite for Indie Hackers",
+      "htmlUrl": "https://github.com/Burnsedia/Django-Agent",
+      "homepage": "https://baileyburnsed.dev/service/",
+      "stars": 5,
+      "forks": 0,
+      "language": "Shell",
+      "pushedAt": "2026-03-26T03:43:59Z"
+    },
+    {
+      "name": "Distory-all",
+      "description": "Tower Definces space mobile game",
+      "htmlUrl": "https://github.com/Burnsedia/Distory-all",
+      "homepage": "",
+      "stars": 2,
+      "forks": 0,
+      "language": "GDScript",
+      "pushedAt": "2026-11-11T00:50:39Z"
+    },
+    {
+      "name": "boomerbill",
+      "description": "tracking unpaid labor for boomer family ",
+      "htmlUrl": "https://github.com/Burnsedia/boomerbill",
+      "homepage": "",
+      "stars": 2,
+      "forks": 0,
+      "language": "TypeScript",
+      "pushedAt": "2026-11-09T02:45:41Z"
+    },
+    {
+      "name": "Livelocd",
+      "description": "Real Time Location Demon for websockts",
+      "htmlUrl": "https://github.com/Burnsedia/Livelocd",
+      "homepage": "",
+      "stars": 2,
+      "forks": 0,
+      "language": "Rust",
+      "pushedAt": "2026-10-23T00:16:27Z"
+    }
+  ]
+}

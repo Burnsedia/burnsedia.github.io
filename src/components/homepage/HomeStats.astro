@@ -1,48 +1,59 @@
 ---
+import { getGitHubStats } from '../../utils/githubStats';
+
+const gh = await getGitHubStats();
+const syncedDate = gh.fetchedAt ? gh.fetchedAt.slice(0, 10) : '';
+
 const stats = [
   { label: 'Client projects shipped', value: 100, suffix: '%' },
-  { label: 'MVP speed (pre-AI)', value: 14, prefix: '~', suffix: ' days' },
-  { label: 'MVP speed (with AI)', value: 1, prefix: '~', suffix: ' day' },
-  { label: 'Public repos maintained', value: 95, suffix: '+' },
+  { label: 'Public GitHub repos', value: gh.publicRepos },
+  { label: 'GitHub stars earned', value: gh.totalStars },
+  { label: 'GitHub followers', value: gh.followers },
+  { label: 'Years shipping on GitHub', value: gh.yearsOnGithub, suffix: '+' },
   { label: 'PyATL co-organizer since', value: 2023 },
-  { label: 'PyATL meetup cadence', valueText: 'Monthly' },
 ];
 ---
-<section class="w-full py-16 md:py-20 noise">
+<section class="w-full py-16 md:py-20">
   <div class="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8">
     <h2 class="text-3xl sm:text-4xl font-bold mb-4">
       Building in public
     </h2>
     <p class="text-lg text-base-content/70 mb-12 max-w-2xl">
-      Stats, not slogans. Real delivery and community work.
+      Stats, not slogans. Live GitHub source-of-truth metrics and real delivery.
     </p>
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mb-8">
       {stats.map(stat => (
         <article
           data-stat-card
-          class="rounded-box border border-base-content/10 bg-base-100/5 p-4 opacity-0 translate-y-2 transition duration-300 ease-out"
+          class="rounded-box border border-primary/40 bg-base-100/5 p-4 opacity-0 translate-y-2 transition duration-300 ease-out"
         >
           <p class="text-sm text-base-content/60">
             {stat.label}
           </p>
-          {typeof stat.value === 'number' ? (
-            <p
-              class="text-primary text-xl sm:text-2xl font-bold mt-2 tabular-nums"
-              data-stat-value
-              data-count-to={String(stat.value)}
-              data-prefix={stat.prefix ?? ''}
-              data-suffix={stat.suffix ?? ''}
-            >
-              {`${stat.prefix ?? ''}${stat.value}${stat.suffix ?? ''}`}
-            </p>
-          ) : (
-            <p class="text-primary text-xl sm:text-2xl font-bold mt-2 tabular-nums">{stat.valueText}</p>
-          )}
+          <p
+            class="text-primary text-xl sm:text-2xl font-bold mt-2 tabular-nums"
+            data-stat-value
+            data-count-to={String(stat.value)}
+            data-prefix=""
+            data-suffix={stat.suffix ?? ''}
+          >
+            {`${stat.value}${stat.suffix ?? ''}`}
+          </p>
         </article>
       ))}
     </div>
+    {gh.topLanguages.length > 0 && (
+      <div class="flex flex-wrap items-center gap-2 mb-6">
+        <span class="text-xs font-mono uppercase tracking-wider text-base-content/60 mr-1">Top stacks:</span>
+        {gh.topLanguages.map((item) => (
+          <span class="badge badge-outline badge-primary badge-sm font-mono">
+            {item.language} ({item.count})
+          </span>
+        ))}
+      </div>
+    )}
     <p class="text-xs text-base-content/60 mb-12">
-      * MVP speed reflects typical time to first shippable version. Final delivery time varies by scope.
+      GitHub metrics synced from <a href={gh.profileUrl} target="_blank" rel="noopener noreferrer" class="link link-accent">@{gh.username}</a>{syncedDate ? ` on ${syncedDate}` : ''} ({gh.originalRepos} original non-fork repos).
     </p>
     <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 border-t border-base-content/10 pt-8">
       <p class="text-base-content/60 max-w-xl">
