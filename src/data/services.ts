@@ -27,6 +27,8 @@ export interface Service {
   ctaType: 'stripe' | 'intro';
   showAgentLogos?: boolean;
   pricingTiers?: ServicePricingTier[];
+  workflowExamples?: { title: string; detail: string }[];
+  processSteps?: { step: string; title: string; detail: string }[];
   featuresHeading: string;
   features: string[];
   deliverablesHeading: string;
@@ -104,21 +106,21 @@ export const services: Service[] = [
   {
     id: 'ironsource-audit',
     title: 'IronSource Code Quality & Security Audit',
-    eyebrow: '48-72 HR TURNAROUND • FLAT FEE',
+    eyebrow: '48-72 HR TURNAROUND • 3 FLAT TIERS',
     command: '> ironsource --scan --deep --turnaround=72h',
     description:
-      'Line-by-line code quality, security, auth, and infrastructure review for AI-built or fragile apps before launch. Includes a Loom walkthrough and fix plan.',
+      'Line-by-line code quality, security, auth, and infrastructure review for AI-built or fragile apps before launch. Starts at $750 with a Loom walkthrough and fix plan.',
     longDescription:
-      'You shipped fast with AI tools, a contractor, or a weekend sprint, and real users or payments are about to hit the app. Before a leaked API key, broken auth rule, or silent database bug breaks your launch, I read the repo line by line and send you a concrete fix plan in 48 to 72 hours.',
-    price: '$750 to $1,500',
-    priceNote: 'Flat fee • Async delivery in 48-72 hours',
+      'You shipped fast with AI tools, a contractor, or a weekend sprint, and real users or payments are about to hit the app. Before a leaked API key, broken auth rule, or silent database bug breaks your launch, I read the repo line by line and deliver a concrete fix plan (or fix every P0 bug directly).',
+    price: 'From $750',
+    priceNote: '3 flat tiers • Async delivery in 48 hours to 5 days',
     ctaLabel: 'Request IronSource Audit',
     ctaType: 'intro',
     pricingTiers: [
       {
-        name: 'MVP Audit',
+        name: 'MVP Security Audit',
         price: '$750',
-        cadence: 'one-time flat fee',
+        cadence: 'one-time • 48 hr turnaround',
         summary: 'For single-repo apps, AI-generated MVPs, and early launches that need a fast security and architecture check.',
         includes: [
           'Full line-by-line review of 1 repository',
@@ -131,8 +133,8 @@ export const services: Service[] = [
       {
         name: 'Full-Stack + Infra Audit',
         price: '$1,500',
-        cadence: 'one-time flat fee',
-        badge: 'Most Thorough',
+        cadence: 'one-time • 72 hr turnaround',
+        badge: 'Most Popular',
         featured: true,
         summary: 'For production apps with separate frontend, backend, database, and cloud or Docker deployment configs.',
         includes: [
@@ -142,6 +144,36 @@ export const services: Service[] = [
           '20-minute Loom walkthrough + prioritized fix roadmap',
         ],
         ctaLabel: 'Book $1,500 Audit',
+      },
+      {
+        name: 'Audit + P0 Fix Sprint',
+        price: '$2,500',
+        cadence: 'one-time • 5 business days',
+        summary: 'Complete audit plus tested pull requests fixing every P0 security, auth, and billing bug I uncover.',
+        includes: [
+          'Everything in the Full-Stack + Infra Audit',
+          'Direct PRs patching all P0 security, auth, and webhook issues',
+          'Regression test coverage added for every critical fix',
+          'Final verification Loom + 100% credit toward Month 1 dev',
+        ],
+        ctaLabel: 'Book $2,500 Audit + Fixes',
+      },
+    ],
+    processSteps: [
+      {
+        step: 'Step 01',
+        title: 'Async Brief & Repo Access',
+        detail: 'Grant read-only GitHub access (or PR access for Tier 3) and send a short note on your launch timeline and top worries.',
+      },
+      {
+        step: 'Step 02',
+        title: 'Line-by-Line Teardown',
+        detail: 'I inspect auth paths, API keys, billing logic, database queries, and deployment configs directly in the code.',
+      },
+      {
+        step: 'Step 03',
+        title: 'Report, Loom & Fixes',
+        detail: 'You get the prioritized P0/P1/P2 report, plain-English Loom walkthrough, and patched PRs on Tier 3.',
       },
     ],
     featuresHeading: 'What gets audited (line by line)',
@@ -169,26 +201,26 @@ export const services: Service[] = [
       {
         question: 'How fast is the turnaround?',
         answer:
-          '48 to 72 hours from repo access and written brief. Everything is delivered async as a written report and Loom video.',
+          '48 hours for the MVP Audit, 72 hours for Full-Stack + Infra, and 5 business days when you include the P0 Fix Sprint. Everything is delivered async.',
       },
       {
         question: 'Do you fix the bugs during the audit?',
         answer:
-          'The audit gives you the full diagnosis and prioritized fix plan. If you want me to implement the fixes, 100% of the audit fee credits toward Month 1 of Unlimited Dev.',
+          'Tiers 1 and 2 deliver the full diagnosis and fix roadmap. Tier 3 ($2,500) includes tested PRs fixing every P0 issue directly, or you can credit any audit toward Month 1 of Unlimited Dev.',
       },
     ],
   },
   {
     id: 'ai-agent-setup',
     title: 'Production AI Agent Setup (Hermes & OpenClaw)',
-    eyebrow: 'PRIVATE VPS • YOU OWN THE STACK',
+    eyebrow: 'PRIVATE VPS • 3 FLAT TIERS • 30-DAY WARRANTY',
     command: '> deploy --agent=hermes,openclaw --host=private-vps --spend-cap=strict',
     description:
       'Hardened 24/7 private AI agent setup running Hermes or OpenClaw on your own VPS, with Docker, isolated secrets, hard API spend caps, and live workflows.',
     longDescription:
-      'Stop paying $500 to $1,200/month for fragile SaaS automation wrappers or running untrusted agents with root access on your laptop. I deploy a hardened 24/7 Hermes or OpenClaw stack on your own Linux VPS with Docker isolation, hard API spend caps, and monitoring.',
+      'Stop paying $500 to $1,200/month for fragile SaaS automation wrappers or running untrusted agents with root access on your laptop. I deploy a hardened 24/7 Hermes or OpenClaw stack on your own Linux VPS with Docker isolation, hard API spend caps, real workflows, and a 30-day config warranty.',
     price: 'From $1,500',
-    priceNote: '3 clear tiers • Optional monthly upkeep',
+    priceNote: '3 flat tiers • Live in 3 to 5 business days',
     ctaLabel: 'Book AI Agent Setup',
     ctaType: 'intro',
     showAgentLogos: true,
@@ -196,43 +228,74 @@ export const services: Service[] = [
       {
         name: 'Starter VPS Setup',
         price: '$1,500',
-        cadence: 'one-time setup',
+        cadence: 'one-time • 3 business days',
         summary: 'Get one hardened Hermes or OpenClaw agent running 24/7 on infrastructure you own.',
         includes: [
           'Hardened Linux VPS (Hetzner, Fly.io, or DigitalOcean) with Docker, TLS, and firewall',
           'Hermes Agent or OpenClaw runtime configured with isolated secrets',
           'Hard LLM/API spend caps and usage alerts before go-live',
-          '1 live production workflow + written runbook and Loom handoff',
+          '1 live production workflow + runbook, Loom handoff, and 30-day warranty',
         ],
         ctaLabel: 'Start with Starter ($1,500)',
       },
       {
         name: 'Production Multi-Workflow',
         price: '$2,500',
-        cadence: 'one-time setup',
+        cadence: 'one-time • 5 business days',
         badge: 'Most Popular',
         featured: true,
         summary: 'Full private agent stack wired into your real team tools, monitoring, and automated workflows.',
         includes: [
           'Everything in Starter VPS Setup (Hermes, OpenClaw, or both)',
-          'Up to 3 production workflows (GitHub, inbox triage, CRM, digests, or MCP tools)',
+          'Up to 3 live workflows (inbox triage, GitHub/devlogs, CRM leads, or MCP tools)',
           'Automated backups, healthchecks, log rotation, and failure alerts',
-          'Clean Docker Compose + CI repo handoff so you own every file',
+          'Clean Docker Compose + CI repo handoff + 30-day bug and config warranty',
         ],
         ctaLabel: 'Book Production Stack ($2,500)',
       },
       {
         name: 'Managed Upkeep',
-        price: '$500 to $1,000',
-        cadence: 'per month (optional)',
-        summary: 'Optional ongoing maintenance if you want me to keep your agents updated and add new skills each month.',
+        price: '$750',
+        cadence: 'per month (optional, cancel anytime)',
+        summary: 'Flat monthly maintenance if you want me to keep your agents updated and ship new skills every month.',
         includes: [
           'Runtime security updates for Hermes and OpenClaw',
           'Prompt, skill, and workflow tuning as models change',
-          'New workflow or MCP tool additions each month',
-          'Cancel anytime with zero lock-in',
+          '1 new workflow or custom MCP tool integration every month',
+          'Uptime and spend monitoring with zero lock-in',
         ],
-        ctaLabel: 'Add Managed Upkeep',
+        ctaLabel: 'Add Managed Upkeep ($750/mo)',
+      },
+    ],
+    workflowExamples: [
+      {
+        title: 'Morning Inbox & Slack Triage',
+        detail: 'Classifies urgent client emails, drafts replies, and sends a clean daily digest before you open your laptop.',
+      },
+      {
+        title: 'PR-to-Devlog & Release Notes',
+        detail: 'Reads merged GitHub commits and drafts accurate release notes, blog devlogs, or social updates automatically.',
+      },
+      {
+        title: 'Overnight Lead Qualification',
+        detail: 'Enriches inbound leads, checks fit against your criteria, and drops structured summaries into your CRM or Trello.',
+      },
+    ],
+    processSteps: [
+      {
+        step: 'Step 01',
+        title: 'Pick Runtime & Workflows',
+        detail: 'Choose Hermes Agent, OpenClaw, or both, plus the 1 to 3 workflows you want automated first.',
+      },
+      {
+        step: 'Step 02',
+        title: 'Hardened VPS Deployment',
+        detail: 'I provision Docker containers, TLS, firewall rules, isolated secrets, and strict API spend limits on your own server.',
+      },
+      {
+        step: 'Step 03',
+        title: 'Live Handoff & 30-Day Warranty',
+        detail: 'You get the live 24/7 stack, full Docker Compose repo, operations runbook, Loom walkthrough, and 30 days of config support.',
       },
     ],
     featuresHeading: 'Built like real production infrastructure',
