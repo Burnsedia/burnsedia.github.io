@@ -3,47 +3,110 @@ import { getGitHubStats } from '../../utils/githubStats';
 
 const gh = await getGitHubStats();
 const syncedDate = gh.fetchedAt ? gh.fetchedAt.slice(0, 10) : '';
+const totalContributions = gh.contributions?.totalContributions ?? 0;
+const days = gh.contributions?.days ?? [];
 
-const stats = [
-  { label: 'Client projects shipped', value: 100, suffix: '%' },
-  { label: 'Public GitHub repos', value: gh.publicRepos },
-  { label: 'GitHub stars earned', value: gh.totalStars },
-  { label: 'GitHub followers', value: gh.followers },
-  { label: 'Years shipping on GitHub', value: gh.yearsOnGithub, suffix: '+' },
-  { label: 'PyATL co-organizer since', value: 2023 },
+const clientProofStats = [
+  {
+    value: '99.4%',
+    label: 'Cloud Cost Cut',
+    detail: 'Migrated production client infra from $1,220/mo down to $6.99/mo.',
+    accent: 'text-success',
+  },
+  {
+    value: '1 Day',
+    label: 'Working MVP Build',
+    detail: 'Built the initial boomerbill MVP in ~13 hours of coding, and full Django + Vue client MVPs in 7 days.',
+    accent: 'text-secondary',
+  },
+  {
+    value: totalContributions > 0 ? totalContributions.toLocaleString() : `${gh.publicRepos}+`,
+    label: 'GitHub Contributions (12 mo)',
+    detail: `${gh.yearsOnGithub}+ years shipping • ${gh.originalRepos} original repos • PyATL co-organizer.`,
+    accent: 'text-primary',
+  },
 ];
+
+const levelClasses: Record<number, string> = {
+  0: 'bg-base-300/70',
+  1: 'bg-primary/25',
+  2: 'bg-primary/50',
+  3: 'bg-primary/75',
+  4: 'bg-primary shadow-[0_0_8px] shadow-primary/60',
+};
 ---
+
 <section class="w-full py-16 md:py-20">
-  <div class="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8">
-    <h2 class="text-3xl sm:text-4xl font-bold mb-4">
-      Building in public
+  <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">
+      Proof of work
     </h2>
-    <p class="text-lg text-base-content/70 mb-12 max-w-2xl">
-      Stats, not slogans. Live GitHub source-of-truth metrics and real delivery.
+    <p class="text-lg text-base-content/70 mb-10 max-w-2xl">
+      Real client numbers and my last 12 months of GitHub commits.
     </p>
-    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mb-8">
-      {stats.map(stat => (
-        <article
-          data-stat-card
-          class="rounded-box border border-primary/40 bg-base-200 p-4 opacity-0 translate-y-2 transition duration-300 ease-out"
-        >
-          <p class="text-sm text-base-content/60">
-            {stat.label}
-          </p>
-          <p
-            class="text-primary text-xl sm:text-2xl font-bold mt-2 tabular-nums"
-            data-stat-value
-            data-count-to={String(stat.value)}
-            data-prefix=""
-            data-suffix={stat.suffix ?? ''}
-          >
-            {`${stat.value}${stat.suffix ?? ''}`}
-          </p>
+
+    <!-- High-Impact Client Proof Cards -->
+    <div class="grid gap-5 md:grid-cols-3 mb-8">
+      {clientProofStats.map((stat) => (
+        <article class="card bg-base-200 border border-base-content/10">
+          <div class="card-body p-6 gap-2">
+            <p class={`font-mono text-3xl sm:text-4xl font-bold tabular-nums ${stat.accent}`}>
+              {stat.value}
+            </p>
+            <h3 class="font-bold text-base text-base-content">{stat.label}</h3>
+            <p class="text-sm text-base-content/70 leading-relaxed">{stat.detail}</p>
+          </div>
         </article>
       ))}
     </div>
+
+    <!-- Live 52-Week Synthwave GitHub Contribution Heatmap -->
+    {days.length > 0 && (
+      <div class="card bg-base-200 border border-base-content/10 mb-8">
+        <div class="card-body p-5 sm:p-6 gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+            <span class="text-base-content/90">
+              <strong class="text-primary">{totalContributions.toLocaleString()}</strong> contributions in the last year on{' '}
+              <a href={gh.profileUrl} target="_blank" rel="noopener noreferrer" class="link link-secondary">
+                @{gh.username}
+              </a>
+            </span>
+            <div class="flex items-center gap-1.5 text-base-content/60">
+              <span>Less</span>
+              {[0, 1, 2, 3, 4].map((lvl) => (
+                <span class={`inline-block w-3 h-3 rounded-[2px] ${levelClasses[lvl]}`} aria-hidden="true" />
+              ))}
+              <span>More</span>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto pb-2">
+            <div
+              class="inline-grid grid-flow-col grid-rows-7 gap-1 min-w-max"
+              role="img"
+              aria-label={`${totalContributions} GitHub contributions over the last year for ${gh.username}`}
+            >
+              {days.map((day) => (
+                <span
+                  class={`w-3 h-3 rounded-[2px] transition-transform hover:scale-125 ${levelClasses[day.level] ?? levelClasses[0]}`}
+                  title={`${day.count} contribution${day.count === 1 ? '' : 's'} on ${day.date}`}
+                />
+              ))}
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-base-content/10 text-xs font-mono text-base-content/60">
+            <span>
+              {gh.publicRepos} public repos ({gh.originalRepos} original) • {gh.totalStars} stars • {gh.followers} followers
+            </span>
+            {syncedDate && <span>Synced {syncedDate}</span>}
+          </div>
+        </div>
+      </div>
+    )}
+
     {gh.topLanguages.length > 0 && (
-      <div class="flex flex-wrap items-center gap-2 mb-6">
+      <div class="flex flex-wrap items-center gap-2 mb-8">
         <span class="text-xs font-mono uppercase tracking-wider text-base-content/60 mr-1">Top stacks:</span>
         {gh.topLanguages.map((item) => (
           <span class="badge badge-outline badge-primary badge-sm font-mono">
@@ -52,102 +115,23 @@ const stats = [
         ))}
       </div>
     )}
-    <p class="text-xs text-base-content/60 mb-12">
-      GitHub metrics synced from <a href={gh.profileUrl} target="_blank" rel="noopener noreferrer" class="link link-accent">@{gh.username}</a>{syncedDate ? ` on ${syncedDate}` : ''} ({gh.originalRepos} original non-fork repos).
-    </p>
+
     <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 border-t border-base-content/10 pt-8">
-      <p class="text-base-content/60 max-w-xl">
-        Most of this work is open source and built in public. If it helps you,
-        support keeps it shipping.
+      <p class="text-base-content/65 max-w-xl">
+        Most of this work is open source and built in public. If it helps you, support keeps it shipping.
       </p>
-      <a href="https://github.com/sponsors/Burnsedia" class="btn btn-outline btn-accent" target="_blank" rel="noopener noreferrer" data-track-event="github_sponsor_click" data-track-source="home" data-track-placement="home_stats_github_sponsor" data-track-label="github-sponsor">Support the Builds</a>
+      <a
+        href="https://github.com/sponsors/Burnsedia"
+        class="btn btn-outline btn-accent"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-track-event="github_sponsor_click"
+        data-track-source="home"
+        data-track-placement="home_stats_github_sponsor"
+        data-track-label="github-sponsor"
+      >
+        Support the Builds
+      </a>
     </div>
   </div>
 </section>
-
-<script is:inline>
-  (() => {
-    const setupStatsAnimation = () => {
-      const cards = Array.from(document.querySelectorAll('[data-stat-card]'));
-      if (!cards.length) {
-        return;
-      }
-
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      const revealCard = (card, delay = 0) => {
-        window.setTimeout(() => {
-          card.classList.remove('opacity-0', 'translate-y-2');
-        }, delay);
-      };
-
-      const animateValue = (node) => {
-        if (!(node instanceof HTMLElement) || node.dataset.animated === 'true') {
-          return;
-        }
-
-        const target = Number(node.dataset.countTo ?? '0');
-        const prefix = node.dataset.prefix ?? '';
-        const suffix = node.dataset.suffix ?? '';
-
-        if (reduceMotion || !Number.isFinite(target)) {
-          node.textContent = `${prefix}${target}${suffix}`;
-          node.dataset.animated = 'true';
-          return;
-        }
-
-        const duration = target >= 1000 ? 1400 : 1000;
-        const start = performance.now();
-
-        const frame = (now) => {
-          const progress = Math.min((now - start) / duration, 1);
-          const eased = 1 - Math.pow(1 - progress, 3);
-          const current = Math.round(target * eased);
-          node.textContent = `${prefix}${current}${suffix}`;
-
-          if (progress < 1) {
-            window.requestAnimationFrame(frame);
-          } else {
-            node.dataset.animated = 'true';
-          }
-        };
-
-        window.requestAnimationFrame(frame);
-      };
-
-      if (reduceMotion) {
-        cards.forEach((card) => {
-          revealCard(card);
-          card.querySelectorAll('[data-stat-value]').forEach((node) => animateValue(node));
-        });
-        return;
-      }
-
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry, index) => {
-            if (!entry.isIntersecting) {
-              return;
-            }
-
-            const card = entry.target;
-            revealCard(card, index * 70);
-            card.querySelectorAll('[data-stat-value]').forEach((node) => animateValue(node));
-            observer.unobserve(card);
-          });
-        },
-        { threshold: 0.35 }
-      );
-
-      cards.forEach((card) => observer.observe(card));
-    };
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', setupStatsAnimation, { once: true });
-    } else {
-      setupStatsAnimation();
-    }
-
-    document.addEventListener('astro:page-load', setupStatsAnimation);
-  })();
-</script>
