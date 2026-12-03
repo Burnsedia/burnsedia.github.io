@@ -83,14 +83,16 @@ const tagsItemListSchema = {
     </div>
   </PageHeader>
 
-  <section class="mx-auto w-full max-w-5xl px-4 pb-12">
-    <div class="flex flex-wrap gap-2">
-      {tags.map((tag) => (
-        <a class="badge badge-outline badge-sm hover:badge-primary" href={`/tags/${tag.slug}/`}>
-          {tag.label}
-          <span class="badge badge-neutral badge-xs">{tag.count}</span>
-        </a>
-      ))}
+  <section class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 pb-16">
+    <div class="rounded-box border border-base-content/10 bg-base-200 p-6 sm:p-8">
+      <div class="flex flex-wrap gap-2.5">
+        {tags.map((tag) => (
+          <a class="badge badge-outline badge-md hover:badge-primary gap-1.5 py-3 px-3 font-mono transition" href={`/tags/${tag.slug}/`}>
+            <span>{tag.label}</span>
+            <span class="text-xs opacity-60">{tag.count}</span>
+          </a>
+        ))}
+      </div>
     </div>
   </section>
 </BaseLayout>
