@@ -1,118 +1,60 @@
 ---
-title: "Multi-Tenant SaaS with django-tenants (Don’t Reinvent the Wheel)"
-description: "A production-ready guide to building a multi-tenant Django app using the battle-tested django-tenants library: schemas, domains, middleware, and deploy notes."
+title: "Lesson 6: Multi-Tenant SaaS with django-tenants"
+description: "Build a multi-tenant Django app with django-tenants using PostgreSQL schemas, subdomain routing, tenant-scoped JWT auth, and Fly.io deploy settings."
 seoTitle: "Build Multi-Tenant SaaS in Django with django-tenants"
-seoDescription: "Production-ready multi-tenant Django setup using django-tenants with PostgreSQL schemas, domain routing, and migration patterns."
+seoDescription: "Step-by-step multi-tenant Django guide covering django-tenants, PostgreSQL schemas, subdomain routing, tenant-bound SimpleJWT auth, and Fly.io setup."
 pubDate: "2025-10-24"
-tags: ["Django", "SaaS", "Multi-tenant", "django-tenants", "PostgreSQL", "Fly.io"]
+lesson: 6
+tags: ["django", "saas", "multi-tenant", "django-tenants", "postgresql", "fly.io"]
 heroImage: "/CyberPunkLogo2.jpg"
 faq:
   - question: "Is django-tenants better than custom tenant middleware?"
-    answer: "For most teams, yes. It gives you proven schema and routing patterns without rebuilding fragile tenant logic."
+    answer: "For most teams, yes. It handles PostgreSQL schema creation, request-level schema switching, and schema-aware migrations so you do not have to maintain fragile routing code yourself."
   - question: "Can I run multi-tenant Django on one PostgreSQL database?"
-    answer: "Yes. django-tenants uses one database with isolated schemas per tenant."
-  - question: "What breaks most often in multi-tenant setups?"
-    answer: "Migration order, domain routing mistakes, and shared/public schema assumptions are the most common failure points."
+    answer: "Yes. django-tenants stores shared tables in the public schema and creates a separate PostgreSQL schema for each customer inside the same database."
+  - question: "What breaks most often in multi-tenant Django setups?"
+    answer: "Running standard migrate instead of migrate_schemas, forgetting to create the public tenant row, sharing auth tables by mistake, and accepting JWT tokens across subdomains are the most common failure points."
 ---
 
-# Multi-Tenant SaaS with `django-tenants` (Don’t Reinvent the Wheel)
+Hand-rolling multi-tenant middleware, custom queryset filters, and manual schema switching is a fast way to ship a cross-tenant data leak. `django-tenants` already solves the hard plumbing on top of PostgreSQL: one database, a `public` schema for shared records, an isolated schema for each customer, and automatic subdomain routing.
 
-You don’t need to hand-roll tenant middleware, routers, and schema switching.  
-**`django-tenants`** gives you a proven pattern: one **PostgreSQL database**, multiple **schemas** (one per tenant), a **public** schema for shared stuff, and automatic **subdomain** routing.
+This lesson wires `django-tenants` into the stack from the earlier lessons: [Django REST Framework](/courses/django-saas-foundations/lesson-02-building-a-rest-api-with-django-and-drf/), [Djoser with SimpleJWT](/courses/django-saas-foundations/lesson-03-adding-authentication-with-djoser-and-simplejwt/), [Vue 3](/courses/django-saas-foundations/lesson-04-connecting-django-and-vuejs/), and [Fly.io](/courses/django-saas-foundations/lesson-01-getting-started-with-django-on-flyio/). PostgreSQL is required because `django-tenants` relies on PostgreSQL schemas and `search_path`.
 
-This guide shows a clean, production-ready setup that plays nicely with the stack from the earlier posts (DRF, Djoser + SimpleJWT, Vue).
+## What you will build
 
-> We’ll use **`django-tenants`** (the maintained successor to older libs). PostgreSQL is required.
+- A `public` schema holding tenant records, domains, and global admin access
+- An isolated PostgreSQL schema per customer with its own user and app tables
+- Subdomain routing that maps `acme.yourapp.com` to the `acme` schema
+- Management commands to provision tenants and migrate schemas safely
+- Tenant-bound SimpleJWT authentication that rejects tokens replayed across subdomains
 
-## 🧩 What You’ll Build
+## Install django-tenants and create the tenancy app
 
-- A **public** schema (marketing site, auth entry, global config)
-- A **tenant** schema per customer (their data, models)
-- Subdomain routing like `acme.yourapp.com` → Acme’s schema
-- Commands to create tenants, run migrations per schema
-- JWT auth that works per tenant domain
-
-## 0) Install & Enable
+Install `django-tenants` along with a PostgreSQL adapter if it is not already in your environment:
 
 ```bash
-pip install django-tenants
+pip install django-tenants psycopg2-binary
 ```
 
-`settings.py` — add apps **in this order**:
-
-```python
-INSTALLED_APPS = [
-    # django-tenants must come BEFORE django.contrib.contenttypes
-    "django_tenants",
-
-    # Django core
-    "django.contrib.contenttypes",
-    "django.contrib.auth",
-    "django.contrib.sessions",
-    "django.contrib.admin",
-    "django.contrib.messages",
-    "django.contrib.staticfiles",
-
-    # Your shared/tenant apps below...
-    "rest_framework",
-    "djoser",
-    "rest_framework_simplejwt",
-    # your apps...
-]
-```
-
-Database (PostgreSQL only):
-
-```python
-DATABASES = {
-    "default": {
-        "ENGINE": "django_tenants.postgresql_backend",  # IMPORTANT
-        "NAME": "yourdb",
-        "USER": "youruser",
-        "PASSWORD": "yourpass",
-        "HOST": "localhost",
-        "PORT": "5432",
-    }
-}
-```
-
-Tenant router and middleware:
-
-```python
-DATABASE_ROUTERS = ("django_tenants.routers.TenantSyncRouter",)
-
-MIDDLEWARE = [
-    "django_tenants.middleware.main.TenantMainMiddleware",  # must be near top
-    "django.middleware.security.SecurityMiddleware",
-    "django.contrib.sessions.middleware.SessionMiddleware",
-    "django.middleware.common.CommonMiddleware",
-    "django.middleware.csrf.CsrfViewMiddleware",
-    "django.contrib.auth.middleware.AuthenticationMiddleware",
-    "django.contrib.messages.middleware.MessageMiddleware",
-]
-```
-
-## 1) Declare Your Tenant & Domain Models
-
-Create an app, e.g. `tenancy`:
+Create an app to hold your tenant and domain models:
 
 ```bash
 python manage.py startapp tenancy
 ```
 
-`tenancy/models.py`:
+In `tenancy/models.py`, subclass `TenantMixin` and `DomainMixin`:
 
 ```python
 from django.db import models
-from django_tenants.models import TenantMixin, DomainMixin
+from django_tenants.models import DomainMixin, TenantMixin
+
 
 class Client(TenantMixin):
-    # Required by django-tenants
     name = models.CharField(max_length=255)
     paid_until = models.DateField(null=True, blank=True)
     on_trial = models.BooleanField(default=True)
 
-    # auto_create_schema ensures migrations create this tenant's schema
+    # Automatically create and migrate the tenant schema on save()
     auto_create_schema = True
 
     def __str__(self):
@@ -120,137 +62,242 @@ class Client(TenantMixin):
 
 
 class Domain(DomainMixin):
-    # domain = 'acme.yourapp.com' (provided by DomainMixin)
     pass
 ```
 
-Add the app:
+`TenantMixin` adds the `schema_name` field, and `DomainMixin` adds `domain`, `tenant`, and `is_primary`.
+
+Register both models in `tenancy/admin.py` using `TenantAdminMixin` so saving or deleting a `Client` in Django Admin does not trip cross-schema database checks:
 
 ```python
-INSTALLED_APPS += ["tenancy"]
+from django.contrib import admin
+from django_tenants.admin import TenantAdminMixin
+from .models import Client, Domain
+
+
+@admin.register(Client)
+class ClientAdmin(TenantAdminMixin, admin.ModelAdmin):
+    list_display = ("name", "schema_name", "on_trial", "paid_until")
+
+
+@admin.register(Domain)
+class DomainAdmin(admin.ModelAdmin):
+    list_display = ("domain", "tenant", "is_primary")
 ```
 
-## 2) Split Shared vs Tenant Apps
+## Configure settings.py
 
-`django-tenants` needs to know which apps live in the **public** schema and which live per **tenant** schema:
+`django-tenants` replaces a flat `INSTALLED_APPS` list with `SHARED_APPS` (migrated to the `public` schema) and `TENANT_APPS` (migrated to every tenant schema).
+
+Pay close attention to where `django.contrib.auth` lives. If you only put `django.contrib.auth` in `SHARED_APPS`, PostgreSQL's `search_path` falls back to `public.auth_user` and every subdomain shares one user table. To give each customer isolated users, sessions, admin logs, and JWT token blacklists while keeping a public admin site for managing `Client` and `Domain`, put the auth apps in both lists and deduplicate `INSTALLED_APPS`:
 
 ```python
-SHARED_APPS = (
-    "django_tenants",        # must be first
-    "tenancy",               # contains Client and Domain
+SHARED_APPS = [
+    "django_tenants",  # must be first
+    "tenancy",         # contains Client and Domain
     "django.contrib.contenttypes",
     "django.contrib.auth",
     "django.contrib.sessions",
-    "django.contrib.admin",
     "django.contrib.messages",
+    "django.contrib.admin",
     "django.contrib.staticfiles",
-    # shared utilities/APIs (optional)
+    "corsheaders",
     "rest_framework",
     "djoser",
     "rest_framework_simplejwt",
-)
+]
 
-TENANT_APPS = (
-    # everything here will be synced to each tenant schema
-    # put your domain-specific apps here
-    "yourapp.projects",
-    "yourapp.billing",
-    # etc...
-)
+TENANT_APPS = [
+    # Each tenant schema gets its own users, sessions, admin, and token blacklist
+    "django.contrib.auth",
+    "django.contrib.sessions",
+    "django.contrib.messages",
+    "django.contrib.admin",
+    "rest_framework_simplejwt.token_blacklist",
 
-INSTALLED_APPS = list(SHARED_APPS) + list(TENANT_APPS)
+    # Domain apps isolated per customer
+    "projects",
+]
 
-# The tenant model & domain model paths
-TENANT_MODEL = "tenancy.Client"   # app.Model
+INSTALLED_APPS = list(SHARED_APPS) + [
+    app for app in TENANT_APPS if app not in SHARED_APPS
+]
+
+TENANT_MODEL = "tenancy.Client"
 TENANT_DOMAIN_MODEL = "tenancy.Domain"
 ```
 
-> **Rule of thumb:** stuff that’s truly global (admin, auth entry, landing pages, Djoser endpoints) stays in **SHARED_APPS**. Per-tenant data/models go in **TENANT_APPS**.
+Do not use `list(SHARED_APPS) + list(TENANT_APPS)` without deduplicating. Django raises `ImproperlyConfigured` if any app label appears twice in `INSTALLED_APPS`. Keep `django.contrib.contenttypes` in `SHARED_APPS` only so tenant tables reference one shared `django_content_type` table through PostgreSQL's `search_path`.
 
-## 3) Run Initial Migrations
+If you added a custom `users` app (`AUTH_USER_MODEL = "users.User"`) in [Lesson 3](/courses/django-saas-foundations/lesson-03-adding-authentication-with-djoser-and-simplejwt/), add `"users"` to both `SHARED_APPS` and `TENANT_APPS` anywhere `"django.contrib.auth"` appears. If you want one global user account that can belong to multiple tenants instead of isolated users per subdomain, look at `django-tenant-users` rather than wiring cross-schema foreign keys by hand.
 
-First time:
+Next, switch the database backend, add the tenant router, and put `TenantMainMiddleware` at the very top of `MIDDLEWARE`:
+
+```python
+DATABASES = {
+    "default": {
+        "ENGINE": "django_tenants.postgresql_backend",
+        "NAME": "yourdb",
+        "USER": "youruser",
+        "PASSWORD": "yourpass",
+        "HOST": "localhost",
+        "PORT": "5432",
+    }
+}
+
+DATABASE_ROUTERS = (
+    "django_tenants.routers.TenantSyncRouter",
+)
+
+MIDDLEWARE = [
+    "django_tenants.middleware.main.TenantMainMiddleware",  # must be first
+    "django.middleware.security.SecurityMiddleware",
+    "corsheaders.middleware.CorsMiddleware",                # before CommonMiddleware
+    "django.contrib.sessions.middleware.SessionMiddleware",
+    "django.middleware.common.CommonMiddleware",
+    "django.middleware.csrf.CsrfViewMiddleware",
+    "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django.contrib.messages.middleware.MessageMiddleware",
+    "django.middleware.clickjacking.XFrameOptionsMiddleware",
+]
+```
+
+Allow wildcard subdomains in `ALLOWED_HOSTS`, configure CORS with regexes so your Vue frontend works across customer subdomains, and split public and tenant URL configurations:
+
+```python
+ALLOWED_HOSTS = [".localhost", "127.0.0.1", ".yourapp.com"]
+
+CORS_ALLOWED_ORIGIN_REGEXES = [
+    r"^http://[\w-]+\.localhost:5173$",
+    r"^https://[\w-]+\.yourapp\.com$",
+]
+
+ROOT_URLCONF = "core.urls_tenants"
+PUBLIC_SCHEMA_URLCONF = "core.urls_public"
+```
+
+Setting `PUBLIC_SCHEMA_URLCONF` keeps tenant-only views off your main marketing domain. Without it, a request to `www.yourapp.com/api/projects/` hits the `public` schema and crashes with `ProgrammingError` because `projects` only exists inside tenant schemas.
+
+## Run initial migrations and bootstrap the public tenant
+
+Never run `python manage.py migrate` in a `django-tenants` project. Always use `migrate_schemas`.
+
+First, generate migrations and migrate the `public` schema:
 
 ```bash
 python manage.py makemigrations
-python manage.py migrate_schemas --shared  # create public schema objects
+python manage.py migrate_schemas --shared
 ```
 
-Then create a tenant:
+Before you start the dev server or create customer tenants, you must create a `Client` row with `schema_name="public"` and attach a `Domain` to it. PostgreSQL already has a `public` schema, so `save()` will not try to recreate it, but `TenantMainMiddleware` still looks up the request host in `tenancy_domain`. Without that row, requests to `localhost` fail with a 404.
+
+Seed the public tenant in `python manage.py shell`:
+
+```python
+from tenancy.models import Client, Domain
+
+public_tenant = Client(schema_name="public", name="Public")
+public_tenant.save()
+
+Domain.objects.create(
+    domain="localhost",
+    tenant=public_tenant,
+    is_primary=True,
+)
+```
+
+In production, attach your apex or `www` domain (for example `www.yourapp.com`) to the `public` tenant the same way.
+
+## Provision customer tenants
+
+`django_tenants` ships with a built-in interactive `create_tenant` command:
 
 ```bash
 python manage.py create_tenant
 ```
 
-If you don’t have that command yet, add a simple management command.
+For scripting, onboarding webhooks, or CI, it helps to have a non-interactive command with predictable flags. Give it a distinct name like `provision_tenant` instead of `create_tenant`. Because `django_tenants` sits first in `INSTALLED_APPS`, Django's command loader lets `django_tenants` shadow any custom `create_tenant.py` in your own app.
 
-`tenancy/management/commands/create_tenant.py`:
+Create `tenancy/management/commands/provision_tenant.py`:
 
 ```python
+from datetime import date
 from django.core.management.base import BaseCommand
 from tenancy.models import Client, Domain
 
+
 class Command(BaseCommand):
-    help = "Create a tenant and its domain"
+    help = "Provision a tenant schema and its primary domain"
 
     def add_arguments(self, parser):
-        parser.add_argument("--schema", required=True, help="Schema name (e.g., acme)")
-        parser.add_argument("--name", required=True, help="Tenant name (e.g., Acme Inc)")
-        parser.add_argument("--domain", required=True, help="Domain (e.g., acme.yourapp.com)")
-        parser.add_argument("--paid", default=None, help="YYYY-MM-DD or omit")
+        parser.add_argument("--schema", required=True, help="Schema name (e.g. acme)")
+        parser.add_argument("--name", required=True, help="Tenant name (e.g. Acme Inc)")
+        parser.add_argument("--domain", required=True, help="Domain (e.g. acme.yourapp.com)")
+        parser.add_argument("--paid-until", default=None, help="ISO date YYYY-MM-DD")
 
     def handle(self, *args, **opts):
         client = Client(
             schema_name=opts["schema"],
             name=opts["name"],
         )
-        if opts["paid"]:
-            from datetime import date
-            y, m, d = map(int, opts["paid"].split("-"))
-            client.paid_until = date(y, m, d)
+        if opts["paid_until"]:
+            client.paid_until = date.fromisoformat(opts["paid_until"])
 
-        client.save()  # auto-creates schema
+        # auto_create_schema=True creates the schema and runs TENANT_APPS migrations
+        client.save()
 
         Domain.objects.create(
             domain=opts["domain"],
             tenant=client,
             is_primary=True,
         )
-        self.stdout.write(self.style.SUCCESS(f"Tenant {client} created at {opts['domain']}"))
+        self.stdout.write(
+            self.style.SUCCESS(f"Created tenant {client} at {opts['domain']}")
+        )
 ```
 
-Usage:
+Run it to provision your first tenant:
 
 ```bash
-python manage.py create_tenant --schema=acme --name="Acme Inc" --domain=acme.yourapp.com
+python manage.py provision_tenant --schema=acme --name="Acme Inc" --domain=acme.localhost
 ```
 
-Migrate tenant apps to **all** schemas:
+Because `auto_create_schema = True` is set on `Client`, calling `client.save()` creates the `acme` schema in PostgreSQL and runs every migration in `TENANT_APPS` against it automatically.
 
-```bash
-python manage.py migrate_schemas --tenant
+## Split URL routing and create tenant-scoped models
+
+Keep `core/urls_public.py` limited to shared routes such as public admin, health checks, or signup endpoints:
+
+```python
+from django.contrib import admin
+from django.urls import path
+
+urlpatterns = [
+    path("admin/", admin.site.urls),
+]
 ```
 
-## 4) URL Routing & Subdomains
+Put your tenant API and auth routes in `core/urls_tenants.py`:
 
-Requests are routed by **host header**.  
-Point `*.yourapp.com` to your app (wildcard DNS). Each tenant gets a `Domain` row like `acme.yourapp.com`.
+```python
+from django.contrib import admin
+from django.urls import include, path
 
-Your normal `urls.py` can stay as is. `TenantMainMiddleware` switches DB schema before resolving the view, so your views “just work” per tenant.
+urlpatterns = [
+    path("admin/", admin.site.urls),
+    path("api/auth/", include("djoser.urls")),
+    path("api/auth/", include("djoser.urls.jwt")),
+    path("api/projects/", include("projects.urls")),
+]
+```
 
-If you want a **public site** at `www.yourapp.com` and tenants on subdomains, create a `Domain` for `www` that points to the **public** tenant (schema `public` is implicit).
+Any model inside an app listed in `TENANT_APPS` lives inside each customer's schema. You do not need an `organization_id` foreign key or manual queryset filtering on every view because PostgreSQL isolates the tables per schema.
 
-> On Fly.io, map your apex and wildcard domains in DNS to your Fly app. TLS certs will cover `*.yourapp.com` if you enable a wildcard cert via your DNS/ACME setup.
-
-## 5) Creating Tenant-Scoped Data
-
-Any model in `TENANT_APPS` automatically lives inside each schema.  
-No need to manually filter by org — the **schema** enforces isolation.
-
-Example (tenant app): `projects/models.py`:
+For example, in `projects/models.py`:
 
 ```python
 from django.db import models
+
 
 class Project(models.Model):
     name = models.CharField(max_length=255)
@@ -261,119 +308,160 @@ class Project(models.Model):
         return self.name
 ```
 
-A request to `acme.yourapp.com` will read/write **only** the `acme` schema’s `projects_project` table.
+When a request arrives at `acme.yourapp.com`, `TenantMainMiddleware` sets PostgreSQL's `search_path` to `acme, public` before URL resolution, so `Project.objects.all()` reads only `acme.projects_project`.
 
-## 6) Admin & Superusers per Tenant
+## Manage superusers per schema
 
-Create superusers for a specific tenant schema:
+Create a superuser for the public admin site with the normal command:
+
+```bash
+python manage.py createsuperuser
+```
+
+Create a superuser inside a specific tenant schema with `tenant_command`:
 
 ```bash
 python manage.py tenant_command createsuperuser --schema=acme
 ```
 
-This runs any Django command inside that tenant schema.  
-Global/public superusers run under `public` (default):
+Because `django.contrib.auth` is in `TENANT_APPS`, that superuser exists only inside `acme.auth_user` and cannot log in on another customer's subdomain.
 
-```bash
-python manage.py createsuperuser  # public schema
-```
+## Lock SimpleJWT tokens to the active tenant
 
-## 7) Auth with Djoser + SimpleJWT (Per Tenant)
+By default, SimpleJWT signs every token with the same `SECRET_KEY` and puts only `user_id` in the payload. Paired with `django-tenants`, that creates a cross-tenant auth bypass: if user ID `1` logs into `acme.yourapp.com`, they get a valid JWT for `user_id=1`. If they send that exact `Authorization: Bearer <token>` header to `beta.yourapp.com`, default `JWTAuthentication` verifies the signature, looks up `user_id=1` in the `beta` schema, and logs them in as Beta's admin.
 
-Place Djoser URLs in **shared** (public) if you want a centralized auth entry **per domain**.  
-In multi-tenant reality, users log in **on their tenant domain** (`acme.yourapp.com`) so tokens are scoped to that tenant.
+Close that hole by stamping `connection.schema_name` onto every token at login and verifying it on both authenticated requests and token refreshes.
 
-`settings.py` (from earlier post still valid):
+Create `tenancy/serializers.py`:
 
 ```python
+from django.db import connection
+from rest_framework_simplejwt.exceptions import InvalidToken
+from rest_framework_simplejwt.serializers import (
+    TokenObtainPairSerializer,
+    TokenRefreshSerializer,
+)
+
+
+class TenantTokenObtainPairSerializer(TokenObtainPairSerializer):
+    @classmethod
+    def get_token(cls, user):
+        token = super().get_token(user)
+        token["schema_name"] = connection.schema_name
+        return token
+
+
+class TenantTokenRefreshSerializer(TokenRefreshSerializer):
+    def validate(self, attrs):
+        refresh = self.token_class(attrs["refresh"])
+        if refresh.get("schema_name") != connection.schema_name:
+            raise InvalidToken("Token does not match the active tenant.")
+        return super().validate(attrs)
+```
+
+Create `tenancy/authentication.py`:
+
+```python
+from django.db import connection
+from rest_framework_simplejwt.authentication import JWTAuthentication
+from rest_framework_simplejwt.exceptions import InvalidToken
+
+
+class TenantAwareJWTAuthentication(JWTAuthentication):
+    def get_user(self, validated_token):
+        if validated_token.get("schema_name") != connection.schema_name:
+            raise InvalidToken("Token does not match the active tenant.")
+        return super().get_user(validated_token)
+```
+
+Checking `schema_name` inside `get_user()` stops a cross-tenant token before Django even queries the target schema's user table.
+
+Wire these classes into `settings.py`:
+
+```python
+from datetime import timedelta
+
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [
-        "rest_framework_simplejwt.authentication.JWTAuthentication",
+        "tenancy.authentication.TenantAwareJWTAuthentication",
     ],
     "DEFAULT_PERMISSION_CLASSES": [
         "rest_framework.permissions.IsAuthenticated",
     ],
 }
+
+SIMPLE_JWT = {
+    "ACCESS_TOKEN_LIFETIME": timedelta(minutes=60),
+    "REFRESH_TOKEN_LIFETIME": timedelta(days=7),
+    "ROTATE_REFRESH_TOKENS": True,
+    "BLACKLIST_AFTER_ROTATION": True,
+    "AUTH_HEADER_TYPES": ("Bearer",),
+    "TOKEN_OBTAIN_SERIALIZER": "tenancy.serializers.TenantTokenObtainPairSerializer",
+    "TOKEN_REFRESH_SERIALIZER": "tenancy.serializers.TenantTokenRefreshSerializer",
+}
 ```
 
-`urls.py`:
+Because `djoser.urls.jwt` delegates directly to SimpleJWT's views, `/api/auth/jwt/create/` and `/api/auth/jwt/refresh/` pick up both custom serializers automatically. Your Vue SPA from [Lesson 4](/courses/django-saas-foundations/lesson-04-connecting-django-and-vuejs/) keeps calling the same paths with `Authorization: Bearer <token>`, just pointed at the customer's subdomain.
 
-```python
-from django.urls import path, include
+## Migrations and tenant commands in releases
 
-urlpatterns = [
-    path("api/auth/", include("djoser.urls")),
-    path("api/auth/", include("djoser.urls.jwt")),
-    path("api/", include("yourapp.api_urls")),  # your APIs
-]
-```
-
-Because schema switching happens **before** URL resolution, each subdomain authenticates against its own schema’s users. Your Vue SPA should call the same paths, **but on the tenant domain**.
-
-## 8) Migrations & Releases
-
-Common flows:
-
-- Add a new app to `TENANT_APPS` → run:
-
-  ```bash
-  python manage.py makemigrations
-  python manage.py migrate_schemas --tenant
-  ```
-
-- Change shared models → run:
-
-  ```bash
-  python manage.py migrate_schemas --shared
-  ```
-
-- Run arbitrary management commands across tenants:
-
-  ```bash
-  python manage.py tenant_command <cmd>
-  # e.g.
-  python manage.py tenant_command collectstatic
-  ```
-
-Automate these in CI/CD after deploy.
-
-## 9) Local Dev & Fixtures
-
-In dev, map `acme.local` to `127.0.0.1` in `/etc/hosts`, then create a `Domain` for `acme.local` pointing to your tenant.  
-You can also seed demo tenants:
+After changing models in `SHARED_APPS`, run:
 
 ```bash
-python manage.py create_tenant --schema=demo --name="Demo Co" --domain=demo.local
+python manage.py makemigrations
+python manage.py migrate_schemas --shared
+```
+
+After changing models in `TENANT_APPS`, run:
+
+```bash
+python manage.py makemigrations
+python manage.py migrate_schemas --tenant
+```
+
+In your CI/CD deploy step or Fly.io `release_command` (covered in [Lesson 5](/courses/django-saas-foundations/lesson-05-django-ci-cd-pipeline-with-github-actions/)), run `python manage.py migrate_schemas` with no flags to migrate `public` first and then every tenant schema. Once you have dozens of tenants, pass `--executor=parallel` to cut down deploy time.
+
+To run a Django management command inside one schema, use `tenant_command`:
+
+```bash
+python manage.py tenant_command loaddata demo_data.json --schema=acme
+```
+
+To run a database command across every tenant schema, use `all_tenants_command`:
+
+```bash
+python manage.py all_tenants_command clearsessions --no-public
+```
+
+Commands that never touch the database, such as `collectstatic`, should still run once normally with `python manage.py collectstatic --noinput`.
+
+## Local development with subdomains
+
+Use `*.localhost` domains like `acme.localhost` and `demo.localhost` in development rather than `.local`. Modern browsers and OS resolvers map `*.localhost` straight to `127.0.0.1` without editing `/etc/hosts`, and `.local` frequently triggers 5-second mDNS timeouts on macOS and Linux.
+
+Seed a local demo tenant like this:
+
+```bash
+python manage.py provision_tenant --schema=demo --name="Demo Co" --domain=demo.localhost
 python manage.py tenant_command loaddata demo_data.json --schema=demo
 ```
 
-## 🔧 Production Notes (Fly.io / Postgres)
+Then start Django with `python manage.py runserver` and hit `http://demo.localhost:8000/api/projects/`.
 
-- Use **one managed Postgres** with multiple schemas (Fly Postgres, Aiven, RDS, etc.).  
-- Backups restore per database; for tenant-level export, dump the schema.  
-- Enable connection pooling (PgBouncer) when traffic grows.  
-- Wildcard DNS: `*.yourapp.com` → Fly app.  
-- HTTPS: terminate TLS at Fly; enforce HTTPS in Django `SECURE_SSL_REDIRECT = True`.
+## Production notes for Fly.io and PostgreSQL
 
-## 🧠 When to Use Separate Databases
+- One managed Postgres instance can comfortably hold hundreds of schemas before you hit catalog or migration-speed limits. Backups run per database, and you can export a single customer with `pg_dump --schema=acme`.
+- Be careful with PgBouncer. `django-tenants` switches schemas by setting PostgreSQL's session `search_path`. PgBouncer in `transaction` pooling mode can bleed `search_path` across requests if connections are reused without resetting session state, so use `session` pooling (or confirm your pooler resets `search_path`) and test with `CONN_MAX_AGE = 0`.
+- For wildcard subdomains on Fly.io, point `*.yourapp.com` at your Fly app IP and run `fly certs add "*.yourapp.com"`. Wildcard certificates require DNS-01 validation, so add the `_acme-challenge` CNAME record that Fly prints.
+- Fly terminates TLS at the edge and forwards plain HTTP to your container. If you enable `SECURE_SSL_REDIRECT = True`, you must also set `SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")` or Django will loop 301 redirects forever.
 
-`django-tenants` makes **separate schemas** easy. If you need **separate databases per tenant** (compliance, noisy neighbors), you can:
+## When to move to separate databases
 
-- Run **multiple Fly apps** (one per big tenant), or  
-- Write a custom DB router (advanced), or  
-- Split “premium tenants” to dedicated databases and keep small tenants in the shared DB.
+Schema-per-tenant gets you far with low operational overhead. Graduate specific customers to separate databases only when you hit compliance requirements, regional data residency rules, or a noisy neighbor saturating disk I/O. At that point you can either spin up a dedicated Fly app and Postgres cluster for that enterprise customer or route premium tenants to dedicated database aliases with a custom router while keeping smaller accounts in the shared database.
 
-Start simple with schemas; graduate to DB-per-tenant only when you must.
+## Next steps
 
-## 🏁 Conclusion
+With multi-tenant schema isolation and tenant-bound JWT auth in place, continue through the course:
 
-`django-tenants` saves months of architecture work:
-
-- Public vs tenant apps, automatically versioned/migrated
-- Subdomain → schema switching handled for you
-- Plays perfectly with DRF + Djoser + JWT + Vue
-- Scales from MVP to serious SaaS
-
-Don’t reinvent tenancy. Ship features.
-
-*Written by Bailey Burnsed — Senior Software Engineer, Founder of BaileyBurnsed.dev*
+- [Lesson 7: How I Build MVPs in 7 Days](/courses/django-saas-foundations/lesson-07-how-i-build-mvps-in-7-days/)
+- [Lesson 8: How to Build White-Label SaaS for Clients](/courses/django-saas-foundations/lesson-08-how-to-build-white-label-saas-for-clients/)
