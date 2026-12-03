@@ -4,19 +4,47 @@ import LOGO from '../../assets/CyberPunkLogo2.jpg';
 
 interface Props {
   class?: string;
+  framed?: boolean;
+  borderClass?: string;
+  size?: 'default' | 'sm';
 }
 
-const { class: className = '' } = Astro.props as Props;
+const {
+  class: className = '',
+  framed = true,
+  borderClass = 'p-1.5',
+  size = 'default',
+} = Astro.props as Props;
+
+const auraClass = size === 'sm' ? 'hex-aura-sm' : 'hex-aura';
 ---
 
-<Image
-  src={LOGO}
-  alt="Burnsedia logo"
-  width={900}
-  height={900}
-  quality={70}
-  loading="eager"
-  fetchpriority="high"
-  decoding="async"
-  class={className}
-/>
+{framed ? (
+  <div class={`${auraClass} w-full`}>
+    <div class={`${borderClass} bg-info mask mask-hexagon`}>
+      <Image
+        src={LOGO}
+        alt="Burnsedia logo"
+        width={900}
+        height={900}
+        quality={70}
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+        class={`w-full h-full object-cover mask mask-hexagon ${className}`}
+      />
+    </div>
+  </div>
+) : (
+  <Image
+    src={LOGO}
+    alt="Burnsedia logo"
+    width={900}
+    height={900}
+    quality={70}
+    loading="eager"
+    fetchpriority="high"
+    decoding="async"
+    class={className}
+  />
+)}
