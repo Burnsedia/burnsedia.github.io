@@ -67,8 +67,8 @@ const lessonsItemListSchema = {
   description={course.description}
   canonical={`/courses/${course.slug}/`}
 >
-  <script type="application/ld+json" set:html={JSON.stringify(courseBreadcrumbSchema)} />
-  <script type="application/ld+json" set:html={JSON.stringify(lessonsItemListSchema)} />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(courseBreadcrumbSchema)} />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(lessonsItemListSchema)} />
   <PageHeader
     eyebrow="Course"
     title={course.title}

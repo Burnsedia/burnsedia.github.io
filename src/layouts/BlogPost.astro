@@ -84,9 +84,9 @@ const breadcrumbSchema = {
   updatedTime={updatedDate ? updatedDate.toISOString() : undefined}
   tags={tags}
 >
-  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
   {faq.length > 0 && (
-    <script type="application/ld+json" set:html={JSON.stringify({
+    <script is:inline type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
       mainEntity: faq.map((f) => ({

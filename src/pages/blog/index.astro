@@ -52,8 +52,8 @@ const blogItemListSchema = {
   description={BLOG_DESCRIPTION}
   canonical="/blog/"
 >
-  <script type="application/ld+json" set:html={JSON.stringify(blogBreadcrumbSchema)} />
-  <script type="application/ld+json" set:html={JSON.stringify(blogItemListSchema)} />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(blogBreadcrumbSchema)} />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(blogItemListSchema)} />
   <PageHeader
     eyebrow="Burnsedia Journal"
     title="Practical software strategy for founders and operators"
