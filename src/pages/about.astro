@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroTyping from '../components/shared/HeroTyping.astro';
 import HeroLogo from '../components/shared/HeroLogo.astro';
+import FounderPortraitCard from '../components/shared/FounderPortraitCard.astro';
 import { SITE_TITLE } from '../consts';
 ---
 <BaseLayout
@@ -41,17 +42,24 @@ import { SITE_TITLE } from '../consts';
 
   <section class="w-full py-16 md:py-20">
     <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-      <h2 class="text-3xl sm:text-4xl font-bold mb-4">How I got here</h2>
-      <div class="max-w-3xl text-base-content/80 space-y-4 leading-relaxed">
-        <p>
-          I started writing code at 9 years old, teaching myself C/C++ and Lua before moving into production client engineering. Over the last 8+ years, I have built and operated cloud backends, real-time APIs, and full-stack SaaS platforms across Node.js, TypeScript, Python/Django, Rust, AWS, and Docker.
-        </p>
-        <p>
-          Being self-taught is the edge clients actually hire me for. Every framework, deployment pipeline, and AI runtime I use was learned under real production deadlines, so I can drop into an unfamiliar codebase, find the root cause, and ship working fixes fast without waiting for a playbook.
-        </p>
-        <p>
-          I also come from a visual art background, so I care about interface craft as much as server reliability. Today I hold a Google Project Management Professional Certificate, co-organize PyATL in Atlanta, build open-source developer tools in public, and run Burnsedia as a flat-rate async engineering partner.
-        </p>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-7">
+          <h2 class="text-3xl sm:text-4xl font-bold mb-4">How I got here</h2>
+          <div class="max-w-3xl text-base-content/80 space-y-4 leading-relaxed">
+            <p>
+              I started writing code at 9 years old, teaching myself C/C++ and Lua before moving into production client engineering. Over the last 8+ years, I have built and operated cloud backends, real-time APIs, and full-stack SaaS platforms across Node.js, TypeScript, Python/Django, Rust, AWS, and Docker.
+            </p>
+            <p>
+              Being self-taught is the edge clients actually hire me for. Every framework, deployment pipeline, and AI runtime I use was learned under real production deadlines, so I can drop into an unfamiliar codebase, find the root cause, and ship working fixes fast without waiting for a playbook.
+            </p>
+            <p>
+              I also come from a visual art background, so I care about interface craft as much as server reliability. Today I hold a Google Project Management Professional Certificate, co-organize PyATL in Atlanta, build open-source developer tools in public, and run Burnsedia as a flat-rate async engineering partner.
+            </p>
+          </div>
+        </div>
+        <div class="lg:col-span-5 flex justify-center lg:justify-end">
+          <FounderPortraitCard class="max-w-xs sm:max-w-sm" />
+        </div>
       </div>
     </div>
   </section>
@@ -93,7 +101,7 @@ import { SITE_TITLE } from '../consts';
         <article class="card bg-base-200 border border-base-content/10 hover:border-primary transition">
           <div class="card-body p-6 gap-2">
             <p class="font-mono text-xs text-primary">2021 to 2022 • Open Source &amp; Security</p>
-            <h3 class="card-title text-lg">Full-Stack Engineer • DataTorch &amp; Rietta Security</h3>
+            <h3 class="card-title text-lg">Full-Stack Engineer • DataTorch &amp; <a href="https://rietta.com" target="_blank" rel="noopener noreferrer" class="link link-hover hover:text-primary">Rietta Security</a></h3>
             <p class="text-sm text-base-content/75 leading-relaxed">
               Built GraphQL microservices, Nuxt.js frontends, and open-source Go CLI contributions at DataTorch, plus Django REST APIs and Pytest/Selenium security test suites at Rietta.
             </p>
@@ -115,6 +123,7 @@ import { SITE_TITLE } from '../consts';
             <h3 class="text-xl font-bold">Production &amp; delivery standards</h3>
             <ul class="space-y-1.5 text-sm text-base-content/80 list-disc pl-5">
               <li>8+ years building cloud and backend systems (AWS, Docker, Linux, CI/CD)</li>
+              <li>Enterprise contract delivery (AT&amp;T) alongside multi-year SaaS consulting</li>
               <li>Google Project Management Professional Certificate (Coursera)</li>
               <li>3,000+ GitHub contributions in the last 12 months</li>
             </ul>
