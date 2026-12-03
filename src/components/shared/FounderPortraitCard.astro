@@ -20,9 +20,9 @@ const {
     <Image
       src={BAILEY_PORTRAIT}
       alt={`${name}, founder of Burnsedia`}
-      width={720}
-      height={960}
-      quality={85}
+      widths={[320, 480, 720]}
+      sizes="(max-width: 1024px) 320px, 384px"
+      quality={80}
       loading="lazy"
       decoding="async"
       class="w-full h-auto object-cover"
