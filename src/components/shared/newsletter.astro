@@ -1,6 +1,7 @@
 ---
 import HeroLogo from './HeroLogo.astro';
 import HeroTyping from './HeroTyping.astro';
+import { NEWSLETTER_CTA_LABEL, NEWSLETTER_DESCRIPTION, NEWSLETTER_NAME } from '../../consts';
 ---
 <div class="hero py-12 w-full">
   <div class="hero-content flex-col lg:flex-row w-full max-w-7xl gap-8 lg:gap-12 px-4">
@@ -8,11 +9,15 @@ import HeroTyping from './HeroTyping.astro';
       <HeroLogo />
     </div>
     <div class="w-full space-y-4">
-      <h1 class="text-4xl sm:text-6xl font-bold tracking-tight">Join the Newsletter</h1>
+      <p class="font-mono text-xs uppercase tracking-wider text-primary">Weekly Newsletter • 1 Real Deployment Story / Week</p>
+      <h1 class="text-4xl sm:text-6xl font-bold tracking-tight">{NEWSLETTER_NAME}</h1>
+      <p class="text-base sm:text-lg text-base-content/80 max-w-2xl leading-relaxed">
+        {NEWSLETTER_DESCRIPTION}
+      </p>
       <HeroTyping
-        class="text-base sm:text-lg text-base-content/80"
-        prefix="Get"
-        phrases={['Weekly build notes', 'Tactical AI workflows', 'No fluff, just execution', 'One useful email per week']}
+        class="text-sm sm:text-base text-secondary font-mono"
+        prefix="Inside each issue"
+        phrases={['One real agent deployment story', 'Hermes & OpenClaw VPS configs', 'Hard spend caps & cost breakdowns', 'What broke and how I fixed it']}
         loop={true}
       />
       <form name="newsletter" method="POST" data-netlify="true" action="/thank-you" class="join pt-2" data-track-source="newsletter_page" data-track-placement="newsletter_hero_form">
@@ -45,12 +50,12 @@ import HeroTyping from './HeroTyping.astro';
     </label>
     <div class="validator-hint hidden">Enter valid email address</div>
   </div>
-  <button type="submit" class="btn btn-neutral join-item">Get Weekly Build Notes</button>
+  <button type="submit" class="btn btn-primary join-item">{NEWSLETTER_CTA_LABEL}</button>
 </form>
         <ul class="pt-2 text-sm text-base-content/75 space-y-1.5 list-disc pl-5">
-          <li>Weekly software notes from real client and product work</li>
-          <li>Practical AI and developer workflow playbooks</li>
-          <li>Build-in-public lessons with real tradeoffs</li>
+          <li>One real production agent deployment story every week (no synthetic demos)</li>
+          <li>Exact VPS configs, Docker setups, MCP integrations, and API cost numbers</li>
+          <li>Real tradeoffs, failure modes, and fixes from client and product work</li>
         </ul>
         <p class="text-xs text-base-content/60">Unsubscribe anytime. No spam.</p>
     </div>
