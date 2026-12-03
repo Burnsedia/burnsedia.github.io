@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import FAQSchema from '../../components/shared/FAQSchema.astro';
 import AgentPlatformLogos from '../../components/shared/AgentPlatformLogos.astro';
 import UnlimitedDevBento from '../../components/marketing/UnlimitedDevBento.astro';
-import { services } from '../../data/services';
+import { getService, services } from '../../data/services';
 import { INTRO_CALL_URL, SITE_TITLE, STRIPE_RETAINER_URL } from '../../consts';
 
 export function getStaticPaths() {
@@ -17,7 +17,7 @@ interface Props {
   service: (typeof services)[number];
 }
 
-const { service } = Astro.props;
+const service = getService(Astro.params.id ?? '') ?? Astro.props.service;
 const isUnlimited = service.id === 'unlimited-dev';
 
 const baseUrl = Astro.site?.toString() ?? 'https://baileyburnsed.dev';
@@ -101,98 +101,75 @@ const primaryHref = service.ctaType === 'stripe' ? STRIPE_RETAINER_URL : INTRO_C
         {service.pricingTiers && service.pricingTiers.length > 0 && (
           <div class="space-y-4">
             <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Pricing tiers</h2>
-            <div class={`grid gap-6 ${service.pricingTiers.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3'}`}>
-              {service.pricingTiers.map((tier) => (
-                <article
-                  class={`card bg-base-200 border ${tier.featured ? 'border-primary' : 'border-base-content/10'}`}
-                >
-                  <div class="card-body p-6 justify-between gap-6">
-                    <div class="space-y-3">
-                      <div class="flex items-center justify-between gap-2">
-                        <h3 class="card-title text-xl">{tier.name}</h3>
-                        {tier.badge && <span class="badge badge-primary badge-sm font-mono">{tier.badge}</span>}
+            <div
+              class={`grid gap-5 ${
+                service.pricingTiers.length >= 4
+                  ? 'grid-cols-1 md:grid-cols-2 xl:grid-cols-4'
+                  : service.pricingTiers.length === 2
+                    ? 'grid-cols-1 md:grid-cols-2'
+                    : 'grid-cols-1 lg:grid-cols-3'
+              }`}
+            >
+              {service.pricingTiers.map((tier) => {
+                const isEnterprise = tier.badgeTone === 'secondary';
+                const cardBorder = tier.featured
+                  ? 'border-primary'
+                  : isEnterprise
+                    ? 'border-secondary/60 hover:border-secondary'
+                    : 'border-base-content/10 hover:border-primary/60';
+                const badgeClass = isEnterprise ? 'badge-secondary' : 'badge-primary';
+                const ctaClass = tier.featured
+                  ? 'btn-primary'
+                  : isEnterprise
+                    ? 'btn-secondary'
+                    : 'btn-outline btn-primary';
+                return (
+                  <article class={`card bg-base-200 border transition ${cardBorder}`}>
+                    <div class="card-body p-6 justify-between gap-6">
+                      <div class="space-y-3">
+                        <div class="min-h-6 flex items-center">
+                          {tier.badge ? (
+                            <span class={`badge ${badgeClass} badge-sm font-mono whitespace-nowrap shrink-0`}>
+                              {tier.badge}
+                            </span>
+                          ) : (
+                            <span class="font-mono text-[11px] uppercase tracking-wider text-base-content/50">
+                              {tier.eyebrow ?? 'Flat Rate'}
+                            </span>
+                          )}
+                        </div>
+                        <h3 class={`card-title leading-snug ${service.pricingTiers && service.pricingTiers.length >= 4 ? 'text-lg' : 'text-xl'}`}>
+                          {tier.name}
+                        </h3>
+                        <div>
+                          <p class={`font-mono text-3xl font-bold ${isEnterprise ? 'text-secondary' : 'text-primary'}`}>
+                            {tier.price}
+                          </p>
+                          <p class="font-mono text-xs text-base-content/60">{tier.cadence}</p>
+                        </div>
+                        <p class="text-sm text-base-content/80 leading-relaxed">{tier.summary}</p>
+                        <ul class="space-y-2 pt-3 border-t border-base-content/10 text-sm text-base-content/85">
+                          {tier.includes.map((line) => (
+                            <li class="flex items-start gap-2">
+                              <span class={`font-mono shrink-0 ${isEnterprise ? 'text-secondary' : 'text-primary'}`} aria-hidden="true">▸</span>
+                              <span>{line}</span>
+                            </li>
+                          ))}
+                        </ul>
                       </div>
-                      <div>
-                        <p class="font-mono text-3xl font-bold text-primary">{tier.price}</p>
-                        <p class="font-mono text-xs text-base-content/60">{tier.cadence}</p>
-                      </div>
-                      <p class="text-sm text-base-content/80 leading-relaxed">{tier.summary}</p>
-                      <ul class="space-y-2 pt-2 border-t border-base-content/10 text-sm text-base-content/85">
-                        {tier.includes.map((line) => (
-                          <li class="flex items-start gap-2">
-                            <span class="text-primary font-mono shrink-0" aria-hidden="true">▸</span>
-                            <span>{line}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                    <a
-                      href={primaryHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class={`btn w-full ${tier.featured ? 'btn-primary' : 'btn-outline btn-primary'}`}
-                    >
-                      {tier.ctaLabel}
-                    </a>
-                  </div>
-                </article>
-              ))}
-            </div>
-
-            {service.enterpriseTier && (
-              <article class="card bg-base-200 border border-primary/50 hover:border-primary transition">
-                <div class="card-body p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-                  <div class="lg:col-span-5 space-y-4">
-                    <div class="flex flex-wrap items-center gap-2.5">
-                      {service.enterpriseTier.badge && (
-                        <span class="badge badge-secondary badge-sm font-mono uppercase">
-                          {service.enterpriseTier.badge}
-                        </span>
-                      )}
-                      <span class="font-mono text-xs text-base-content/60">
-                        {service.enterpriseTier.cadence}
-                      </span>
-                    </div>
-                    <h3 class="text-2xl sm:text-3xl font-bold tracking-tight">
-                      {service.enterpriseTier.name}
-                    </h3>
-                    <div class="flex items-baseline gap-2">
-                      <span class="font-mono text-4xl font-bold text-primary">
-                        {service.enterpriseTier.price}
-                      </span>
-                      <span class="font-mono text-xs text-base-content/60">/month</span>
-                    </div>
-                    <p class="text-sm text-base-content/80 leading-relaxed">
-                      {service.enterpriseTier.summary}
-                    </p>
-                    <div class="pt-1">
                       <a
                         href={primaryHref}
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="btn btn-primary w-full sm:w-auto"
+                        class={`btn w-full ${ctaClass}`}
                       >
-                        {service.enterpriseTier.ctaLabel}
+                        {tier.ctaLabel}
                       </a>
                     </div>
-                  </div>
-
-                  <div class="lg:col-span-7 lg:border-l lg:border-base-content/10 lg:pl-8 space-y-3">
-                    <p class="font-mono text-xs uppercase tracking-wider text-base-content/60">
-                      Included in Managed Enterprise
-                    </p>
-                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-sm text-base-content/85">
-                      {service.enterpriseTier.includes.map((line) => (
-                        <li class="flex items-start gap-2">
-                          <span class="text-primary font-mono shrink-0" aria-hidden="true">▸</span>
-                          <span>{line}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </article>
-            )}
+                  </article>
+                );
+              })}
+            </div>
           </div>
         )}
 
