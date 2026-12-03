@@ -12,18 +12,18 @@ I built a small pipeline that turns Hacker News into a daily tech brief, with me
 
 Every day, hands-off:
 
-1. **Source** — Pulls the live Hacker News front page via the Firebase API (`topstories.json`, then each item). Cross-checks two daily AI/tech indexes to find the 5-7 stories that actually matter.
-2. **Write** — Turns that into a brief in my voice: plain, short, no hype, no em dashes. A one-line "through-line" ties the stories together (some days it's trust, some days it's money, some days it's just chaos).
-3. **Memes** — Builds 3-5 memes with the memegen.link API matched to the day's stories, then hosts them on this domain (not hotlinked), with alt text, so they count as content instead of dead images.
-4. **Publish** — Writes the post as an Astro markdown file, builds the site to verify it compiles, opens a PR, merges it, and Netlify deploys it.
-5. **Share** — Post a shorter version to LinkedIn with a link back to the blog.
+1. Source: Pulls the live Hacker News front page via the Firebase API (`topstories.json`, then each item). Cross-checks two daily AI/tech indexes to find the 5-7 stories that actually matter.
+2. Write: Turns that into a brief in my voice: plain, short, no hype, no em dashes. A one-line "through-line" ties the stories together (some days it's trust, some days it's money, some days it's just chaos).
+3. Memes: Builds 3-5 memes with the memegen.link API matched to the day's stories, then hosts them on this domain (not hotlinked), with alt text, so they count as content instead of dead images.
+4. Publish: Writes the post as an Astro markdown file, builds the site to verify it compiles, opens a PR, merges it, and Netlify deploys it.
+5. Share: Posts a shorter version to LinkedIn with a link back to the blog.
 
 ## The pieces
 
-- **Sources:** Hacker News Firebase API (free, no key), plus the AI-news indexes for cross-checking.
-- **Memes:** `api.memegen.link/templates` to list valid templates, then `images/{id}/{line1}/{line2}.png`. A real gotcha: only some template ids work (drake, fry, buzz, rollsafe here); the others 404. And I check the PNG magic bytes before trusting the file, because a "success" isn't a file.
-- **Publishing:** The site is Astro + Netlify. Post goes into `src/content/blog/`, memes into `public/memes/`. `npm run build` is the gate that has to stay green before anything ships.
-- **LinkedIn:** Via the API as the author, public post, with the blog URL.
+- Sources: Hacker News Firebase API (free, no key), plus the AI-news indexes for cross-checking.
+- Memes: `api.memegen.link/templates` to list valid templates, then `images/{id}/{line1}/{line2}.png`. A real gotcha: only some template ids work (drake, fry, buzz, rollsafe here); the others 404. And I check the PNG magic bytes before trusting the file, because a "success" isn't a file.
+- Publishing: The site is Astro + Netlify. Post goes into `src/content/blog/`, memes into `public/memes/`. `npm run build` is the gate that has to stay green before anything ships.
+- LinkedIn: Via the API as the author, public post, with the blog URL.
 
 ## Why it exists
 
