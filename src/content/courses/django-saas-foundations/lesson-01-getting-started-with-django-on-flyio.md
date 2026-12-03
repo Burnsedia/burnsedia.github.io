@@ -1,78 +1,172 @@
 ---
 title: "Lesson 1: Getting Started with Django on Fly.io"
-description: "A step-by-step guide to deploying your Django app with Docker on Fly.io — the indie developer’s cloud platform."
+description: "Step-by-step guide to deploying a Django app with Docker, WhiteNoise, and PostgreSQL on Fly.io."
 seoTitle: "Deploy Django on Fly.io with Docker (Step-by-Step)"
-seoDescription: "Deploy a production-ready Django app with Docker and PostgreSQL on Fly.io in minutes without AWS complexity or managed-hosting bloat."
+seoDescription: "Deploy a Django app with Docker, WhiteNoise, and PostgreSQL on Fly.io without AWS boilerplate or managed hosting markup."
 pubDate: "2025-10-24"
 lesson: 1
-tags: ["Django", "Fly.io", "deployment", "Docker"]
+tags: ["django", "fly.io", "deployment", "docker"]
 heroImage: "/CyberPunkLogo2.jpg"
 faq:
   - question: "How much does it cost to host Django on Fly.io?"
-    answer: "Small production Django apps typically run for $5–$10/month on Fly.io using lightweight shared VMs and managed or attached PostgreSQL."
-  - question: "Do I need Docker to deploy Django to Fly.io?"
-    answer: "Yes, Fly.io runs container images, and flyctl launch can generate a clean Dockerfile and fly.toml for your Django project automatically."
+    answer: "Fly.io includes a $5/month free usage credit on the Free plan (credit card required). A small Django app on a 256MB or 512MB shared-cpu-1x machine typically runs $2 to $4/month for compute, plus whatever you choose for PostgreSQL."
+  - question: "Do I need Docker installed locally to deploy Django to Fly.io?"
+    answer: "No. Fly.io builds your Dockerfile on remote builder machines by default. Local Docker is optional, though it is handy if you want to test containers on your own machine before deploying."
   - question: "Why choose Fly.io over AWS or Heroku for Django?"
-    answer: "Fly.io gives you fast Docker deploys, global edge regions, and predictable indie pricing without the IAM and VPC boilerplate of AWS."
+    answer: "Fly.io runs standard Docker containers with fast CLI deploys and predictable per-second pricing, without AWS IAM and VPC boilerplate or Heroku dyno markups."
 ---
 
-# Getting Started with Django on Fly.io
+When I spin up a new Django SaaS project or client backend, I usually deploy it to Fly.io first. You write a standard `Dockerfile`, run a couple of CLI commands, and get HTTPS, Postgres, and a live URL without spending half a day fighting AWS IAM policies and VPC routing tables.
 
-Fly.io is one of the best platforms for indie developers who want the power of cloud hosting without the complexity of AWS or the price of managed services.
+This lesson walks through taking a fresh Django project from your laptop to a live Fly.io deployment with Gunicorn, WhiteNoise, PostgreSQL, and automatic database migrations.
 
-You can deploy a production-ready Django app with Docker in minutes — and scale it globally when you're ready.
+## What you need
 
-Let’s walk through how to get Django running on Fly.io from scratch.
+- Python 3.12 or newer (works with Django 4.2 LTS, 5.2 LTS, and 6.x)
+- A Fly.io account at [fly.io](https://fly.io)
+- The Fly CLI (`flyctl`)
+- Docker installed locally (optional: Fly.io builds images on its remote builders by default, though local Docker helps if you want to test builds locally)
 
-## 🧩 What You’ll Need
-
-- Python 3.11 or newer  
-- Django (4.2+ recommended)  
-- Docker installed  
-- A Fly.io account (sign up at [https://fly.io](https://fly.io))  
-- The Fly CLI (`flyctl`) installed  
-
-If you don’t have the CLI yet:
+Install the Fly CLI if you do not have it yet:
 
 ```bash
 curl -L https://fly.io/install.sh | sh
 ```
 
-Then log in:
+Sign in to your account:
 
 ```bash
 flyctl auth login
 ```
 
-## ⚙️ Step 1: Create a Django Project
+## Step 1: Create the Django project
 
-If you don’t already have a Django app:
+Create a project directory, set up a virtual environment, and install the packages you will need for both local development and production:
 
 ```bash
 mkdir myapp && cd myapp
-python -m venv venv
+python3 -m venv venv
 source venv/bin/activate
-pip install django gunicorn psycopg2-binary
+pip install django gunicorn psycopg2-binary dj-database-url whitenoise
 django-admin startproject core .
 ```
 
-Run it locally:
+Installing `gunicorn`, `psycopg2-binary`, `dj-database-url`, and `whitenoise` upfront saves you from forgetting to update `requirements.txt` later when you build the container.
+
+Run the initial migrations and start the local dev server to verify the setup:
 
 ```bash
+python manage.py migrate
 python manage.py runserver
 ```
 
-Once confirmed, stop it with `Ctrl + C`.
+Open `http://127.0.0.1:8000` in your browser, confirm the Django welcome page loads, then stop the server with `Ctrl + C`.
 
-## 🐳 Step 2: Add a Dockerfile
+## Step 2: Configure Django for production
 
-Inside your project root, create a file named `Dockerfile`:
+Django's default `core/settings.py` has a hardcoded `SECRET_KEY`, `DEBUG = True`, an empty `ALLOWED_HOSTS`, and SQLite only. If you deploy it as-is, you will hit `400 Bad Request` errors, broken CSRF checks on `/admin`, and missing static assets.
+
+Open `core/settings.py` and add these imports near the top:
+
+```python
+import os
+import dj_database_url
+```
+
+Update `SECRET_KEY`, `DEBUG`, `ALLOWED_HOSTS`, and proxy/CSRF settings so Django reads its runtime configuration from environment variables:
+
+```python
+SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "django-insecure-local-dev-key")
+DEBUG = os.environ.get("DEBUG", "False").lower() in ("true", "1", "yes")
+
+APP_NAME = os.environ.get("FLY_APP_NAME")
+ALLOWED_HOSTS = ["localhost", "127.0.0.1"]
+CSRF_TRUSTED_ORIGINS = []
+
+if APP_NAME:
+    ALLOWED_HOSTS.append(f"{APP_NAME}.fly.dev")
+    CSRF_TRUSTED_ORIGINS.append(f"https://{APP_NAME}.fly.dev")
+
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+```
+
+Two details here matter in practice:
+
+- Fly.io sets `FLY_APP_NAME` automatically on every machine, so `ALLOWED_HOSTS` and `CSRF_TRUSTED_ORIGINS` pick up your `.fly.dev` domain without hardcoding it. When you add a custom domain later, append it to both lists.
+- `DEBUG` defaults to `False` if the variable is missing, so you cannot accidentally leave debug mode on in production. When running locally, start the dev server with `DEBUG=True python manage.py runserver`.
+
+Next, replace the `DATABASES` block with `dj-database-url`:
+
+```python
+DATABASES = {
+    "default": dj_database_url.config(
+        default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
+        conn_max_age=600,
+    )
+}
+```
+
+When `DATABASE_URL` is present in the environment (which Fly sets automatically when you attach Postgres), Django connects to PostgreSQL with persistent connections (`conn_max_age=600`). When `DATABASE_URL` is not set, such as during local development or inside `docker build`, Django falls back cleanly to your local SQLite file instead of crashing with an empty database dictionary.
+
+Now wire up WhiteNoise so Gunicorn can serve compressed, fingerprinted static files directly without setting up S3 or a separate Nginx container. Add `WhiteNoiseMiddleware` right after `SecurityMiddleware` in `MIDDLEWARE`:
+
+```python
+MIDDLEWARE = [
+    "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
+    # keep Django's remaining default middleware below
+]
+```
+
+Then configure `STATIC_ROOT` and Django's `STORAGES` setting near the bottom of `core/settings.py`:
+
+```python
+STATIC_URL = "static/"
+STATIC_ROOT = BASE_DIR / "staticfiles"
+
+STORAGES = {
+    "default": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+    },
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+    },
+}
+```
+
+Include the `"default"` backend whenever you override `STORAGES` in Django 4.2 and newer, because Django replaces the entire dictionary rather than merging it.
+
+## Step 3: Add requirements.txt, .dockerignore, and Dockerfile
+
+Freeze your installed packages into `requirements.txt`:
+
+```bash
+pip freeze > requirements.txt
+```
+
+Whenever you install new Python packages later in this course, re-run `pip freeze > requirements.txt` before deploying.
+
+Create a `.dockerignore` file in the project root so Docker does not copy your local virtual environment, Git history, or SQLite database into the production image:
+
+```text
+venv/
+__pycache__/
+*.pyc
+.git/
+.env
+db.sqlite3
+staticfiles/
+```
+
+Create a `Dockerfile` in the project root:
 
 ```dockerfile
 # syntax=docker/dockerfile:1
-FROM python:3.11-slim
+FROM python:3.12-slim
 
+ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
+
 WORKDIR /app
 
 COPY requirements.txt .
@@ -80,157 +174,113 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
 
-CMD ["gunicorn", "core.wsgi:application", "--bind", "0.0.0.0:8080"]
+RUN python manage.py collectstatic --noinput
+
+EXPOSE 8080
+
+CMD ["gunicorn", "core.wsgi:application", "--bind", "0.0.0.0:8080", "--workers", "2"]
 ```
 
-Generate a `requirements.txt`:
+Running `collectstatic --noinput` inside the `Dockerfile` bakes your static assets directly into the container image on every build. `EXPOSE 8080` tells `flyctl` which port Gunicorn listens on.
+
+## Step 4: Initialize Fly.io and attach PostgreSQL
+
+Initialize the Fly app without deploying yet so you can configure migrations and secrets before the first boot:
 
 ```bash
-pip freeze > requirements.txt
+flyctl launch --no-deploy
 ```
 
-## 🗂️ Step 3: Initialize Fly.io
+During launch, `flyctl` detects your `Dockerfile`, generates a `fly.toml`, and asks if you want to tweak the settings before creating the app. Say yes to pick your app name, choose a primary region close to your users, and attach a PostgreSQL database (or provision one afterward with `flyctl mpg create` and `flyctl mpg attach`).
 
-Create your app on Fly.io:
+Your project directory now contains:
 
-```bash
-flyctl launch
-```
-
-The CLI will:
-
-- Create a `fly.toml` config file  
-- Ask for an app name  
-- Ask if you want a Postgres database (say “Yes”)  
-- Create the deployment region (choose one close to you)
-
-Your folder will now have:
-
-```
+```text
 .
+├── .dockerignore
 ├── Dockerfile
-├── fly.toml
 ├── core/
+├── fly.toml
+├── manage.py
 └── requirements.txt
 ```
 
-## 🗃️ Step 4: Connect to Fly Postgres
+Open `fly.toml`, verify `internal_port = 8080` matches your `Dockerfile`, and add a `[deploy]` section with `release_command` so Django runs migrations automatically before every release goes live:
 
-After launch, Fly sets up a managed Postgres instance.  
-You can connect to it using environment variables.
+```toml
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
 
-Get your credentials:
-
-```bash
-flyctl postgres connect
+[deploy]
+  release_command = "python manage.py migrate --noinput"
 ```
 
-Or view them:
+Fly runs `release_command` inside a temporary machine built from your new image before replacing the live machines. If a migration fails, the deployment stops and your existing version stays up.
+
+Check that Fly attached your `DATABASE_URL` secret:
 
 ```bash
 flyctl secrets list
 ```
 
-In your Django `settings.py`, update the database config:
+`flyctl secrets list` prints secret names and digests, never plaintext values. If you need a direct `psql` shell against your Fly Managed Postgres database later, run `flyctl mpg connect` (or `flyctl postgres connect -a <postgres-app-name>` if you are using legacy unmanaged Fly Postgres).
 
-```python
-import os
-import dj_database_url
+## Step 5: Set secrets and deploy
 
-DATABASES = {
-    "default": dj_database_url.config(default=os.environ.get("DATABASE_URL"))
-}
-```
-
-Add this to your `.env` file locally for development.
-
-## 🔒 Step 5: Configure Static Files
-
-Install `whitenoise`:
+Generate a fresh random secret key locally:
 
 ```bash
-pip install whitenoise
+python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
 ```
 
-Add it to your `MIDDLEWARE` in `settings.py`:
-
-```python
-MIDDLEWARE = [
-    "django.middleware.security.SecurityMiddleware",
-    "whitenoise.middleware.WhiteNoiseMiddleware",
-    ...
-]
-```
-
-Collect your static files:
+Stage your production secrets on Fly.io in a single command (`--stage` stores them in the vault so they take effect on your deploy rather than restarting prematurely):
 
 ```bash
-python manage.py collectstatic
+flyctl secrets set --stage DJANGO_SECRET_KEY='paste-your-generated-key-here' DEBUG='False'
 ```
 
-## 🚀 Step 6: Deploy
-
-Run:
+Deploy the app:
 
 ```bash
 flyctl deploy
 ```
 
-This command:
+Fly builds the Docker image on its remote builder, pushes it to the private registry, runs `python manage.py migrate --noinput`, and starts your machine. Once it finishes, open your app URL:
 
-- Builds your Docker image
-- Pushes it to Fly.io
-- Launches it in the closest region
-
-Once deployed, Fly gives you a URL like:
-
-```
-https://myapp.fly.dev
+```text
+https://your-app-name.fly.dev
 ```
 
-Visit it — and your Django app is live.
+Because `DEBUG` is `False` and we have not added a custom root view yet, visiting `/` will show Django's `404` page, while `https://your-app-name.fly.dev/admin/` loads the styled Django admin login screen served via WhiteNoise.
 
-## 🌍 Step 7: Scale and Secrets
+## Step 6: Scale machines as traffic grows
 
-You can add environment secrets:
+Once your app is running and you need more memory or extra instances, you can adjust compute from the CLI. A 256MB VM is tight once you run multiple Gunicorn workers or heavier dependencies, so bumping memory to 512MB is usually the first upgrade worth making:
 
 ```bash
-flyctl secrets set DJANGO_SECRET_KEY='supersecret'
-flyctl secrets set DEBUG='False'
-```
-
-To scale vertically or horizontally:
-
-```bash
-flyctl scale vm shared-cpu-1x --memory 512
+flyctl scale vm shared-cpu-1x --vm-memory=512
 flyctl scale count 2
 ```
 
-## 🧠 Why Fly.io for Indie Devs?
+When you need to update a secret on an already running app later, run `flyctl secrets set KEY='value'` without `--stage` to trigger an immediate rolling restart.
 
-Fly.io is built for the kind of developer who wants control, speed, and simplicity.
+## Why I use Fly.io for indie Django apps
 
-- Global edge deployment out of the box  
-- Free tier for small apps  
-- Built-in Postgres, Redis, and persistent volumes  
-- Works seamlessly with Docker  
-- CLI-first — no bloated dashboards  
+Fly.io sits in a practical middle ground between babying a raw $5 VPS and maintaining an AWS stack:
 
-It’s the perfect middle ground between self-hosting on a $5 VPS and managing AWS infrastructure.
+- The Free plan includes a $5/month usage credit (with a credit card on file) and rolls over to pay-as-you-go billing, with a 256MB `shared-cpu-1x` machine running about $2/month.
+- Standard `Dockerfile` deploys mean you are not locked into a proprietary platform buildpack. If you decide to move to a VPS or another container host later, the same `Dockerfile` moves with you.
+- Regions, persistent volumes, and Postgres are managed through one CLI (`flyctl`) that drops straight into shell scripts and GitHub Actions.
 
-## 🏁 Conclusion
+## Next steps
 
-You now have a fully working Django app on Fly.io — scalable, secure, and affordable.
+With a live Django project deployed on Fly.io, you are ready to build out the rest of the SaaS foundation:
 
-From here, you can:
-
-- Add a REST API (see next tutorial)
-- Enable authentication with Djoser
-- Set up CI/CD with GitHub Actions
-- Scale into a full SaaS
-
-You own the stack.  
-You deploy it anywhere.  
-That’s the indie way.
-
-*Written by Bailey Burnsed — Senior Software Engineer, Founder of BaileyBurnsed.dev*
+- [Lesson 2: Building a REST API with Django and DRF](/courses/django-saas-foundations/lesson-02-building-a-rest-api-with-django-and-drf/)
+- [Lesson 3: Adding authentication with Djoser and SimpleJWT](/courses/django-saas-foundations/lesson-03-adding-authentication-with-djoser-and-simplejwt/)
+- [Lesson 5: Django CI/CD pipeline with GitHub Actions](/courses/django-saas-foundations/lesson-05-django-ci-cd-pipeline-with-github-actions/)
+- [Lesson 6: Multi-tenant SaaS with Django](/courses/django-saas-foundations/lesson-06-how-to-use-django-for-multi-tenant-saas/)
