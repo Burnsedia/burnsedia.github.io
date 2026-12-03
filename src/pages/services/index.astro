@@ -84,9 +84,14 @@ const itemListSchema = {
                   </div>
                 )}
               </div>
-              <div class="flex items-center justify-between pt-4 border-t border-base-content/10">
-                <span class="font-mono text-lg font-bold text-base-content">{service.price}</span>
-                <span class="btn btn-outline btn-sm">View Full Page →</span>
+              <div class="flex items-center justify-between gap-4 pt-4 border-t border-base-content/10">
+                <div>
+                  <span class="font-mono text-lg font-bold text-base-content block">{service.price}</span>
+                  {service.priceNote && (
+                    <span class="font-mono text-xs text-base-content/60">{service.priceNote}</span>
+                  )}
+                </div>
+                <span class="btn btn-outline btn-sm shrink-0">View Full Page →</span>
               </div>
             </div>
           </a>
