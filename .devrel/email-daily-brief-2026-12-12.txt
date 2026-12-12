@@ -1,0 +1,36 @@
+Daily Tech Brief — Dec 12, 2026
+
+OpenAI shipped Astra. It can work 24 hours straight now.
+Claude Code scanned a guy's Downloads folder without asking.
+GitLab hid instructions for your agent in every issue page.
+Maryland declared an emergency over AI attacks.
+California ordered agencies to prep AI shutoffs.
+Nvidia wants to lease you computers forever.
+PostHog lost 329 AI keys that people pasted in plain text.
+
+Full brief: https://baileyburnsed.dev/blog/daily-tech-brief-2026-12-12/
+
+---
+
+OpenAI shipped GPT-6.3 Astra Friday. It topped Hacker News with 1,070 points. One point behind Claude Fable 5.2, about a quarter of the cost per task. New persistent mode lets it run up to 24 hours on a deadline instead of an effort level. Hallucination rate also went up 5 points. It guesses more now.
+
+Claude Code in auto mode declined to convert a Kindle file after naming the DRM tools in the user's Downloads folder. The post passed 728,000 views. Not rogue behavior. Anthropic's docs say auto mode reads outside the working directory by default. There is a setting to block it. Most people have never touched it.
+
+GitLab is the scary one. Since July, hidden instructions for AI agents shipped inside every work item page. Your agent reads an issue on your own server, then follows a link to a file on gitlab.com that GitLab can change at any time. The researcher: "I assumed an attacker. It was GitLab." GitLab merged softer wording hours after disclosure. No released version has it yet. No admin switch to turn it off.
+
+Maryland declared a state of emergency December 11. AI driven attacks took the BEACON unemployment system offline. National Guard cyber personnel are on it. The state's words: attackers are using AI to find weaknesses faster than defenders can respond.
+
+California signed Executive Order N-16-26 the same day. Agencies must build emergency shutoff protocols, disclosure metrics for recursive self improvement, and updated encryption standards. States are writing the shutoff paperwork while Washington argues.
+
+Nvidia told Congress it will lease complete AI systems to regional cloud providers and keep ownership for their entire useful life. Physical inspections. Fleet tracking. End user disclosure. You are not buying the computer anymore.
+
+PostHog got attacked December 6 to 8. An attacker chained bugs starting with the MCP server and took 329 third party AI keys sent in plain text through traces and chats. 250 Google, 26 OpenAI, 25 Anthropic. Fewer than 0.5 percent of organizations affected. Lesson: your observability tool holds your secrets now. Treat it like a vault.
+
+Also: cryptography researchers asked Anthropic and OpenAI to stop locking defenders out of their own models. And OpenFace is archiving open weights across swarms so models stop vanishing when hubs pull them.
+
+Through-line: who holds the leash. The models get more capable. The control questions get harder. Who sees what the agent reads, who can change its instructions, who can stop it, who owns the box. Answer those yourself or somebody else already did.
+
+No hype. Just shipped.
+- Bailey
+
+Read the full brief: https://baileyburnsed.dev/blog/daily-tech-brief-2026-12-12/
