@@ -1,0 +1,15 @@
+Daily tech brief is live: Dec 12, 2026
+
+OpenAI shipped GPT-6.3 Astra with a 24h persistent mode ($6.13/task vs $26.54 for Fable 5.2).
+Claude Code blocked a Kindle conversion after scanning Downloads in auto mode.
+GitLab hid agent instructions in every work item, pointing at a file it controls. No off switch.
+Maryland declared a state of emergency, BEACON offline.
+Newsom ordered California to prep AI shutoffs and RSI caps.
+Nvidia told Congress it will lease systems and keep ownership forever.
+PostHog lost 329 AI keys people pasted in plain text traces.
+
+Through-line: who holds the leash?
+
+Full brief: https://baileyburnsed.dev/blog/daily-tech-brief-2026-12-12/
+
+#buildinpublic #AI #agents #cybersecurity #Atlanta #SaaS
