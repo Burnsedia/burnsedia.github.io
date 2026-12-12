@@ -401,6 +401,96 @@ export const serviceLocations: ServiceLocation[] = [
     localContext:
       'Hapeville local shops and small teams work with me to ship maintainable software at a predictable monthly cost.',
   },
+  {
+    slug: 'alpharetta',
+    name: 'Alpharetta',
+    region: 'Georgia',
+    headline: 'Full-Stack Dev & Production AI Agents in Alpharetta, GA',
+    intro:
+      'Flat-rate, async full-stack engineering, IronSource code audits, and private Hermes/OpenClaw AI agent deployments for Alpharetta SaaS teams and growing businesses.',
+    localContext:
+      'Built for Alpharetta and North Fulton tech corridor founders who want senior onshore engineering and hardened self-hosted AI without agency overhead.',
+  },
+  {
+    slug: 'marietta',
+    name: 'Marietta',
+    region: 'Georgia',
+    headline: 'Full-Stack Dev & Private AI Agents in Marietta, GA',
+    intro:
+      'Flat-rate async web/mobile engineering and self-hosted 24/7 AI agent setups for Marietta small businesses, clinics, and service operators.',
+    localContext:
+      'From Marietta Square service firms to Cobb County operators, I deploy private AI workflows and custom software with client-owned infrastructure.',
+  },
+  {
+    slug: 'roswell',
+    name: 'Roswell',
+    region: 'Georgia',
+    headline: 'Full-Stack Dev & AI Automation in Roswell, GA',
+    intro:
+      'Onshore async software engineering, MVP security audits, and private VPS AI agents for Roswell founders and established local businesses.',
+    localContext:
+      'Roswell businesses and professional service teams work with me asynchronously on Trello to replace brittle SaaS wrappers with reliable owned systems.',
+  },
+  {
+    slug: 'sandy-springs',
+    name: 'Sandy Springs',
+    region: 'Georgia',
+    headline: 'Full-Stack Dev & AI Systems in Sandy Springs, GA',
+    intro:
+      'Production AI agent deployments, IronSource MVP security audits, and flat-rate async engineering for Sandy Springs companies and Perimeter teams.',
+    localContext:
+      'Serving Perimeter and Sandy Springs teams that need hardened backend APIs, cloud cost rescues, and 24/7 private AI workflows with strict spend caps.',
+  },
+  {
+    slug: 'decatur',
+    name: 'Decatur',
+    region: 'Georgia',
+    headline: 'Full-Stack Dev & AI Agents in Decatur, GA',
+    intro:
+      'Direct, async-first full-stack development and self-hosted AI automation for Decatur startups, agencies, and independent operators.',
+    localContext:
+      'From Downtown Decatur studios to DeKalb founders launching MVPs, I ship clean Django, Vue, Astro, and Flutter software with zero lock-in.',
+  },
+  {
+    slug: 'midtown-atlanta',
+    name: 'Midtown Atlanta',
+    region: 'Georgia',
+    headline: 'Full-Stack Dev, Audits & AI Agents in Midtown Atlanta, GA',
+    intro:
+      'Async senior engineering, 48-hour IronSource code audits, and hardened private AI agents for Midtown Atlanta startups and Tech Square founders.',
+    localContext:
+      'Built for Midtown and Tech Square teams shipping fast with AI tools that need production-grade auth, cloud cost control, and reliable backend architecture.',
+  },
+  {
+    slug: 'buckhead',
+    name: 'Buckhead',
+    region: 'Georgia',
+    headline: 'Private AI Agents & Software Engineering in Buckhead, Atlanta',
+    intro:
+      'Self-hosted 24/7 AI agents with zero third-party data training and flat-rate onshore development for Buckhead law firms, real estate teams, and advisory practices.',
+    localContext:
+      'Buckhead high-trust firms work with me to automate client intake, CRM follow-ups, and custom internal tools on private infrastructure they fully own.',
+  },
+  {
+    slug: 'dunwoody',
+    name: 'Dunwoody',
+    region: 'Georgia',
+    headline: 'Full-Stack Dev & AI Automation in Dunwoody, GA',
+    intro:
+      'Flat-rate async engineering, IronSource security audits, and self-hosted AI agents for Dunwoody B2B teams and Perimeter businesses.',
+    localContext:
+      'Helping Dunwoody operators cut cloud waste, harden web apps before launch, and deploy private Hermes/OpenClaw agents that run 24/7.',
+  },
+  {
+    slug: 'peachtree-corners',
+    name: 'Peachtree Corners',
+    region: 'Georgia',
+    headline: 'Full-Stack Dev & Production AI Systems in Peachtree Corners, GA',
+    intro:
+      'Onshore async full-stack engineering and hardened private AI agent stacks for Peachtree Corners and Technology Park Atlanta companies.',
+    localContext:
+      'Working with Gwinnett and Tech Park founders, agencies, and CPA/B2B firms to ship reliable software and self-hosted AI workflows at flat rates.',
+  },
 ];
 
 export function getService(id: string): Service | undefined {
