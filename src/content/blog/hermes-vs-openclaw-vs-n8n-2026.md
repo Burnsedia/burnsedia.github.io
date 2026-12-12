@@ -138,7 +138,7 @@ Switching later is less painful than vendors imply. Each project imports the oth
 
 Self-hosting fails in boring ways: no updates, no backups, no spend cap, gateway exposed to the internet. The fix is also boring. Dedicated user. Container or separate VPS. Pairing and approvals on. Hard API spend cap. Logs you can actually read. Updates on a schedule someone owns.
 
-I deploy hardened Hermes and OpenClaw setups on the client's own VPS, private by default, with API spend caps set before go-live and a written handover so you are not dependent on me to operate it. That is the [Production AI Agent Setup](/services/ai-agent-setup/), from $1,500 one-time, delivered async in 3 to 5 business days with a Loom walkthrough and a 30-day warranty. No recurring Zoom calls, no status syncs.
+I deploy hardened Hermes and OpenClaw setups on the client's own VPS, private by default, with API spend caps set before go-live and a written handover so you are not dependent on me to operate it. That is the [Production AI Agent Setup](/services/ai-agent-setup/), from $1,500 one-time, delivered async in 3 to 5 business days with a Loom walkthrough and a 30-day warranty. Everything runs async over Trello and Loom, no standing calls.
 
 If you already run an agent or app and want to know whether it is safe to keep, the [IronSource audit](/services/ironsource-audit/) starts at $750 with a 48 to 72 hour async turnaround and a P0/P1/P2 report. If the roadmap after that is ongoing product work rather than a single install, Unlimited Dev is $4,000 per month, async on Trello, capped at 2 active clients total ([how it works](/services/unlimited-dev/)).
 
