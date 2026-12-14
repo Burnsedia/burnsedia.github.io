@@ -56,6 +56,136 @@
   to = "/services/unlimited-dev/"
   status = 301
 
+# ---------------------------------------------------------------------------
+# Legacy URL recovery: dead URLs still earning GSC impressions (DEP-2).
+# Source: /root/biz_ops/gsc_url_status_t_af3e1f07.json (window 2025-08-16..2026-12-12).
+# Each rule is a single hop to a topically matching live page, never the homepage.
+# Netlify does not shadow existing static files with non-forced rules, so a tag
+# or post that comes back live later still wins over these redirects.
+# ---------------------------------------------------------------------------
+
+# Blog post whose content was promoted into the course (identical article, same pubDate).
+[[redirects]]
+  from = "/blog/how-to-use-django-for-multi-tenant-saas/"
+  to = "/courses/django-saas-foundations/lesson-06-how-to-use-django-for-multi-tenant-saas/"
+  status = 301
+
+# Misspelled slug of a live post.
+[[redirects]]
+  from = "/blog/godot-for-python-programers/"
+  to = "/blog/godot-for-python-programmers/"
+  status = 301
+
+# Blog post promoted into the course as lesson 3.
+[[redirects]]
+  from = "/blog/adding-authentication-with-djoser-and-simplejwt-updated/"
+  to = "/courses/django-saas-foundations/lesson-03-adding-authentication-with-djoser-and-simplejwt/"
+  status = 301
+
+# Rewritten as the autistic-freelancing post (same pubDate, same story).
+[[redirects]]
+  from = "/blog/from-hourly-freelancing-to-ai-automation/"
+  to = "/blog/freelancing-as-a-autistic-developer/"
+  status = 301
+
+# Refreshed and republished under the shorter slug.
+[[redirects]]
+  from = "/blog/7-powerful-ways-to-use-ai-agents-to-make-more-money/"
+  to = "/blog/7-ways-to-use-ai-agents-to-make-money/"
+  status = 301
+
+# No projects collection exists; /products/ is the live shipping page.
+[[redirects]]
+  from = "/projects/"
+  to = "/products/"
+  status = 301
+
+# AI-agent playbooks for small teams consolidated into one guide.
+[[redirects]]
+  from = "/blog/ai-agents-for-solo-teams-playbook/"
+  to = "/blog/the-ai-agent-stack-for-solo-developers/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/how-i-use-ai-as-a-senior-developer/"
+  to = "/blog/the-ai-agent-stack-for-solo-developers/"
+  status = 301
+
+# Self-hosting decision content consolidated into the own-dont-rent series.
+[[redirects]]
+  from = "/blog/self-hosting-playbook-for-small-saas/"
+  to = "/blog/own-dont-rent-the-hidden-cost-of-saas/"
+  status = 301
+
+# Indie SaaS growth positioning now lives in the MVP-to-MRR post.
+[[redirects]]
+  from = "/blog/indie-saas-growth-playbook/"
+  to = "/blog/from-mvp-to-mrr-how-to-productize-your-side-projects/"
+  status = 301
+
+# Dracula app coverage now lives in the dated devlog.
+[[redirects]]
+  from = "/blog/building-dracula-blood-sugar-app/"
+  to = "/blog/dracula-devlog-2026-08-15/"
+  status = 301
+
+# Restaurant ordering guide was a service pitch; send to the services hub.
+[[redirects]]
+  from = "/blog/how-to-increase-sales-to-your-restaurant-with-online-order-manager/"
+  to = "/services/"
+  status = 301
+
+# Dead tag archives (tags are generated from live post tags). Send to the tag index.
+[[redirects]]
+  from = "/tags/twitter/"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/anthropic/"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/tencent/"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/app/"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/full-stack/"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/ai-workflow/"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/booking/"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/developer-business/"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/docker-compose/"
+  to = "/tags/"
+  status = 301
+
+[[redirects]]
+  from = "/tags/social-media/"
+  to = "/tags/"
+  status = 301
+
 [[headers]]
   for = "/sw.js"
   [headers.values]
