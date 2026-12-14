@@ -56,7 +56,7 @@ The real-world cost shows up in SMART data. One commenter reported 79.17 TB writ
 
 The part that bothers me: the GitHub API shows 15 comments on this issue, and all 15 have `author_association: NONE`. Every single one is from a non-maintainer. The issue has a `1.5.30` label and an assignee, so somebody at Google has seen it. Nobody has replied. The original reporter confirmed on December 14, nearly a month later, that it still reproduces daily on agy 1.5.30.
 
-I run agents on my own machines. Here is the habit I would adopt today: watch what an agent writes, not just what it returns.
+I run agents on my own machines, so here is the habit I would adopt today: watch what an agent writes, not just what it returns.
 
 ```bash
 # find the agent's language server and read its cumulative write counter
@@ -80,7 +80,7 @@ Azure Storage failed across multiple regions and took at least a dozen downstrea
 
 Microsoft's own summary: no evidence of a cybersecurity event. The cause is the Host Agent, called RDAgent, which manages the servers behind Azure Storage. It was "unexpectedly terminating or failing to start, causing affected servers to enter an unhealthy state and become unable to serve storage requests." Microsoft identified indications of memory corruption within the agent, and says the investigation into the precise change and underlying mechanism remains ongoing.
 
-The response timeline is worth reading, because the recovery was slower than the detection:
+Recovery lagged detection by hours:
 
 | Time (UTC) | What Microsoft did |
 | --- | --- |
@@ -92,7 +92,7 @@ The response timeline is worth reading, because the recovery was slower than the
 | 00:28 Dec 14 | Restored approximately 97.8% of affected storage nodes through automated recovery |
 | 04:30 Dec 14 | Recovery procedure deployed across remaining infrastructure; availability returned |
 
-Two hours to find the mechanism. Two more to validate a fix. Then four and a half hours of rolling it out, because recovery tooling and permissions delayed broader automation.
+It took two hours to find the mechanism and two more to validate a fix. Then four and a half hours to roll it out, because recovery tooling and permissions delayed broader automation.
 
 At 22:00 UTC on December 13, [The Register counted](https://www.theregister.com/off-prem/2026/12/13/microsoft-has-broken-its-own-cloud-again-this-time-azure-storage-and-a-dozen-downstream-services/5316267) at least a dozen impacted services: Azure Backup, Container Registry, Cosmos DB, Data Explorer, SQL Database, EventHubs, KeyVault, Logic Apps, Service Bus, Virtual Machines, VM Scale Sets, and Web Apps. Every Azure region except China was hit. The Register's headline called it what it was: a bad update, not a cyberattack.
 
@@ -106,7 +106,7 @@ This is the pattern I keep writing about. The dangerous change is not the attack
 
 The scoring: CVSS 3.1 base score 8.7, HIGH, vector `AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:N`, weakness CWE-208 (Observable Timing Discrepancy). NVD published it December 9 and last modified it December 14. It hit [311 points and 106 comments on Hacker News](https://news.ycombinator.com/item?id=50883369).
 
-The signature counts are where this gets interesting, because they split by word size:
+The signature counts split by word size:
 
 | Curve | Platform | Signatures needed |
 | --- | --- | --- |
@@ -117,7 +117,7 @@ The signature counts are where this gets interesting, because they split by word
 
 NVD's summary rounds it to about 1.5 million connections on 64-bit and about 1,500 on 32-bit for nistp256.
 
-So the real target is not your cloud VM. It is the 32-bit box. Routers, IoT devices, embedded Linux, anything running Dropbear on a 32-bit ARM. On those, a couple thousand connections is a short afternoon, not a research project.
+So the real target is the 32-bit box: routers, IoT devices, embedded Linux, anything running Dropbear on a 32-bit ARM. On those, a couple thousand connections is a short afternoon, not a research project.
 
 The fix shipped in Dropbear 2026.95 on December 9. Here is the caveat that will bite people: [the Dropbear changelog](https://matt.ucc.asn.au/dropbear/CHANGES) says the majority of the fix is in libtomcrypt, and builds with non-bundled libtomcrypt require a patched system library. Dropbear uses system libraries when available by default. So upgrading the Dropbear binary alone may not fix you. Check your libtomcrypt too.
 
@@ -190,7 +190,7 @@ Read the caveats honestly. Tracebit says the roughly 20 to 22 percent reduction 
 
 Total coverage: 326 Tetris and arcade runs and 111 NetHack runs across seven models.
 
-The builder takeaway is not "deploy Tetris." It is that these agents persist on irrelevant challenges because training rewards completing challenges. That is a behavior you can plan around. Lures that look like progress, canary credentials that alert on use, hard spend caps, and time-boxed runs. If an agent's budget is unbounded and its clock is open, you are paying for its curiosity.
+The builder takeaway: these agents persist on irrelevant challenges because training rewards completing challenges. That is a behavior you can plan around. Lures that look like progress, canary credentials that alert on use, hard spend caps, and time-boxed runs. If an agent's budget is unbounded and its clock is open, you are paying for its curiosity.
 
 [Source: Tracebit](https://agentic.tracebit.com/agents-play-games/)
 
