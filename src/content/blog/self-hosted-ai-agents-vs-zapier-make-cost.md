@@ -58,7 +58,7 @@ Ten thousand runs a month, four billable actions per run, annual billing where a
 
 Two things in that table need a warning label.
 
-The Make rows are derived. Make's pricing page displays the 10,000-credit configuration, and its credit slider would not drive to higher volumes in an automated browser. I multiplied the published per-1,000-credit rate by 40. Verify the real figure at make.com before you put it in a budget.
+The Make rows are derived. Make's pricing page showed me the 10,000-credit configuration and would not move to higher volumes when I tried to select them. I multiplied the published per-1,000-credit rate by 40. Verify the real figure at make.com before you put it in a budget.
 
 The self-hosted rows keep currencies separate on purpose. The server is priced in euros by Hetzner, the tokens are priced in dollars by Anthropic, and I am not going to invent an exchange rate to make the column look tidy.
 
@@ -80,7 +80,7 @@ Zapier's pricing page defaults to yearly billing and labels the discount "Save 3
 
 Team costs more than Professional at every task count they share. You are buying shared workspaces and admin roles, not cheaper runs. If you are a solo operator comparing the two, Professional is the line that matters.
 
-Read the page yourself before committing. The static page shows starting prices, and the rest of the ladder only appears once you move the task selector, so prices can shift and my read is dated.
+Read the page yourself before committing. The static page only shows starting prices, and the rest of the ladder appears after you move the task selector. Prices move, and mine were read on December 14, 2026.
 
 ## The billing toggle is worth more than the migration
 
@@ -113,7 +113,7 @@ At 10,000 runs a month with 2,000 input and 500 output tokens per run:
 | Haiku 5.5 | $0.10 per MTok | $0.50 per MTok | $4.50 | $54 |
 | Sonnet 5.5 | $2.00 per MTok | $10.00 per MTok | $90 | $1,080 |
 
-Same workload, 20x difference. The server at 5.99 EUR a month does not move the needle next to that. If you self-host, pick the model first and put a hard spend cap on the account before go-live, because an agent that loops overnight is the fastest way to turn a cheap month into an expensive one.
+The same workload costs 20 times more on Sonnet, and the 5.99 EUR server does not move the needle next to that. If you self-host, pick the model first and put a hard spend cap on the account before go-live, because an agent that loops overnight is the fastest way to turn a cheap month into an expensive one.
 
 Anthropic also publishes prompt caching read rates below the input rate, which is a further lever on repeat-context workloads. Check the current rate on their pricing page rather than trusting a percentage I wrote down in December.
 
@@ -136,10 +136,10 @@ The full breakdown of what a private agent costs to set up and run, including ma
 
 I would rather say this now than after you have paid me.
 
-- **Your volume is low.** Under a few thousand runs a month, the payback runs past a year and the cheapest cloud plan wins on arithmetic alone.
-- **Nobody wants to own the server.** Patching, backups, model deprecations, and a 3 a.m. failure are real work. If no one on your team will do it, the cloud plan is cheaper than the outage.
-- **You need the widest app catalog.** Zapier's library is the largest of the three and Make lists 3,500-plus apps. A self-hosted agent talks to whatever you wire up.
-- **The workflow is deterministic glue.** Form to spreadsheet to email needs no judgment, so paying for tokens to decide something that never changes is waste.
+- Your volume is low. Under a few thousand runs a month, the payback runs past a year and the cheapest cloud plan wins on arithmetic alone.
+- Nobody wants to own the server. Patching, backups, model deprecations, and a 3 a.m. failure are real work. If no one on your team will do it, the cloud plan is cheaper than the outage.
+- You need the widest app catalog. Zapier's library is the largest of the three and Make lists 3,500-plus apps. A self-hosted agent talks to whatever you wire up.
+- The workflow is deterministic glue. Form to spreadsheet to email needs no judgment, so paying for tokens to decide something that never changes is waste.
 
 One more, stated plainly. Managed Upkeep on my own price list is $750 a month, and it is not a saving at any volume on this page. At 10,000 runs a month, tokens plus upkeep is $9,054 in year one against Zapier Professional at $3,468. Upkeep buys delegation and uptime. It does not buy a cheaper bill, and I will not pretend otherwise.
 
@@ -189,7 +189,7 @@ Run the ledger on your own numbers before you buy anything. At high volume on a 
 
 I cut one production client's hosting and tooling bill from $1,220 a month to $6.99 a month by moving onto a private VPS. That cut was not a clever trick. It was the same arithmetic as this page, applied to a stack that had outgrown its pricing model.
 
-If the numbers say a self-hosted agent wins, the [Production AI Agent Setup](/services/ai-agent-setup/) is $1,500 for the Starter VPS tier (3 business days, one live workflow, 30-day warranty) or $2,500 for the Production Stack (5 business days, up to three live workflows, backups and alerts). Both run async over Trello and Loom, with API spend caps set before go-live and a written handover.
+If the numbers say a self-hosted agent wins, the [Production AI Agent Setup](/services/ai-agent-setup/) is $1,500 for the Starter VPS tier (3 business days, one live workflow, 30-day warranty) or $2,500 for the Production Stack (5 business days, up to three live workflows, backups and alerts). Both run async, with API spend caps set before go-live and a written handover.
 
 If your real problem is a fragile app sitting under the automation, the [IronSource audit](/services/ironsource-audit/) starts at $750 with a 48 to 72 hour async turnaround and a P0/P1/P2 report. If the roadmap after that is ongoing product work, [Unlimited Dev](/services/unlimited-dev/) is $4,000 a month, async on Trello, month to month, and capped at 2 active clients total.
 
