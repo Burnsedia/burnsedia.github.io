@@ -13,7 +13,7 @@ faq:
   - question: "What is the monthly cost of running a self-hosted AI agent?"
     answer: "A small VPS is about $5 to $7 per month, more with 4 GB of headroom. Model tokens are billed by the provider and for a service business running a few hundred jobs a month a realistic floor is $10 to $40. Hermes Agent and OpenClaw are MIT licensed, so there is no software fee. If the agent sends SMS or makes calls, add the messaging provider, which is roughly $0 to $40 per month."
   - question: "Is self-hosting an AI agent cheaper than ChatGPT seats?"
-    answer: "Usually not on price alone at small headcount. ChatGPT Business is $20 per seat per month on annual billing, so three seats are $60 a month and $720 a year. A $1,500 setup plus $47 a month of running cost is $2,064 in year one, which is about 25 months of three seats. Self-hosting wins on data ownership, on not being subject to a vendor's price or policy changes, and on workflows a seat cannot do, not on the arithmetic."
+    answer: "Usually not on price alone at small headcount. ChatGPT Business is $20 per seat per month on annual billing, so three seats are $60 a month and $720 a year. A $1,500 setup plus $47 a month of running cost is $2,064 in year one, which is about 34 months of three seats at $60 a month. Self-hosting wins on data ownership, on not being subject to a vendor's price or policy changes, and on workflows a seat cannot do, not on the arithmetic."
   - question: "What is included in a $1,500 AI agent setup?"
     answer: "The Starter VPS tier: a hardened Linux VPS on Hetzner, Fly.io, or DigitalOcean with Docker, TLS, and a firewall; the Hermes Agent or OpenClaw runtime configured with isolated secrets; hard LLM and API spend caps with usage alerts set before go-live; one live production workflow with a runbook, a Loom handoff, and a 30-day warranty. Delivered in 3 business days. It does not include ongoing maintenance, which is the separate $750 per month tier."
   - question: "What does managed upkeep for an AI agent cost?"
@@ -36,7 +36,7 @@ Every estimate I read covers two of these. The third is where the surprise lives
 
 **2. Model tokens.** The agent runtime is free. Hermes Agent and OpenClaw are MIT licensed. You rent the model by the token from Anthropic, Google, OpenAI, or an open-model host. For a service business running a few hundred jobs a month, a realistic floor is $10 to $40. This number depends entirely on how chatty your agent is, which is why a hard cap belongs on the account before go-live, not after the first bill.
 
-**3. Maintenance.** Patching, backups, model deprecations, integrations that change their API at 2 a.m. That is $0 if you do it yourself and $750 per month if I do it. A published cost analysis puts developer maintenance time at $150 to $300 a month even for a hobby-grade self-hosted setup, so the zero is optimistic unless you already run servers.
+**3. Maintenance.** Patching, backups, model deprecations, integrations that change their API at 2 a.m. That is $0 if you do it yourself and $750 per month if I do it. The zero is only real if you do the work yourself: patching, backups, and model changes are a few hours a month even on a hobby-grade setup, and those hours are the price you are not paying someone else.
 
 ## What the market charges, and what we charge
 

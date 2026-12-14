@@ -1,6 +1,6 @@
 ---
 title: "AI Missed-Call and Lead Follow-Up for Atlanta Plumbers and HVAC Shops"
-description: "How Atlanta multi-truck plumbing and HVAC shops stop losing missed calls. What we found scanning 74 trades businesses, what a self-hosted agent costs against a $199 to $797 a month seat, and what actually gets booked."
+description: "How Atlanta multi-truck plumbing and HVAC shops stop losing missed calls. What we found scanning 74 trades businesses, what a self-hosted agent costs against a $197 to $797 a month seat, and what actually gets booked."
 seoTitle: "AI Missed-Call Automation for Atlanta Plumbers and HVAC"
 seoDescription: "How Atlanta plumbing and HVAC shops stop losing missed calls: what we found scanning 74 trades businesses, and self-hosted cost vs a $197 to $797/mo seat."
 pubDate: "2026-12-14"
@@ -10,8 +10,8 @@ schema: "article"
 faq:
   - question: "How much does AI missed-call automation cost for an HVAC company?"
     answer: "Two models. The SaaS seat model runs $29 per user per month at Doug, $197 to $797 per month at Handled, $297 to $597 per month at AirLeads Pro, and $497 per month plus a one-time setup at FreshLeads, all verified 2026-12-14. The self-hosted model is a one-time setup of $1,500 to $2,500 on a server you own, plus roughly $15 to $50 a month of server and token cost, with optional $750 per month upkeep. At $397 a month the self-hosted setup breaks even in month 5. At $29 per user it does not break even inside 10 years for one user."
-  - question: "Is a self-hosted AI agent better than a $299 a month answering service?"
-    answer: "It depends on the seat price and what you want to own. At $397 a month, a $1,500 one-time setup plus $47 a month of running cost is cheaper from month 5 onward and you keep the server, the code, and the data. At $29 per user per month it is not a money decision at all. Buy the cheap seat if the missed-call text-back is all you need. Own the stack if you want the agent wired into your CRM, your pricing, and your after-hours rules, and you do not want a vendor's price change to be your problem."
+  - question: "Is a self-hosted AI agent better than a $297 a month answering service?"
+    answer: "It depends on the seat price and what you want to own. At $297 a month, a $1,500 one-time setup plus $47 a month of running cost is cheaper from month 6 onward, and you keep the server, the code, and the data. At $397 a month it is month 5. At $29 per user per month it is not a money decision at all. Buy the cheap seat if the missed-call text-back is all you need. Own the stack if you want the agent wired into your CRM, your pricing, and your after-hours rules, and you do not want a vendor's price change to be your problem."
   - question: "How fast does a missed-call text back need to send?"
     answer: "Within a minute. The reason a missed-call text works is that the caller is still holding the phone and still deciding between you and the next name on the list. A text that lands two hours later is a follow-up, and it competes with every other follow-up in their inbox. Build the first version to fire within 60 seconds of the missed call and measure the reply rate before you add anything else."
   - question: "Can an AI agent book jobs into ServiceTitan?"
