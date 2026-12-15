@@ -55,8 +55,6 @@ Two new components, one new page, and a net deletion on the newsletter page. The
 
 ## The gap this closed
 
-This is the part worth reading, so it gets the most words.
-
 Yesterday's devlog ended with a site that had content and no funnel. The numbers were measured on live HTML at 2026-12-14 12:35 UTC and they were ugly: the homepage and `/services/` had zero Calendly links, zero forms, zero inputs, zero mailto, and `/contact/` returned 404. A blog post used as a control already carried 1 Calendly link. The content was converting and the storefront was not.
 
 | Page | Before (2026-12-14 12:35 UTC) | After (2026-12-15 23:06 UTC) |
@@ -72,8 +70,6 @@ Every non-blog session used to dead-end. Now the two highest-internal-link pages
 The conversion bet is in `HomeHero.astro`. The old primary button was "Work With Me" pointing at `/services/`, which is a browse page, not a decision. The new primary is the booking CTA. `/services/` is demoted to an outline button relabeled "See Services & Pricing", and "Follow My Builds" dropped from `btn-outline btn-accent` to `btn-ghost`. I would rather send a warm visitor straight to a calendar than to a pricing grid they have to read twice.
 
 ## One CTA component, not three copies
-
-The engineering takeaway is the reusable part.
 
 `BookingCta.astro` imports `INTRO_CALL_URL` from `src/consts.ts` (`https://calendly.com/baileyburnsed/15min`, line 14) and takes four props. Every instance carries the same tracking attributes with different values, so one link definition gives you per-page, per-slot attribution:
 
@@ -102,7 +98,7 @@ const { source, placement, label = 'Book a 15-min call', variant = 'primary' } =
 </a>
 ```
 
-Three call sites, three placements: `home_hero_book_call`, `services_hero_book_call`, `contact_hero_book_call`. No copy-pasted Calendly URLs to drift out of sync.
+Three call sites, three placements: `home_hero_book_call`, `services_hero_book_call`, `contact_hero_book_call`. The Calendly URL is defined once in `consts.ts` instead of pasted into three files where it can drift.
 
 `NewsletterInlineForm.astro` does the same job for email capture. The form that already worked on `/newsletter/` got extracted into one component, and `newsletter.astro` lost 33 lines of duplicated markup and now renders the component. The homepage email section is a new 16-line wrapper around it. That is a real de-duplication, not a rewrite.
 
@@ -117,7 +113,7 @@ Measured on served HTML between 23:06 and 23:08 UTC, after the merge:
 | `/services/` | 28 chars | 204 chars | 1 | 1 | 0 | 0 | 0 |
 | `/newsletter/` | 51 chars | 141 chars | 1 | 0 | 0 | 1 | 0 |
 
-`/contact/` also serves a canonical pointing at `https://baileyburnsed.dev/contact/` and BreadcrumbList JSON-LD (Home, then Contact). Zero em dashes and zero en dashes on all four pages.
+`/contact/` also serves a canonical pointing at `https://baileyburnsed.dev/contact/` and BreadcrumbList JSON-LD (Home, then Contact).
 
 `https://baileyburnsed.dev/sitemap-0.xml` returns 200 with 274 `<loc>` entries, and `/contact/` is one of them. PR #208's body reported 259 pages from `npm run build`. Those two numbers measure different things: built pages versus sitemap URL entries. I am not treating them as the same count.
 
@@ -137,7 +133,7 @@ An Internet Archive snapshot of `/newsletter/` from 2026-06-17, months before th
 
 ## What is next
 
-Short list. Nothing is queued that is not already a public commit.
+Nothing is queued that is not already a public commit. Three items:
 
 - [Issue #188](https://github.com/Burnsedia/burnsedia.github.io/issues/188) is the obvious next block: Stripe Payment Links, 3-question Calendly intake, capacity badge.
 - Ship the two posts that are sitting untracked in my working tree. Drafted is not shipped.
