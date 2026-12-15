@@ -36,6 +36,7 @@ const mobileNavClass = (href: string) =>
           <li><a class={mobileNavClass('/products')} href="/products/" aria-current={isActive('/products') ? 'page' : undefined}>Products</a></li>
           <li><a class={mobileNavClass('/stack')} href="/stack/" aria-current={isActive('/stack') ? 'page' : undefined}>Stack &amp; Skills</a></li>
           <li><a class={mobileNavClass('/card')} href="/card/" aria-current={isActive('/card') ? 'page' : undefined}>Card</a></li>
+          <li><a class={mobileNavClass('/contact')} href="/contact/" aria-current={isActive('/contact') ? 'page' : undefined}>Contact</a></li>
           <li><a class={mobileNavClass('/socials')} href="/socials" aria-current={isActive('/socials') ? 'page' : undefined}>Socials</a></li>
           <li><a class={mobileNavClass('/legal')} href="/legal" aria-current={isActive('/legal') ? 'page' : undefined}>Legal</a></li>
         </ul>
@@ -48,8 +49,9 @@ const mobileNavClass = (href: string) =>
       <a href="/blog" class={navClass('/blog')} aria-current={isActive('/blog') ? 'page' : undefined}>Build Log</a>
       <a href="/products/" class={navClass('/products')} aria-current={isActive('/products') ? 'page' : undefined}>Products</a>
       <a href="/stack/" class={navClass('/stack')} aria-current={isActive('/stack') ? 'page' : undefined}>Stack &amp; Skills</a>
-      <a href="/card/" class={navClass('/card')} aria-current={isActive('/card') ? 'page' : undefined}>Card</a>
+      <a href="/card/" class={navClass('/card/')} aria-current={isActive('/card/') ? 'page' : undefined}>Card</a>
       <a href="/socials" class={navClass('/socials')} aria-current={isActive('/socials') ? 'page' : undefined}>Socials</a>
+      <a href="/contact/" class={navClass('/contact/')} aria-current={isActive('/contact/') ? 'page' : undefined}>Contact</a>
       <div class="inline-block shrink-0 cta-bump">
         <div class="aura aura-dual aura-md text-secondary bg-base-300 duration-3000 rounded-field">
           <a href="/services/" class="btn btn-primary text-sm whitespace-nowrap" aria-current={isActive('/service') || isActive('/services') ? 'page' : undefined} data-track-event="work_with_me_click" data-track-source="global_nav" data-track-placement="header_desktop_work_with_me" data-track-label="work-with-me">Work With Me</a>

@@ -1,0 +1,16 @@
+---
+import NewsletterInlineForm from '../shared/NewsletterInlineForm.astro';
+import { NEWSLETTER_DESCRIPTION, NEWSLETTER_NAME } from '../../consts';
+---
+
+<section class="w-full py-16 md:py-20">
+  <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="rounded-box border border-primary/40 bg-base-200 p-6 sm:p-8" data-anim="reveal">
+      <p class="font-mono text-xs uppercase tracking-wider text-primary mb-2">1 Real Deployment Story / Week</p>
+      <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">{NEWSLETTER_NAME}</h2>
+      <p class="text-lg text-base-content/70 max-w-2xl leading-relaxed mb-4">{NEWSLETTER_DESCRIPTION}</p>
+      <NewsletterInlineForm source="home" placement="home_newsletter_form" />
+      <p class="mt-3 text-xs text-base-content/60">Unsubscribe anytime. No spam.</p>
+    </div>
+  </div>
+</section>

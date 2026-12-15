@@ -1,0 +1,38 @@
+---
+import { INTRO_CALL_URL } from '../../consts';
+
+interface Props {
+  source: string;
+  placement: string;
+  label?: string;
+  variant?: 'primary' | 'outline';
+  class?: string;
+}
+
+const {
+  source,
+  placement,
+  label = 'Book a 15-min call',
+  variant = 'primary',
+  class: className = '',
+} = Astro.props as Props;
+
+const buttonClass = variant === 'primary' ? 'btn btn-primary' : 'btn btn-outline btn-accent';
+---
+
+<div class={`inline-block cta-bump ${className}`}>
+  <div class="aura aura-dual aura-lg text-secondary bg-base-300 duration-3000 rounded-field">
+    <a
+      href={INTRO_CALL_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      class={buttonClass}
+      data-track-event="book_call_click"
+      data-track-source={source}
+      data-track-placement={placement}
+      data-track-label="book-15min-call"
+    >
+      {label}
+    </a>
+  </div>
+</div>

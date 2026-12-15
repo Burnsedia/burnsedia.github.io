@@ -1,0 +1,167 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/shared/PageHeader.astro';
+import BookingCta from '../components/shared/BookingCta.astro';
+import NewsletterInlineForm from '../components/shared/NewsletterInlineForm.astro';
+import { NEWSLETTER_DESCRIPTION, NEWSLETTER_NAME } from '../consts';
+
+const CONTACT_EMAIL = 'mail@baileyburnsed.dev';
+
+const baseUrl = Astro.site?.toString() ?? 'https://baileyburnsed.dev';
+const toAbsoluteUrl = (path: string) => new URL(path, baseUrl).toString();
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: toAbsoluteUrl('/') },
+    { '@type': 'ListItem', position: 2, name: 'Contact', item: toAbsoluteUrl('/contact/') },
+  ],
+};
+
+const channels = [
+  {
+    label: 'GitHub',
+    handle: '@Burnsedia',
+    href: 'https://github.com/Burnsedia',
+    detail: 'Public repos, commits, and open-source tooling.',
+    platform: 'github',
+  },
+  {
+    label: 'LinkedIn',
+    handle: 'Bailey Burnsed',
+    href: 'https://www.linkedin.com/in/bailey-burnsed-50051115a/',
+    detail: 'Work history and professional referrals.',
+    platform: 'linkedin',
+  },
+  {
+    label: 'X',
+    handle: '@baileyburnsed',
+    href: 'https://x.com/baileyburnsed',
+    detail: 'Build updates and self-hosted AI experiments.',
+    platform: 'x',
+  },
+];
+---
+
+<BaseLayout
+  title="Contact Bailey Burnsed | Book a 15-min call"
+  description="Book a 15-min call or email Bailey Burnsed directly. Flat-rate, async-first web, AI, and SaaS engineering work for Atlanta and remote teams."
+  canonical="/contact/"
+>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+
+  <PageHeader
+    eyebrow="Contact"
+    title="Contact Bailey Burnsed"
+    description="Two ways in: book the 15 minutes on the calendar, or send an email. After that, work runs async in writing, with no recurring status meetings."
+    typingPrefix="Reach out about"
+    typingPhrases={['A code audit', 'AI agent setup', 'A build project', 'A clear quote']}
+  >
+    <div class="py-6 flex flex-wrap items-center gap-4">
+      <BookingCta source="contact" placement="contact_hero_book_call" />
+      <a
+        href={`mailto:${CONTACT_EMAIL}`}
+        class="btn btn-outline btn-accent"
+        data-track-event="email_click"
+        data-track-source="contact"
+        data-track-placement="contact_hero_email"
+        data-track-label="email-direct"
+      >
+        {CONTACT_EMAIL}
+      </a>
+    </div>
+  </PageHeader>
+
+  <section class="w-full pb-8 md:pb-12">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-5 md:grid-cols-2">
+        <article class="card bg-base-200 border border-primary/50">
+          <div class="card-body gap-4">
+            <p class="font-mono text-xs uppercase tracking-wider text-primary">Fastest path</p>
+            <h2 class="card-title text-2xl">Book a 15-min call</h2>
+            <p class="text-base-content/80">
+              Fifteen minutes on the calendar. Bring your stack, your deadline, and the numbers you already know. You leave with a straight answer and a fixed price, or an honest no.
+            </p>
+            <ul class="space-y-2 text-sm text-base-content/75">
+              <li>One call to scope the work, then async from there</li>
+              <li>Written follow-up with scope, price, and timeline</li>
+              <li>No recurring check-in calls, no account manager layer</li>
+            </ul>
+            <div class="pt-2">
+              <BookingCta source="contact" placement="contact_card_book_call" variant="outline" />
+            </div>
+          </div>
+        </article>
+
+        <article class="card bg-base-200 border border-base-content/10">
+          <div class="card-body gap-4">
+            <p class="font-mono text-xs uppercase tracking-wider text-base-content/55">Email</p>
+            <h2 class="card-title text-2xl">Send a message instead</h2>
+            <p class="text-base-content/80">
+              Prefer writing it out? Email works. Include what you are building, what is broken, and your rough budget, and you will get a reply with the next step.
+            </p>
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              class="link link-primary font-mono text-sm break-all"
+              data-track-event="email_click"
+              data-track-source="contact"
+              data-track-placement="contact_card_email"
+              data-track-label="email-direct"
+            >
+              {CONTACT_EMAIL}
+            </a>
+            <p class="text-xs text-base-content/60">
+              Based in Atlanta, GA. Working with teams across the US, remote and async.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="w-full pb-8 md:pb-12">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-6">Or follow the builds first</h2>
+      <div class="grid gap-5 md:grid-cols-3">
+        {channels.map((channel) => (
+          <a
+            href={channel.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="card bg-base-200 hover:bg-base-300 border border-base-content/10 hover:border-primary transition group"
+            data-track-event="social_follow_click"
+            data-track-source="contact"
+            data-track-placement="contact_social_follow"
+            data-track-platform={channel.platform}
+            data-track-label={`${channel.platform}-follow`}
+          >
+            <div class="card-body p-6 gap-3">
+              <div class="flex items-center justify-between font-mono text-xs text-base-content/55">
+                <span>{channel.handle}</span>
+                <span class="group-hover:text-primary transition" aria-hidden="true">&#8599;</span>
+              </div>
+              <h3 class="card-title text-xl group-hover:text-primary transition-colors">{channel.label}</h3>
+              <p class="text-sm text-base-content/75 leading-relaxed">{channel.detail}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+      <p class="text-sm text-base-content/65 mt-6">
+        Want the long version of the offers first? Start at <a href="/services/" class="link link-secondary">/services</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="w-full pb-16 md:pb-20">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="rounded-box border border-primary/40 bg-base-200 p-6 sm:p-8">
+        <p class="font-mono text-xs uppercase tracking-wider text-primary mb-2">1 Real Deployment Story / Week</p>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">{NEWSLETTER_NAME}</h2>
+        <p class="text-lg text-base-content/70 max-w-2xl leading-relaxed mb-4">{NEWSLETTER_DESCRIPTION}</p>
+        <NewsletterInlineForm source="contact" placement="contact_newsletter_form" />
+        <p class="mt-3 text-xs text-base-content/60">Unsubscribe anytime. No spam.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AgentPlatformLogos from '../../components/shared/AgentPlatformLogos.astro';
+import BookingCta from '../../components/shared/BookingCta.astro';
 import { services } from '../../data/services';
 import { SITE_TITLE } from '../../consts';
 
@@ -44,8 +45,17 @@ const itemListSchema = {
       <h1 class="text-3xl sm:text-5xl font-bold tracking-tight mb-4">
         Services
       </h1>
-      <p class="text-lg text-base-content/75 max-w-3xl mb-10">
+      <p class="text-lg text-base-content/75 max-w-3xl mb-6">
         Three ways to work with me. Everything is flat-rate, onshore, and async by default. Pick the scope that fits where you are right now.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-4 mb-8">
+        <BookingCta source="services" placement="services_hero_book_call" />
+        <a href="/contact/" class="btn btn-ghost">Other ways to reach me</a>
+      </div>
+
+      <p class="text-sm text-base-content/65 max-w-2xl mb-10">
+        Not sure which scope fits? Book the 15 minutes, bring your numbers, and I will tell you straight. If the answer is that you do not need any of this yet, you get that answer for free.
       </p>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">

@@ -1,0 +1,58 @@
+---
+import { NEWSLETTER_CTA_LABEL } from '../../consts';
+
+interface Props {
+  source: string;
+  placement: string;
+  buttonLabel?: string;
+  class?: string;
+}
+
+const {
+  source,
+  placement,
+  buttonLabel = NEWSLETTER_CTA_LABEL,
+  class: className = '',
+} = Astro.props as Props;
+---
+
+<form
+  name="newsletter"
+  method="POST"
+  data-netlify="true"
+  action="/thank-you"
+  class={`join join-vertical sm:join-horizontal w-full sm:w-auto pt-2 ${className}`}
+  data-track-source={source}
+  data-track-placement={placement}
+>
+  <input type="hidden" name="form-name" value="newsletter" />
+  <div class="w-full sm:w-auto">
+    <label class="input validator join-item w-full sm:w-72">
+      <svg
+        class="h-[1em] opacity-50"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+      >
+        <g
+          stroke-linejoin="round"
+          stroke-linecap="round"
+          stroke-width="2.5"
+          fill="none"
+          stroke="currentColor"
+        >
+          <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+        </g>
+      </svg>
+      <input
+        type="email"
+        name="email"
+        autocomplete="email"
+        placeholder="you@company.com"
+        required
+      />
+    </label>
+    <div class="validator-hint hidden">Enter valid email address</div>
+  </div>
+  <button type="submit" class="btn btn-primary join-item">{buttonLabel}</button>
+</form>
