@@ -22,7 +22,7 @@ faq:
     answer: "A migration like this is a few days of senior engineering work: inventory, containerize, CI/CD, cut over, decommission. My [Unlimited Dev](/services/unlimited-dev/) partnership is $4,000 a month flat, async on Trello, month to month with zero lock-in, and capped at 2 active clients. If you want the assessment first, the [IronSource audit](/services/ironsource-audit/) starts at $750 with a 48 to 72 hour turnaround and tells you exactly what your stack would take."
 ---
 
-**TL;DR:** A production client SaaS ran on a $1,220/month managed cloud stack. We moved it to a $6.99/month private VPS: 2 vCPU, 8 GB RAM, 100 GB NVMe, 8 TB bandwidth. Same GitHub Actions push-to-deploy pipeline, same shipping speed, 99.4% less spend. Below is the full line-item teardown, migration playbook, and the trade-offs.
+**TL;DR:** A production client SaaS ran on a $1,220/month managed cloud stack. We moved it to a $6.99/month private VPS: 2 vCPU, 8 GB RAM, 100 GB NVMe, 8 TB bandwidth. Same GitHub Actions push-to-deploy pipeline, same shipping speed, 99.4% less spend.
 
 ## The bill that broke the budget
 
@@ -37,7 +37,7 @@ The client is a real production SaaS. Paying customers, real uptime expectations
 | CI minutes | Platform-hosted build minutes | $40 |
 | **Total** | | **$1,220** |
 
-Fewer than 100 daily users. Under 100. The app was not big. The *pricing model* was big. Every line item charged for elasticity, redundancy, and platform convenience that this workload never touched. That is the whole story in one sentence: they were paying enterprise-grade bills for a workload that fit on one machine.
+Fewer than 100 daily users. The app was not big. The *pricing model* was big. Every line item charged for elasticity, redundancy, and platform convenience that this workload never touched. They were paying enterprise-grade bills for a workload that fit on one machine.
 
 ## Why managed cloud pricing stops making sense at this size
 
@@ -51,7 +51,7 @@ Do the per-unit math on the actual numbers above:
 - The replacement VPS gave **8 GB of RAM for $6.99 total**, under $0.90 per GB, with CPU, NVMe disk, and 8 TB bandwidth included.
 - Same ratio on compute: the platform hosted the app on capacity that a 2 vCPU box handles fine, at 50 to 90 times the VPS rate per unit of RAM and bandwidth.
 
-That gap is not a promotion. It is what unbundled pricing looks like when you stop buying things you do not need. CloudZero's own cost research makes the same point from the vendor-neutral side: most cloud waste comes from overprovisioned and unused capacity, not from the sticker price of any single service ([cloudzero.com/blog/reduce-cloud-costs](https://www.cloudzero.com/blog/reduce-cloud-costs/)).
+That gap is what unbundled pricing looks like when you stop buying capacity you do not need, not a promotional discount. CloudZero's own cost research makes the same point from the vendor-neutral side: most cloud waste comes from overprovisioned and unused capacity, not from the sticker price of any single service ([cloudzero.com/blog/reduce-cloud-costs](https://www.cloudzero.com/blog/reduce-cloud-costs/)).
 
 ## The $6.99 target stack
 
@@ -70,7 +70,7 @@ One box, five containers, one pipeline. No managed services, no per-minute meter
 
 ## The migration playbook (step by step)
 
-This is the numbered version I hand to founders who want to brief their engineer:
+Here is the numbered version I hand to founders who want to brief their engineer:
 
 1. **Inventory every line item.** Open the billing dashboard, screenshot everything, and tag each line as "compute I use," "elasticity I do not use," or "ops convenience I can replace." The bill becomes a spec sheet.
 2. **Containerize the app.** Dockerfile for the app, docker-compose for app plus Postgres plus Caddy. No platform-specific magic left in the code. If it only runs on the old platform, it is not done.
@@ -96,7 +96,7 @@ The citable centerpiece. Same app, same team, same shipping cadence:
 | VPS itself | $0 | $6.99 | n/a |
 | **Total** | **$1,220** | **$6.99** | **99.4%** |
 
-Deploy speed did not change. Push to main, GitHub Actions builds, the container updates, the site is live in about two minutes. The team did not give up shipping velocity to save money, and that is the part most cost-cutting stories get wrong.
+Deploy speed did not change. Push to main, GitHub Actions builds, the container updates, the site is live in about two minutes. The team kept its shipping velocity while cutting the bill, which is the part most cost-cutting stories get wrong.
 
 For context against published cases, this is the largest verified reduction in the set I could confirm:
 
@@ -112,7 +112,7 @@ Every one of those stories follows the same shape: predictable workload, managed
 
 ## Push-to-deploy survived the move
 
-This is the code that kept the developer experience identical. docker-compose on the VPS:
+Here is the code that kept the developer experience identical. docker-compose on the VPS:
 
 ```yaml
 # docker-compose.yml on the VPS
@@ -146,14 +146,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: docker build -t ghcr.io/your-org/your-app:${{ github.sha }} .
-      - run: docker push ghcr.io/your-org/your-app:${{ github.sha }}
+      - run: docker build -t ghcr.io/your-org/your-app:$GITHUB_SHA .
+      - run: docker push ghcr.io/your-org/your-app:$GITHUB_SHA
       - name: Deploy to VPS
         run: |
           ssh deploy@vps "cd /opt/app && docker compose pull app && docker compose up -d app"
         env:
-          SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          SSH_KEY: $VPS_SSH_KEY
 ```
+
+`VPS_SSH_KEY` is a repository secret mapped into the job environment, so no key material ever sits in the workflow file.
 
 Push to main. Image built, pushed, pulled on the box, container restarted. Watchtower handles the schedule, the workflow handles the trigger, and nobody on the team learns a new deploy ritual. If you want the how-to version of the underlying stack, I wrote it up in [the $5 VPS stack that scales to the cloud](/blog/the-5-dollar-vps-stack-that-scales-to-the-cloud/) and [the $5 fly.io stack](/blog/5-dollar-flyio-stack/).
 
@@ -164,10 +166,10 @@ Savings are real. So is the list of what left the building:
 - **No managed HA or failover.** One box means one failure domain. The fix is a second node and a load balancer, which adds cost and complexity the old stack handled invisibly.
 - **Backups are your job now.** The nightly pg_dump cron and the offsite copy are part of the contract with yourself.
 - **Alerting and monitoring are your job now.** Uptime checks, disk alerts, log shipping. None of it is hard, all of it is yours.
-- **One box to patch.** OS updates, container updates, certificate renewals. Boring, but boring is the job.
+- **One box to patch.** OS updates, container updates, certificate renewals. Boring work, but it has to happen.
 - **No support ticket button.** When something breaks, there is no vendor dashboard to open. There is a terminal.
 
-The trade in one line: you traded $1,213 a month for a handful of ops responsibilities you now own. For a team with one comfortable engineer, that trade is easy. For everyone else, keep reading.
+You traded $1,213 a month for a handful of ops responsibilities you now own. For a team with one comfortable engineer, that trade is easy. For everyone else, keep reading.
 
 ## When this move is a bad idea
 
@@ -181,13 +183,13 @@ Predictable traffic, small team, at least one engineer who is comfortable on Lin
 
 ## What this means for your bill
 
-If your SaaS is doing under a few thousand dollars of monthly infrastructure spend for a workload that fits on one box, you are almost certainly overpaying by an order of magnitude. Run the inventory in step 1. Tag every line item. The bill tells you which category you are in within an hour.
+If your SaaS spends a few thousand dollars a month on infrastructure for a workload that fits on one box, you are probably overpaying by an order of magnitude. Run the inventory in step 1. Tag every line item. The bill tells you which category you are in within an hour.
 
 I'm Bailey Burnsed, an Atlanta-based systems engineer and PyATL co-organizer. I do this kind of rescue work async, and the same teardown that cut this client's bill 99.4% is in my [services](/services/) lineup.
 
 Two ways to put it to work:
 
-- **[Unlimited Dev Partner](/services/unlimited-dev/):** $4,000 a month flat for a dedicated senior onshore engineer, async on Trello, no recurring status calls, month to month, zero lock-in. Capped at 2 active clients total, so if the fit is right, it is right fast.
+- **[Unlimited Dev Partner](/services/unlimited-dev/):** $4,000 a month flat for a dedicated senior onshore engineer, async on Trello with no standing meetings, month to month, zero lock-in. Capped at 2 active clients total, so if the fit is right, it is right fast.
 - **[IronSource audit](/services/ironsource-audit/):** starts at $750, 48 to 72 hour async turnaround, line-by-line review of your repo and stack. If the audit says your app is ready to move, the findings credit straight toward the migration work.
 
 Already have the numbers and want a second opinion? [Book a 15-minute intro call](https://calendly.com/baileyburnsed/15min) and get a fixed price for your workload. Everything after that runs async.
