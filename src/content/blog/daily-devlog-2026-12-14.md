@@ -50,7 +50,7 @@ All work landed in one public repo: [Burnsedia/burnsedia.github.io](https://gith
 
 The redirect PR, [#207](https://github.com/Burnsedia/burnsedia.github.io/pull/207), commit `02c4e858`, is the part of this day that pays for itself.
 
-The source list came from Google Search Console, window 2025-08-16 to 2026-12-12: 15 dead URLs with live impressions, plus 7 dead tag archives found by hand. These pages returned 404 while Google still showed them in search results. An impression with no landing page is a wasted crawl slot. Twenty-two dead URLs were eating them.
+The source list came from Google Search Console, window 2025-08-16 to 2026-12-12: 15 dead URLs with live impressions, plus 7 dead tag archives found by hand. These pages returned 404 while Google still showed them in search results. An impression with no landing page is a wasted crawl slot. Twenty-two dead URLs were eating those slots.
 
 The fix is 22 `[[redirects]]` blocks in [netlify.toml](https://github.com/Burnsedia/burnsedia.github.io/blob/master/netlify.toml). Each one follows the same pattern:
 
