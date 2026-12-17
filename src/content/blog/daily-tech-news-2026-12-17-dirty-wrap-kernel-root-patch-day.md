@@ -61,7 +61,7 @@ The defense that actually works is the boring kind: patched stable kernels, isol
 
 ## PgBouncer shipped 10 CVE fixes, one is a literal backdoor
 
-PgBouncer [1.26.2](https://www.pgbouncer.org/changelog.html) released December 15, 2026 under the release name "Ten for the price of one". Ten CVEs in one release.
+PgBouncer released [1.26.2](https://www.pgbouncer.org/changelog.html) on December 15, 2026 under the release name "Ten for the price of one", and it was not an exaggeration: ten CVEs in a single release.
 
 The headline is CVE-2026-145678. When PgBouncer used auth_query and that query returned a NULL password for a user (expired roles with VALID UNTIL in the past, or roles with no password at all), versions 1.6.0 through 1.26.1 stored the literal string 'md5' as that user's password. Then they accepted 'md5' as a valid password. An unauthenticated attacker who knew the role name could log in with the password 'md5'. It affects plain, md5, and scram-sha-256 auth, and it defeats the fix for CVE-2025-2291.
 
@@ -99,7 +99,7 @@ Allstate published a [public service update](https://www.allstate.com/serviceupd
 
 The company says it reversed late fees and reinstated expired policies so customers were not financially harmed, will remediate further impacts, and will advocate for regulation of AI. CEO Tom Wilson, quoted in the update: "Cyberattacks are now a daily occurrence that affect access to much of our lives."
 
-A mid-size insurer absorbing near-continuous AI-speed attacks is the number that matters for the rest of us. The tools driving those attacks lower the cost of hitting every smaller target too, including a vibe-coded MVP that shipped with no review. The gap between "launched" and "audited" is where breaches live.
+If a mid-size insurer is absorbing near-continuous AI-speed attacks, the tools driving them are cheap enough to hit every smaller target too, including a vibe-coded MVP that shipped with no review. The gap between "launched" and "audited" is where breaches live.
 
 [Source: Allstate service update](https://www.allstate.com/serviceupdate)
 
@@ -109,7 +109,7 @@ Google announced [Gemini Live 1 and Gemini Live Duplex 1](https://blog.google/in
 
 Gemini Live 1 targets production voice agents: 70+ languages, 2000+ voices, Tau-Bench 3.0 Voice task completion up to 88.0% from 79.2%, and smoother narration while executing multi-step tool calls. Both models get implicit context caching with a 95% discount on cached input tokens, and every audio stream carries an imperceptible SynthID watermark. Developers get them via the Live Interactions API (gemini-live-duplex-1, gemini-live-1) in Google AI Studio, and Gemini Live 1 powers the updated Gemini app experience on mobile.
 
-Same week the plumbing caught fire, the voice layer shipped. That is the split screen of 2026: infrastructure burns, AI ships.
+Same week the plumbing caught fire, the voice layer shipped.
 
 [Source: Google blog](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/)
 
@@ -126,7 +126,7 @@ Same week the plumbing caught fire, the voice layer shipped. That is the split s
 
 None of today's damage came from a model being too smart. A kernel module from 2018 ended at root. A connection pooler accepted a hardcoded password. A runtime shipped a critical fix on schedule. A CI token pipeline leaked backups. And an insurer is absorbing attacks at AI speed with rolling outages as the defense.
 
-The fixes are the same four words every time: patch, rotate, audit. Boring, mandatory, and cheaper than the alternative.
+The fix list never changes: patch, rotate, audit. It is boring and mandatory, and it costs less than the alternative.
 
 If you shipped an AI-built app this year and cannot say whether its kernel is patched, its pooler is current, or its CI tokens are scoped, that is exactly the gap an audit closes. The [IronSource Code Quality and Security Audit](/services/ironsource-audit/) is a line-by-line repo review with a P0/P1/P2 report and a Loom walkthrough, delivered async in 48 to 72 hours, starting at $750. You can see the kind of thing it catches in [what we found scanning AI-built apps](/blog/what-we-found-scanning-ai-built-apps/). And if you would rather build the safe version now, [Production AI Agent Setup](/services/ai-agent-setup/) puts agents on your own server with hard API spend caps and isolated permissions, from $1,500 one-time.
 
