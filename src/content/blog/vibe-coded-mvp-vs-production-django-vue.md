@@ -30,7 +30,7 @@ First, the honest part, because fear-based articles are useless to you.
 
 Vibe coding is genuinely fast at the 0-to-1 problem. I shipped boomerbill, a working MVP, in about 13 hours of focused coding. Founders using Lovable, Bolt, or Cursor get a clickable product in a day. That used to take a senior dev a week. For validating an idea with a handful of friendly users, nothing beats it.
 
-There is also real evidence that disciplined AI-assisted work can reach near-production quality. Thoughtworks ran a controlled experiment: a pure vibe-coded app scored 1/5 on testability and 2/5 on maintainability, but the same app built with structured test-driven prompting reached 5/5 testability. Same model. Different process. The tool is not the problem. The defaults are.
+There is also real evidence that disciplined AI-assisted work can reach near-production quality. Thoughtworks ran a controlled experiment: a pure vibe-coded app scored 1/5 on testability and 2/5 on maintainability, but the same app built with structured test-driven prompting reached 5/5 testability. Same model, different process. The defaults are the problem, not the tool.
 
 The problem shows up at launch, when real users, real money, and real traffic hit code that was optimized to pass a demo.
 
@@ -56,7 +56,7 @@ Ad-hoc console logs, no request tracing, no error alerting. The app degrades qui
 
 ### 5. Cost blowup and N+1 queries under real load
 
-Managed-service defaults are priced for demos. Per-request billing plus unbounded queries plus N+1 patterns means your bill scales with requests, not revenue. A Thoughtworks-adjacent lesson here: Braze CTO Jon Hyman put it bluntly on Stack Overflow's Leaders of Code: "You can't vibe code scale." Building software and operating software are two different disciplines.
+Managed-service defaults are priced for demos. Per-request billing plus unbounded queries plus N+1 patterns means your bill scales with requests, not revenue. Braze CTO Jon Hyman put the same point on Stack Overflow's Leaders of Code: "You can't vibe code scale." Building software and operating software are two different disciplines.
 
 ## Side-by-side: vibe MVP vs production Django + Vue
 
@@ -89,7 +89,7 @@ create policy "owner can read own invoices" on invoices
   using (owner_id = auth.uid());
 ```
 
-Two lines of difference. One of them is the difference between a multi-tenant product and a data breach.
+Two lines of difference stand between a multi-tenant product and a data breach.
 
 ## 7-check triage: is your app ready for real users?
 
@@ -109,13 +109,11 @@ Zero fails: you might be launch-ready. One or two fails in categories 1-3: audit
 
 The decision rule: if the refactor estimate exceeds about 60 percent of a rebuild estimate, rebuild. Otherwise fix. The problem is founders cannot get that number without a review, so they guess, and guessing goes one of two wrong ways: over-spending on a refactor, or launching on a lie.
 
-That is what the [IronSource Code Quality & Security Audit](https://baileyburnsed.dev/services/ironsource-audit/) solves. Starts at $750 flat, three tiers, 48-72 hour async turnaround. You get a line-by-line repo review, a P0/P1/P2 prioritized report, and a 15-20 minute Loom walkthrough. If you start Unlimited Dev within 14 days, the full audit cost is credited toward Month 1. Everything is async: findings by email and Trello, no recurring status calls.
+That is what the [IronSource Code Quality & Security Audit](/services/ironsource-audit/) solves. Starts at $750 flat, three tiers, 48-72 hour async turnaround. You get a line-by-line repo review, a P0/P1/P2 prioritized report, and a 15-20 minute Loom walkthrough. If you start Unlimited Dev within 14 days, the full audit cost is credited toward Month 1. Everything is async: findings by email and Trello, no recurring meetings.
 
 ## Case study: $1,220/mo to $6.99/mo
 
-A production client came to me paying $1,220/month for cloud hosting on a small product. The bill was architecture, not traffic: managed-service defaults sized for demos, unbounded queries, and per-request pricing doing the math for the vendor. We moved the stack to lean self-hosted infrastructure, fixed the query patterns, and the bill landed at $6.99/month. That is a 99.4 percent cut with zero lock-in. Same product, same users. The cost was never the user count. It was the defaults.
-
-Architecture beats hype, and the metric proves it.
+A production client came to me paying $1,220/month for cloud hosting on a small product. The bill was architecture, not traffic: managed-service defaults sized for demos, unbounded queries, and per-request pricing doing the math for the vendor. We moved the stack to lean self-hosted infrastructure, fixed the query patterns, and the bill landed at $6.99/month. That is a 99.4 percent cut with zero lock-in. Same product, same users.
 
 ## When to keep vibing
 
@@ -129,19 +127,19 @@ Not every app needs a production stack tomorrow. Honest decision matrix:
 | Paid product, real users, payments | Audit before launch. Non-negotiable. |
 | PII, health data, or regulated data | Production stack. Period. |
 
-The tools are not the enemy. Skipping the operating discipline is.
+Every failure class above is skipped operating discipline, not bad tools.
 
 ## Related reading
 
 - [Hermes Agent vs OpenClaw vs n8n for self-hosted automation](/blog/hermes-vs-openclaw-vs-n8n-2026/): if the vibe-coded app needs agents running on your side of the stack.
-- [Cut a production cloud bill from $1,220 to $7](/blog/cut-production-cloud-bill-1220-to-7-dollars/): the full cost-rescue breakdown.
+- [The $5 VPS stack that scales to the cloud](/blog/the-5-dollar-vps-stack-that-scales-to-the-cloud/): the lean self-hosted stack that keeps cloud bills small.
 
 Sources: [Stack Overflow: What the AI hype gets wrong](https://stackoverflow.blog/2026/05/18/what-the-ai-hype-gets-wrong/), [Thoughtworks: Can vibe coding produce production-grade software?](https://www.thoughtworks.com/insights/blog/generative-ai/can-vibe-coding-produce-production-grade-software), [TheNextWeb on the Lovable exposure incident](https://thenextweb.com/news/lovable-vibe-coding-security-crisis-exposed), [SquareRoot: Lovable vs Bolt vs Cursor security gap](https://squareroot.ie/blog/lovable-vs-bolt-vs-cursor-security-gap).
 
 ## Two ways to work with me
 
-**Need triage first?** The [IronSource Audit](https://baileyburnsed.dev/services/ironsource-audit/) starts at $750 flat. You get the P0/P1/P2 list, the Loom walkthrough, and a real fix-vs-rebuild number, async in 48-72 hours.
+**Need triage first?** The [IronSource Audit](/services/ironsource-audit/) starts at $750 flat. You get the P0/P1/P2 list, the Loom walkthrough, and a real fix-vs-rebuild number, async in 48-72 hours.
 
-**Need the production build?** I ship Django + Vue MVPs in 7 days, async via Trello, month-to-month. See [Production AI Agent Setup](https://baileyburnsed.dev/services/ai-agent-setup/) for the AI automation side, or [Unlimited Dev](https://baileyburnsed.dev/services/unlimited-dev/) for ongoing senior dev capacity (capped at 2 active clients, so yes, it can be full).
+**Need the production build?** I ship Django + Vue MVPs in 7 days, async via Trello, month-to-month. See [Production AI Agent Setup](/services/ai-agent-setup/) for the AI automation side, or [Unlimited Dev](/services/unlimited-dev/) for ongoing senior dev capacity (capped at 2 active clients, so yes, it can be full).
 
 I am Bailey Burnsed, an Atlanta AI systems engineer and PyATL co-organizer. I build private, self-hosted production systems for Atlanta and Southeast businesses. No hype, just shipped. Everything above runs async: email and Trello, no recurring calls.
