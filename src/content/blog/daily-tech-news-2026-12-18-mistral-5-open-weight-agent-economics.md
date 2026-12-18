@@ -20,7 +20,7 @@ faq:
 
 **TL;DR:** Mistral previewed two open-weight models on December 17. Nano runs on a single NVIDIA Hopper GPU. Flash scores 40.4 on the Artificial Analysis index at $0.21 per million input tokens. That rewrites the math on private AI agents. Same day: a Redis CI token breach, a 1Password autofill leak, and a GCP suspension scare.
 
-One release moved the price of intelligence per dollar, and three incidents moved the size of your attack surface. Mistral previewed two open-weight models: Nano runs on a single NVIDIA Hopper GPU, and Flash scores 40.4 on the Artificial Analysis Intelligence Index. In the same window, a Redis CI token leaked backups, a 1Password autofill flow leaked card data, and a founder's Google Cloud project got suspended over a suspected terms violation. Cheaper models widen what you can automate. Every new automation is one more secret worth auditing. Here is the pricing, the breaches, and what to do today.
+One release moved the price of intelligence per dollar, and three incidents moved the size of your attack surface. Mistral previewed two open-weight models: Nano runs on a single NVIDIA Hopper GPU, and Flash scores 40.4 on the Artificial Analysis Intelligence Index. In the same window, a Redis CI token leaked backups, a 1Password autofill flow leaked card data, and a founder's Google Cloud project got suspended over a suspected terms violation. Cheaper models widen what you can automate. Every new automation is one more secret worth auditing.
 
 ## The day at a glance
 
@@ -45,9 +45,9 @@ The sizes are the story. Nano is 95B total parameters with 7B active, and it run
 
 Nano runs on a single NVIDIA Hopper GPU or the Mistral API. Both are live now on OpenRouter and the Mistral platform. These are preview prices, so confirm current rates before you budget production spend.
 
-Read the vendor claims with one eye open. Mistral says Nano delivers more intelligence per dollar than any open model today, with industry-leading refusal rates for malicious tasks and strong results in agentic cyber defense and vulnerability patching tests. Those are Mistral's own claims, not an independent benchmark, so treat them as a starting hypothesis you test on your own workload, not a guarantee. The 40.4 Artificial Analysis score is the one external number here, and it is the one to anchor on.
+Read the vendor claims with one eye open. Mistral says Nano delivers more intelligence per dollar than any open model today, with industry-leading refusal rates for malicious tasks and strong results in agentic cyber defense and vulnerability patching tests. Those are Mistral's own claims, not an independent benchmark, so treat them as a starting hypothesis to test on your own workload. The 40.4 Artificial Analysis score is the one external number here, and it is the one to anchor on.
 
-The release topped Hacker News at 1,479 points and 360 comments as of this brief, which is the clearest signal yet that the builder community sees where pricing is heading.
+The release topped Hacker News at 1,479 points and 360 comments as of this brief. When a pricing story holds the front page that long, the market is already repricing.
 
 [Source: Mistral announcement](https://mistral.ai/news/mistral-5/)
 
@@ -55,7 +55,7 @@ The release topped Hacker News at 1,479 points and 360 comments as of this brief
 
 This is the part that matters for anyone building agents. Open weights at 40.4-index quality and $0.105 to $0.21 per million input tokens change the private-stack math. API spend caps stop being a theoretical control and start being a rounding error. Local-first stops being a compromise you make to save a few dollars.
 
-The decision is simpler than it looks. If client data cannot leave your server, or your token spend is high enough to justify a fixed box, a self-hosted open-weight model on a private VPS wins. You own the GPU and the patching, but the data never leaves and the spend is capped. If the work is low-volume or experimental, the API is simpler and you should stay there. I run this posture for client stacks: Hermes and OpenClaw on a private VPS with hard API spend caps, not client data shipped to a public endpoint. I have also moved client infrastructure from $1,220 a month down to single-digit-dollar monthly costs, so I am not naive about what lean really costs. The deeper cost breakdown is in [self-hosted AI agents vs Zapier and Make](/blog/self-hosted-ai-agents-vs-zapier-make-cost/), and the token side is in [how I cut my agent swarm from 118M tokens a week](/blog/how-i-cut-my-ai-agent-swarm-from-118m-tokens-a-week/).
+The decision is simpler than it looks. If client data cannot leave your server, or your token spend is high enough to justify a fixed box, a self-hosted open-weight model on a private VPS wins. You own the GPU and the patching, but the data never leaves and the spend is capped. If the work is low-volume or experimental, the API is simpler and you should stay there. I run this posture for client stacks: Hermes and OpenClaw on a private VPS with hard API spend caps, not client data shipped to a public endpoint. I have also moved client infrastructure from $1,220 a month down to single-digit-dollar monthly costs, so I am not naive about what lean really costs. The full cost breakdown is in [self-hosted AI agents vs Zapier and Make](/blog/self-hosted-ai-agents-vs-zapier-make-cost/), and the token side is in [how I cut my agent swarm from 118M tokens a week](/blog/how-i-cut-my-ai-agent-swarm-from-118m-tokens-a-week/).
 
 ## Redis: one token became 8.4 MB of backups
 
