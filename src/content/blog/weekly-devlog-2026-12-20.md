@@ -22,7 +22,7 @@ faq:
     answer: "There is no normal. This week was 43 commits across 6 repos, and most of them were specs, gates, and scaffolding. Commit count measures churn, not progress. A week with 43 commits and zero gates would be worse than this one."
 ---
 
-**TL;DR:** 43 commits across 6 active repos from Dec 13 to Dec 20. Only 1 lane shipped something a stranger could click: the public site, with 11 commits. The other 5 lanes added enforcement. A test runner that actually discovers tests, a deterministic gate layer, spec amendments before feature code, universal skill packs, and one scaffolded inference engine. Gates compound. Features expire.
+**TL;DR:** 43 commits across 6 active repos from Dec 13 to Dec 20. Only 1 lane shipped something a stranger could click: the public site, with 11 commits. The other 5 lanes added enforcement. A test runner that actually discovers tests, a deterministic gate layer, spec amendments before feature code, universal skill packs, and one scaffolded inference engine.
 
 This was a build week, not a launch week. I am going to be blunt about the split, because the honest version of a devlog is more useful than a highlight reel.
 
@@ -45,9 +45,7 @@ The new inference engine repo is a C++17/CUDA project, and it went from nothing 
 
 Then the interesting part. The test preset did not actually discover the core test. CTest was configured in a way that looked fine and ran nothing. So the first real work was enabling discovery, then fixing CI with a real setup-cmake action instead of a hope, a CUDA smoke preset, and a no-device probe path.
 
-Here is the lesson I keep relearning. Green CI on a runner with no GPU only proves the code compiles. If your pipeline pretends to test CUDA and the runner has no device, you get a checkmark for free. I would rather have an explicit no-device path that runs real logic than a test that silently skips and reports success.
-
-That is the difference between a gate and a decoration.
+Here is the lesson I keep relearning. Green CI on a runner with no GPU only proves the code compiles. If your pipeline pretends to test CUDA and the runner has no device, you get a checkmark for free. I would rather have an explicit no-device path that runs real logic than a test that silently skips and reports success. That is the difference between a gate and a decoration.
 
 ## Gate 2: deterministic gates in a generator pipeline
 
@@ -78,7 +76,7 @@ def safe_out(rel: str) -> Path:
 
 Resolve both sides, then compare. String prefix checks on raw paths are how `../` walks out of your output directory. The self-reference case is the same bug wearing a hat: a path that points back at its own parent can make a writer loop forever.
 
-The lane ends the week with 7 open issues. That is a good number. Open issues are a list of known unknowns, and a closed one without a fix is a lie.
+The lane ends the week with 7 open issues. That is a good number. Open issues are a list of known unknowns, and closing one without a fix would just hide it.
 
 ## Gate 3: amend the spec before you write the feature
 
@@ -102,7 +100,7 @@ The conversion PR shipped a booking CTA on the homepage and the services pages, 
 
 The same window added 22 legacy 301 redirects, built from Search Console dead-URL data instead of guesses, plus the weekly and evergreen posts. Redirects are unglamorous and they are how you stop throwing away traffic you already earned.
 
-If you want the current shape of the offers, they live at [baileyburnsed.dev/services](https://baileyburnsed.dev/services/).
+If you want the current shape of the offers, they live at [/services/](/services/).
 
 ## The agent-skills lane got smaller on purpose
 
@@ -122,17 +120,15 @@ Net result: fewer files, more reuse. A skill pack that only works on one host is
 
 Honestly, no. It felt like nothing happened. There is no screenshot at the end of a week like this. You cannot show someone a test runner that now discovers tests, or a spec with a changelog, and get the same reaction as a new button.
 
-But I have shipped the other kind of week too, the one with lots of visible features and a foundation made of assumptions. The bill for that arrives later, usually from a client, usually at the worst time. This week's output is that the next feature has somewhere solid to land.
-
-Gates compound. Features expire.
+But I have shipped the other kind of week too, the one with lots of visible features and a foundation made of assumptions. The bill for that arrives later, usually from a client, usually at the worst time. This week's output is that the next feature has somewhere solid to land. Gates compound, features expire, and I would rather bank the gates.
 
 ## Work with me
 
 Two ways in, both async, both tracked in writing.
 
-**If you are about to launch an AI-built app:** get the weak spots ranked before users find them. The [IronSource Code Quality and Security Audit](https://baileyburnsed.dev/services/ironsource-audit/) starts at $750 one-time, with a 48 to 72 hour async turnaround, a P0/P1/P2 report, and a Loom walkthrough. Credited 100 percent toward Month 1 of Unlimited Dev if you start within 14 days.
+**If you are about to launch an AI-built app:** get the weak spots ranked before users find them. The [IronSource Code Quality and Security Audit](/services/ironsource-audit/) starts at $750 one-time, with a 48 to 72 hour async turnaround, a P0/P1/P2 report, and a Loom walkthrough. Credited 100 percent toward Month 1 of Unlimited Dev if you start within 14 days.
 
-**If you want a private AI stack or a senior dev on your roadmap:** [Production AI Agent Setup](https://baileyburnsed.dev/services/ai-agent-setup/) starts at $1,500 one-time for a live workflow on your own server with hard spend caps, and [Unlimited Dev Partner](https://baileyburnsed.dev/services/unlimited-dev/) is $4,000 per month flat, month to month, capped at 2 active clients total.
+**If you want a private AI stack or a senior dev on your roadmap:** [Production AI Agent Setup](/services/ai-agent-setup/) starts at $1,500 one-time for a live workflow on your own server with hard spend caps, and [Unlimited Dev Partner](/services/unlimited-dev/) is $4,000 per month flat, month to month, capped at 2 active clients total.
 
 Book a 15 minute call at [calendly.com/baileyburnsed/15min](https://calendly.com/baileyburnsed/15min) if you want to figure out which one fits. No recurring status meetings. I would rather send you a written update than hold your calendar hostage.
 
