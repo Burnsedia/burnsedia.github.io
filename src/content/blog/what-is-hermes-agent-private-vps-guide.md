@@ -22,15 +22,15 @@ faq:
     answer: "Deploying it yourself is reasonable if you already run Linux servers and enjoy the debugging. Hire help if the agent is going to touch client data, run unattended, or answer at 2 a.m. and nobody on your team owns the box. Burnsedia's Production AI Agent Setup is $1,500 one-time for the Starter VPS (3 business days, 1 live workflow, 30-day warranty) or $2,500 one-time for the Production Stack (5 business days, up to 3 live workflows, backups and alerts). Managed Upkeep is $750 per month if you want someone else to patch, tune, and add one new workflow a month. All of it runs async through Trello and email, with no recurring calls."
 ---
 
-Hermes Agent is an open source AI agent from Nous Research, MIT-licensed, that you self-host. It is a harness, not a model: it wraps whichever LLM you configure with tools, memory, skills, and a chat gateway. A Linux VPS is the right home when it must answer at 2 a.m. or hold client documents a public chatbot should never see.
+Hermes Agent is an open source AI agent from Nous Research, MIT-licensed, that you self-host. It is the harness around whichever LLM you configure, adding tools, memory, skills, and a chat gateway. A Linux VPS is the right home when it must answer at 2 a.m. or hold client documents a public chatbot should never see.
 
-The definition is the easy half. The hard half is the three decisions that turn a working demo into a box you can leave running: where its commands execute, who is allowed to message it, and what it is allowed to spend. I run a multi-agent Hermes swarm on one Linux VPS for Burnsedia, so the setup below is the one I actually operate, not the one that looks good in a diagram.
+Definitions are cheap. What turns a working demo into a box you can leave running is three decisions: where its commands execute, who is allowed to message it, and what it is allowed to spend. I run a multi-agent Hermes swarm on one Linux VPS for Burnsedia, so the setup below comes from a box I actually operate.
 
 ## What Hermes Agent actually is (and what it is not)
 
 It is an autonomous agent framework built by Nous Research. It runs in a terminal, a desktop app, a web dashboard, and over a dozen messaging platforms. The docs and source are at [hermes-agent.nousresearch.com/docs](https://hermes-agent.nousresearch.com/docs) and [github.com/NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent).
 
-It is not a model. It ships no weights. It calls whichever inference provider you configure, from OpenRouter to Anthropic to a local model, which is why VPS sizing depends on whether inference runs on the box or over an API.
+It ships no model weights. It calls whichever inference provider you configure, from OpenRouter to Anthropic to a local model, which is why VPS sizing depends on whether inference runs on the box or over an API.
 
 It is not a chatbot wrapper or an IDE copilot either. The difference is what it can do between messages: read files, run shell commands, call APIs, search the web, spawn subagents, and schedule its own future runs.
 
@@ -47,7 +47,7 @@ Memory is bounded by design. MEMORY.md holds roughly 2,200 characters and USER.m
 | VPS, Docker | Isolation between agent and host, reproducible | One more layer to debug for browser tools and volume mounts |
 | Managed hosting | Someone else maintains the runtime | Less control over runtime version and where data lives |
 
-The decision is not really about the agent. It is about whether the work must happen when you are not looking. If the answer is yes, it belongs on a server. A $5 box that stays awake beats a laptop that does not.
+What decides it is whether the work must happen while you are not looking. If the answer is yes, it belongs on a server. A $5 box that stays awake beats a laptop that does not.
 
 One-click marketplace images exist too, including on [DigitalOcean](https://docs.digitalocean.com/products/marketplace/catalog/hermes-agent), and hosting providers sell preconfigured VPS plans. Those are fine if maintaining Linux is the part you want to avoid. Just know the guide you are reading was written by someone selling the server.
 
@@ -137,7 +137,7 @@ The software itself is free. The cost of a private agent is the cost of the mode
 
 I run a multi-agent Hermes swarm on a single Linux VPS for Burnsedia: lead sourcing, verification, outreach drafts, SEO briefs, uptime checks, and inbox triage across several Kanban boards. The gateway here is a systemd system unit, running today with about 2 GB of resident memory for the whole multiplexed gateway.
 
-The honest evidence is not the architecture diagram. It is [how I cut my AI agent swarm from 118.6M tokens a week](/blog/how-i-cut-my-ai-agent-swarm-from-118m-tokens-a-week/), including the HTTP 400 failover deadlock that froze four root tasks at 2 a.m. and the routing matrix that fixed it. Non-retryable upstream errors are what kill agent fleets, not prompt quality.
+Architecture diagrams prove nothing here. The evidence is [how I cut my AI agent swarm from 118.6M tokens a week](/blog/how-i-cut-my-ai-agent-swarm-from-118m-tokens-a-week/), including the HTTP 400 failover deadlock that froze four root tasks at 2 a.m. and the routing matrix that fixed it. Non-retryable upstream errors are what kill agent fleets, not prompt quality.
 
 For the business side, [the true cost of a private AI agent for a small business](/blog/true-cost-private-ai-agent-small-business-2026/) covers when owning the stack beats buying seats, [how I automated my solo business on one VPS](/blog/how-i-automated-my-solo-business-on-one-vps/) is the deployment story, and [Hermes vs OpenClaw vs n8n](/blog/hermes-vs-openclaw-vs-n8n-2026/) covers which runtime belongs on a business network.
 
