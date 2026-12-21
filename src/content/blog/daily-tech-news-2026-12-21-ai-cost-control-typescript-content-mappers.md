@@ -22,9 +22,9 @@ faq:
     answer: "An audit traces authorization from the object's owner field to the read path instead of trusting that a route requires login. It checks the subscription, not just the endpoint, and it tests with no credentials. It also diffs CI workflow files against what you actually committed, and reads every secret that can reach a build runner. IronSource audits are a line-by-line repo review with a P0/P1/P2 report and a Loom walkthrough, delivered async in 48 to 72 hours, starting at $750. You can see the class of finding in what we found scanning AI-built apps."
 ---
 
-**TL;DR:** Google open-sourced SpannerCG, a code-graph MCP tool that cuts coding-agent tokens up to 50% and tool calls up to 65%. TypeScript 7.1 shipped Content Mappers, ending a decade of codegen watchers. A Gemini notification bug leaked strangers' chat titles. Published CVEs hit 122,172 in 2026, a 32x monthly pace since 2016.
+**TL;DR:** Google open-sourced SpannerCG, a code-graph MCP tool that cuts coding-agent tokens up to 50% and tool calls up to 65%. TypeScript 7.1 shipped Content Mappers, a first-party replacement for a decade of codegen watchers. A Gemini notification bug leaked strangers' chat titles. Published CVEs hit 122,172 in 2026, a monthly rate 32 times the 2016 pace.
 
-Two releases this weekend aimed at the same line item: what your agent costs to run. Agents now drive a real share of dev spend, and the winners are the teams who shrink context and cap the bill instead of buying more quota. Same window, the security tab came due. A live feed of strangers' Gemini chat titles, a decoy proxy built to waste an AI attacker's time, and a 10-year dataset showing hacks climbing while individual sites got more reliable.
+Two releases this week aimed at the same line item: what your agent costs to run. Agents now drive a real share of dev spend, and the winners are the teams who shrink context and cap the bill instead of buying more quota. Same window, the security tab came due. A live feed of strangers' Gemini chat titles, a decoy proxy built to waste an AI attacker's time, and a 10-year dataset showing hacks climbing while individual sites got more reliable.
 
 ## The day at a glance
 
@@ -40,7 +40,7 @@ Two releases this weekend aimed at the same line item: what your agent costs to 
 
 Google Cloud announced [Spanner code graph](https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner) (SpannerCG) on December 19, 2026, written by Charlie Qian (Software Engineer) and Piyush Mathur (Group Product Manager). It is an open-source code-graph indexer and MCP tool. It builds a graph of your repository on Spanner and serves precise navigation and impact analysis through deterministic search and graph traversals.
 
-The number that matters is not the model's price. It is how much of the context window your agent burns just finding the right file. Google says agents using traditional file search (grep, find, full-file reads) often spend 40% to 60% of conversation turns and token budget searching for code.
+The number that matters is how much of the context window your agent burns just finding the right file, not the model's price. Google says agents using traditional file search (grep, find, full-file reads) often spend 40% to 60% of conversation turns and token budget searching for code.
 
 | Context strategy | Search overhead | Token effect |
 | --- | --- | --- |
@@ -96,7 +96,7 @@ So he registered the watch with no cookies and no OAuth token, and chat titles a
 
 Google paid $31,337. The bug is fixed, and the fix was verified by the person who found it, not just declared by the vendor.
 
-The lesson generalizes to anyone shipping a notification feed. Per-user objects need a per-user owner. And an IDOR check belongs on the subscription, not only on the read, because the subscription is what decides who receives the stream.
+The lesson generalizes to anyone shipping a notification feed. Per-user objects need a per-user owner. An IDOR check belongs on the subscription, not only on the read, because the subscription is what decides who receives the stream.
 
 ```bash
 # Signed-out read test. Run it against your own notification feed.
@@ -113,7 +113,7 @@ The lesson generalizes to anyone shipping a notification feed. Per-user objects 
 
 [Manifold Security open-sourced Chicane](https://www.manifold.security/blog/chicane-open-source-web-decoy) on December 17, 2026. Oleksandr Yaremchuk, CTO and co-founder, describes it as a free reverse proxy that answers suspicious requests with convincing decoys: fictional records, simulated changes. The request never reaches your application, and you get a log of what the agent tried to read or change.
 
-The design assumes the attacker is an agent that learns from responses. Blocking a request does not stop the agent, it just redirects it. Feeding it a believable fake page keeps it busy. In Manifold's lab test with the open-source pentesting tool Strix against a site with known flaws, both AI models found a way in while Chicane only logged. With decoys on, neither did. Request volume reaching the test site fell from 4,707 to 27 with Claude Mythos 5.2, and from 288 to 120 with GLM 5.3. Manifold notes each comparison covers one pair of runs with different model budgets, so read it as direction, not a leaderboard.
+The design assumes the attacker is an agent that learns from responses. Blocking a request does not stop the agent. It just redirects it. Feeding it a believable fake page keeps it busy. In Manifold's lab test with the open-source pentesting tool Strix against a site with known flaws, both AI models found a way in while Chicane only logged. With decoys on, neither did. Request volume reaching the test site fell from 4,707 to 27 with Claude Mythos 5.2, and from 288 to 120 with GLM 5.3. Manifold notes each comparison covers one pair of runs with different model budgets, so read it as direction, not a leaderboard.
 
 Over seven days of live traffic it checked 177,019 requests across two subdomains and recorded 701 decoy hits, adding 0.1 ms at median latency and 2.5 ms at p99. It runs standalone or with Envoy, reads YAML rules, and supports forward auth with NGINX or Traefik. Apache 2.0, at github.com/manifold-security/chicane. Run it in observe mode first and check what it catches on a normal week before you let it answer anything.
 
@@ -127,7 +127,7 @@ Then there is [Peter Vijeh's 10-year retrospective](https://petervijeh.com/proje
 | Average breach cost (IBM) | $4.00M | $4.44M | $4.99M |
 | Operators reporting an outage | 78% (2020) | 50% | 0.64x per-site rate |
 
-Two curves, opposite directions. Published CVEs went from 6,457 to 122,172, or a 32x monthly pace (17.2k in November 2026), and part of that is how bugs get counted, not just more bugs. IC3 losses multiplied 14x. ITRC logged 3,064 compromises in nine months of 2026 with over 573 million victim notices, more than double all of 2025. Q3 ransomware rose 61% year over year.
+Two curves, opposite directions. Published CVEs went from 6,457 to 122,172, or a monthly rate 32 times the 2016 pace (17.2k in November 2026), and part of that is how bugs get counted, not just more bugs. IC3 losses multiplied 14x. ITRC logged 3,064 compromises in nine months of 2026 with over 573 million victim notices, more than double all of 2025. Q3 ransomware rose 61% year over year.
 
 Meanwhile per-site data-center outages fell for five straight years, from 78% of operators in 2020 to 50% in 2025. Individual systems got more reliable. Single-event damage got worse, because shared cloud choke points and attacks on utilities concentrate the blast. The anchors are the $5.4B CrowdStrike outage and the $3.09B Change Healthcare attack. Fewer sites fall over, and when one does, it takes more with it.
 
@@ -136,7 +136,7 @@ Meanwhile per-site data-center outages fell for five straight years, from 78% of
 ## Six things to do before tomorrow
 
 1. Index your repo for the agent before you buy more quota. Measure the grep spiral first, then decide.
-2. Cap API spend per workflow. Hard limits on every endpoint. An agent in a loop spends whether or not you are watching.
+2. Cap API spend per workflow. Put a hard limit on every endpoint. An agent in a loop spends whether or not you are watching.
 3. Kill one codegen watcher with a Content Mapper, starting with the format you regenerate most.
 4. Test your notification feed signed out. No cookies, no token, another user's object ID.
 5. Rotate anything that touches CI, and diff your workflow files against what you committed.
