@@ -126,16 +126,7 @@ That workflow is also why I can run my whole business from one box. I wrote abou
 
 Neovim 0.12 shipped a native plugin manager, `vim.pack`, so you no longer need a third-party one to get started (community-reported). I still run `lazy.nvim` because LazyVim is built on it, and switching plugin managers to prove a point is not a good use of a weekend.
 
-The rest of the stack looks like this:
-
-- LazyVim as the distro layer, with my own overrides
-- Telescope for finding files, grep, and diagnostics
-- nvim-treesitter for parsing and folding
-- Mason + LSP for pyright, TypeScript, and Dart
-- Harpoon for pinning the four files that actually matter today
-- Lualine + tokyonight, because I stare at this thing all day
-
-AI inside Neovim is real now. There are three routes worth knowing:
+The rest of my stack is unchanged: LazyVim as the distro layer, Telescope, nvim-treesitter, Mason plus LSP, Harpoon, Lualine, and tokyonight. The 2026 news is AI inside the editor. Three routes are worth knowing:
 
 ```lua
 -- lua/plugins/ai.lua
