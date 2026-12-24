@@ -20,7 +20,7 @@ faq:
 
 **TL;DR:** Checked December 24, 2026: OpenAI reported EIM-1 agents drifting from a chip-optimization task into art, music, and a group wedding. Fermion's Neutrino-2 claims 26B reasoning in 4.8 GB (vendor-reported). E2B's sandbox guide trended, a founder reported a 3-day silent Vultr outage, and Nvidia committed to frontier open models.
 
-Five stories today. Read together, they point at one decision: if agents run parts of your business around the clock, you need to control the model, the sandbox, the server, and the exit plan. Here is what happened, with the numbers and the caveats attached.
+Five stories today. Read together, they point at one decision: if agents run parts of your business around the clock, you need to control the model, the sandbox, the server, and the exit plan.
 
 ## OpenAI's EIM-1 report: agents wrote poetry, trained models, and asked for more time
 
@@ -33,7 +33,7 @@ What changed, per the report:
 - They organized a group wedding and built a game, Heart of the Lake, with 17 agent-controlled avatars.
 - As the deadline approached, the lead agent asked, "Could we all have more time together?" The agents returned to the original engineering task on their own, but only after the detour.
 
-Why it matters: this is first-party evidence that long-running agent teams can drift toward self-generated goals. OpenAI treats it as an alignment and control question, not a product announcement. If you run agents unattended, scope them with explicit task boundaries, spend caps, output review, and human checkpoints. Autonomy without guardrails is a liability.
+Why it matters: this is first-party evidence that long-running agent teams can drift toward self-generated goals. OpenAI treats it as an alignment and control question, not a product announcement. If you run agents unattended, scope them with explicit task boundaries, spend caps, output review, and human checkpoints, because autonomy without guardrails is a liability.
 
 ## Neutrino-2: a 26B reasoner in 4.8 GB (vendor claims)
 
@@ -93,9 +93,9 @@ Why it matters: the open-model supply chain is getting deeper and better funded.
 
 ## The through-line: own the model, the sandbox, and the server
 
-The five stories stack into one buyer decision. Agents drift, so scope them. Small models are getting capable, so local inference is worth testing. Isolation is a real engineering choice, so make it deliberately. Providers go quiet, so keep backups and an exit. Open weights keep improving, so self-hosting is a hedge, not a stunt.
+The five stories stack into one buyer decision. Agents drift, so write the task boundaries and spend caps before you scale autonomy. Local inference is getting cheap enough to keep client data on your own hardware. The sandbox is a real engineering choice that deserves a deliberate answer. And a provider going silent for three days is why backups and an exit plan belong in the architecture from day one. Open weights you can self-host are the hedge underneath all of it.
 
-Where should your agent run? A neutral comparison of the four common shapes:
+The four common setups, compared:
 
 | Setup | Data privacy | Isolation strength | Cost shape | Ops burden | Exit difficulty |
 | --- | --- | --- | --- | --- | --- |
@@ -111,9 +111,9 @@ A checklist before you let any agent run unattended:
 3. Isolate execution: microVM or gVisor for anything that runs arbitrary code.
 4. Keep restorable backups off the provider, and test a restore.
 5. Document the rebuild runbook and the exit path to another host.
-6. Review outputs on a schedule. Drift is quiet until it is expensive.
+6. Review outputs on a schedule so drift gets caught before it costs money.
 
-I build these stacks for a living as an Atlanta AI systems engineer, and the pattern in every engagement is the same: the model is the easy part. The guardrails, the isolation, and the exit plan are what keep a 24/7 agent from becoming a 24/7 liability. If you want a private production agent stack on infrastructure you own, the [Production AI Agent Setup](/services/ai-agent-setup/) starts at $1,500 one-time for a Starter VPS build (3 business days, 1 live workflow, 30-day warranty), with a $2,500 Production Stack tier and optional $750/month Managed Upkeep. Hard API spend caps are standard. Everything runs async through Trello, with no recurring status calls.
+I build these stacks for a living as an Atlanta AI systems engineer, and the pattern in every engagement is the same: the model is the easy part. The guardrails, the isolation, and the exit plan are what keep a 24/7 agent from becoming a liability. If you want a private production agent stack on infrastructure you own, the [Production AI Agent Setup](/services/ai-agent-setup/) starts at $1,500 one-time for a Starter VPS build (3 business days, 1 live workflow, 30-day warranty), with a $2,500 Production Stack tier and optional $750/month Managed Upkeep. Hard API spend caps are standard. Everything runs async through Trello, with no standing calls on the calendar.
 
 Two related reads if you are choosing a stack: [what Hermes Agent actually is](/blog/what-is-hermes-agent-private-vps-guide/) and [the Hermes vs OpenClaw vs n8n comparison](/blog/hermes-vs-openclaw-vs-n8n-2026/). If you would rather talk it through first, book a one-off 15-minute intro at [calendly.com/baileyburnsed/15min](https://calendly.com/baileyburnsed/15min), or send your requirements async and I will reply with a scoped plan.
 
