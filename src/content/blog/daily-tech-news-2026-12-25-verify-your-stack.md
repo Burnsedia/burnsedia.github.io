@@ -20,7 +20,7 @@ faq:
 
 **TL;DR:** Checked December 25, 2026: a reviewed Debian "bug fix" hid an anacron root backdoor for about a year. ZeroTier disclosed a breach with possible controller-key exposure. KFC Japan says up to 17.45M records may have leaked through a cloud vendor. Calif turned a patched TLS bug into a 0-click AirDrop chain. Ruby 4.1 shipped post-quantum crypto.
 
-Five stories, one pattern: a reviewed commit, a vendor status page, a SaaS contract, and a security toggle all failed as trust assumptions this week. Here is what happened, with sources, and the concrete check for each.
+Five stories, one pattern: a reviewed commit, a vendor status page, a SaaS contract, and a security toggle all failed as trust assumptions this week. Each has a source and a concrete check below.
 
 ## anacron: a root backdoor hidden in a reviewed "bug fix"
 
